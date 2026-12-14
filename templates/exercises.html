@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}第 {{ ch.id }} 章课后练习 · {{ site.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="{{ url_for('index') }}">首页</a>
+      <span>/</span>
+      <a href="{{ url_for('chapter', cid=ch.id) }}">第 {{ ch.id }} 章 {{ ch.title }}</a>
+      <span>/</span>
+      <span>课后练习</span>
+    </nav>
+    <p class="kicker">EXERCISES · CHAPTER {{ ch.num_text }}</p>
+    <h1>课后练习：{{ ch.title }}</h1>
+    <p class="lead">{{ item_count }} 道题，覆盖本章的核心概念与常见易错点。提交后立即判分并显示解析。</p>
+    <div class="meta-row">
+      <span>{{ ch.duration }}</span>
+      <span>{{ ch.concept_count }} 个知识点</span>
+      {% if best_score > 0 %}
+      <span class="score-chip">历史最好成绩 {{ best_score }}%</span>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="container quiz-layout">
+  <form class="quiz-form" id="quiz-form" method="post" action="{{ url_for('exercises', cid=ch.id) }}">
+    {% for q in items %}
+    <article class="question-card {{ q.state }}" id="{{ q.id }}">
+      <header class="q-head">
+        <span class="q-index">{{ q.no }}</span>
+        <span class="q-type">{{ q.type_label }}</span>
+        {% if graded %}
+        <span class="q-verdict {{ q.state }}">{{ q.verdict }}</span>
+        {% endif %}
+      </header>
+      <h2 class="q-stem">{{ q.stem }}</h2>
+
+      {% if q.type == 'single' %}
+      <div class="options">
+        {% for key, text in q.options.items() %}
+        <label class="option{% if graded and key == q.answer %} is-answer{% endif %}{% if graded and key == q.raw and not q.ok %} is-wrong{% endif %}">
+          <input type="radio" name="{{ q.id }}" value="{{ key }}"{% if q.raw == key %} checked{% endif %}>
+          <span class="option-key">{{ key }}</span>
+          <span class="option-text">{{ text }}</span>
+        </label>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="fill-row">
+        <label class="sr-only" for="input-{{ q.id }}">第 {{ q.no }} 题答案</label>
+        <input class="fill-input" id="input-{{ q.id }}" type="text" name="{{ q.id }}" value="{{ q.raw }}" placeholder="输入你的答案">
+      </div>
+      {% endif %}
+
+      {% if graded %}
+      <div class="feedback {{ q.state }}">
+        <p class="feedback-title">{{ q.verdict }}</p>
+        {% if q.type == 'single' %}
+        <p>正确答案：{{ q.answer }}. {{ q.correct_text }}</p>
+        {% else %}
+        <p>参考答案：{{ q.correct_text }}</p>
+        {% endif %}
+        <p class="feedback-explain">{{ q.explain }}</p>
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+
+    <div class="quiz-actions">
+      <button class="btn btn-primary" type="submit">提交并判分</button>
+      {% if graded %}
+      <a class="btn" href="{{ url_for('exercises', cid=ch.id) }}">重新作答</a>
+      {% endif %}
+      <a class="btn btn-ghost" href="{{ url_for('chapter', cid=ch.id) }}">返回本章</a>
+    </div>
+  </form>
+
+  <aside class="quiz-aside">
+    {% if graded %}
+    <div class="score-panel">
+      <p class="score-label">本次得分</p>
+      <div class="score-ring" style="--value: {{ result.percent }}">
+        <span>{{ result.percent }}<small>%</small></span>
+      </div>
+      <p class="score-line">答对 {{ result.score }} / {{ result.total }} 题</p>
+      <p class="score-tip">{% if result.passed %}达到通过线，继续保持。{% else %}建议回到章节内容复习后再次作答。{% endif %}</p>
+    </div>
+    {% endif %}
+
+    <div class="aside-card">
+      <h3>答题导航</h3>
+      <div class="q-nav">
+        {% for q in items %}
+        <a class="q-nav-item {{ q.state }}" href="#{{ q.id }}">{{ q.no }}</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="aside-card">
+      <h3>下一步</h3>
+      <p>完成练习后，可以打开本章知识图谱，查看知识点之间的前置与相关关系。</p>
+      <a class="btn btn-sm" href="{{ url_for('graph') }}?domain={{ ch.code }}">查看本章图谱</a>
+      {% if next_ch %}
+      <a class="btn btn-sm" href="{{ url_for('chapter', cid=next_ch.id) }}">进入第 {{ next_ch.id }} 章</a>
+      {% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

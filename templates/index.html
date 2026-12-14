@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site.title }} · 首页{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-kicker">{{ site.hero_kicker }}</p>
+      <h1>{{ site.hero_title_1 }}<br>{{ site.hero_title_2 }}</h1>
+      <p class="hero-desc">{{ site.hero_desc }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('chapter', cid=next_chapter.id) }}">继续学习：第 {{ next_chapter.id }} 章</a>
+        <a class="btn btn-ghost btn-lg" href="{{ url_for('graph') }}">打开知识图谱</a>
+      </div>
+      <p class="hero-progress">已获得 {{ completed }} 章练习成绩 · 共 {{ stats.chapters }} 章</p>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 420 320" role="img" aria-label="课程知识图谱示意图">
+        <g class="hero-edges" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2">
+          <path d="M86 92 C150 40 232 54 286 98"/>
+          <path d="M86 92 C120 150 154 196 212 222"/>
+          <path d="M286 98 C306 152 292 196 246 238"/>
+          <path d="M212 222 C252 234 300 230 336 196"/>
+          <path d="M154 84 C190 130 206 160 212 222"/>
+          <path d="M286 98 C244 118 214 150 212 222"/>
+          <path d="M154 84 C196 74 238 78 286 98"/>
+          <path d="M246 238 C286 252 330 232 336 196"/>
+        </g>
+        <g class="hero-node">
+          <circle cx="86" cy="92" r="16"/>
+          <circle cx="154" cy="84" r="9"/>
+          <circle cx="286" cy="98" r="12"/>
+          <circle cx="212" cy="222" r="22"/>
+          <circle cx="246" cy="238" r="8"/>
+          <circle cx="336" cy="196" r="10"/>
+          <circle cx="118" cy="214" r="7"/>
+          <circle cx="300" cy="268" r="6"/>
+        </g>
+        <g class="hero-node-accent">
+          <circle cx="212" cy="222" r="5"/>
+          <circle cx="286" cy="98" r="4"/>
+          <circle cx="86" cy="92" r="4"/>
+        </g>
+        <g class="hero-labels" fill="rgba(255,255,255,.86)" font-size="11">
+          <text x="64" y="66">基础语法</text>
+          <text x="262" y="72">数据类型</text>
+          <text x="182" y="262">面向对象</text>
+          <text x="304" y="222">并发与异步</text>
+          <text x="60" y="244">异常处理</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="container">
+    <dl class="hero-stats">
+      <div><dt>课程章节</dt><dd>{{ stats.chapters }}<small>章</small></dd></div>
+      <div><dt>核心知识点</dt><dd>{{ stats.concepts }}<small>个</small></dd></div>
+      <div><dt>知识图谱关系</dt><dd>{{ stats.relations }}<small>条</small></dd></div>
+      <div><dt>课后练习</dt><dd>{{ stats.exercises }}<small>题</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section container" id="path">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">LEARNING PATH</p>
+      <h2>四个阶段，55 学时</h2>
+    </div>
+    <p class="section-desc">从环境与语法起步，逐步进入面向对象、工程化与数据应用。每一章都配有知识点讲解、代码示例和练习。</p>
+  </div>
+
+  <ol class="stage-list">
+    {% for stage in stages %}
+    <li class="stage stage-{{ stage.level }}">
+      <div class="stage-head">
+        <span class="stage-index">{{ stage.no }}</span>
+        <div>
+          <h3>{{ stage.name }}</h3>
+          <p>{{ stage.hours }} 学时 · {{ stage.count }} 章</p>
+        </div>
+      </div>
+      <div class="stage-chapters">
+        {% for ch in stage.chapters %}
+        <a href="{{ url_for('chapter', cid=ch.id) }}">{{ ch.num_text }} {{ ch.title }}</a>
+        {% endfor %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="section container" id="cases">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">CLASSROOM CASES</p>
+      <h2>课堂案例</h2>
+    </div>
+    <div class="section-action">
+      <p class="section-desc">参考课程 PPT 整理的经典课堂案例，按知识点归入对应章节，可直接运行。</p>
+      <a class="btn btn-sm" href="{{ url_for('cases') }}">查看全部案例</a>
+    </div>
+  </div>
+
+  <div class="case-grid case-grid-teaser">
+    {% for c in featured_cases %}
+    <a class="case-teaser" href="{{ url_for('cases') }}#{{ c.id }}">
+      <span class="lesson-chip">{{ c.lesson }}</span>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.desc }}</p>
+      <span class="card-link">查看案例</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-alt" id="chapters">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">CHAPTERS</p>
+        <h2>课程章节</h2>
+      </div>
+      <p class="section-desc">共 {{ stats.chapters }} 章、{{ stats.modules }} 个模块、{{ stats.concepts }} 个知识点。点击任意章节进入学习。</p>
+    </div>
+
+    <div class="chapter-grid">
+      {% for ch in chapters %}
+      <a class="chapter-card" href="{{ url_for('chapter', cid=ch.id) }}" data-chapter="{{ ch.id }}">
+        <div class="card-top">
+          <span class="chapter-no">{{ ch.num_text }}</span>
+          <span class="level level-{{ ch.level }}">{{ ch.level_name }}</span>
+        </div>
+        <h3>{{ ch.title }}</h3>
+        <p class="card-en">{{ ch.en }}</p>
+        <p class="card-desc">{{ ch.intro }}</p>
+        <div class="card-meta">
+          <span>{{ ch.module_count }} 模块</span>
+          <span>{{ ch.concept_count }} 知识点</span>
+          <span>{{ ch.duration }}</span>
+        </div>
+        <div class="card-foot">
+          <span class="card-link">进入本章</span>
+          {% if ch.best > 0 %}
+          <span class="score-chip">练习 {{ ch.best }}%</span>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="cta-grid">
+    <a class="cta-card cta-quiz" href="{{ url_for('comprehensive') }}">
+      <p class="eyebrow">COMPREHENSIVE QUIZ</p>
+      <h3>综合练习</h3>
+      <p>{{ stats.comprehensive }} 道跨章节题目，20 分钟限时作答，提交后立即看到得分与解析。</p>
+      <span class="cta-link">开始挑战 →</span>
+    </a>
+    <a class="cta-card cta-graph" href="{{ url_for('graph') }}">
+      <p class="eyebrow">KNOWLEDGE GRAPH</p>
+      <h3>课程知识图谱</h3>
+      <p>{{ stats.entities }} 个实体、{{ stats.relations }} 条关系。可缩放、可搜索，点击领域即可下钻查看知识点关联。</p>
+      <span class="cta-link">探索图谱 →</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

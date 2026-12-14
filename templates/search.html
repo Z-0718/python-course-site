@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}搜索{% if keyword %}：{{ keyword }}{% endif %} · {{ site.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="{{ url_for('index') }}">首页</a>
+      <span>/</span>
+      <span>搜索</span>
+    </nav>
+    <p class="kicker">SEARCH</p>
+    <h1>搜索课程内容</h1>
+    <form class="search-form" action="{{ url_for('search') }}" method="get" role="search">
+      <label class="sr-only" for="search-q">关键词</label>
+      <input id="search-q" type="search" name="q" value="{{ keyword }}" placeholder="输入章节、模块或知识点名称，例如：生成器">
+      <button class="btn btn-primary" type="submit">搜索</button>
+    </form>
+    {% if keyword %}
+    <p class="search-summary">关键词“{{ keyword }}”在 {{ result_count }} 个章节中找到相关内容。</p>
+    {% endif %}
+  </div>
+</section>
+
+<div class="container search-page">
+  {% if keyword and results %}
+  <div class="search-results">
+    {% for item in results %}
+    <article class="search-result">
+      <div class="search-result-head">
+        <div>
+          <p class="kicker">CHAPTER {{ item.chapter.num_text }}</p>
+          <h2><a href="{{ url_for('chapter', cid=item.chapter.id) }}">{{ item.chapter.title }}</a></h2>
+        </div>
+        <span class="level level-{{ item.chapter.level }}">{{ item.chapter.level_name }}</span>
+      </div>
+      <p class="search-result-desc">{{ item.chapter.intro }}</p>
+      <div class="search-matches">
+        {% for match in item.matches %}
+        <span class="search-match"><em>{{ match.kind }}</em>{{ match.label }}</span>
+        {% endfor %}
+      </div>
+      <a class="text-link" href="{{ url_for('chapter', cid=item.chapter.id) }}">进入本章 →</a>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if keyword and not results %}
+  <div class="empty-state">
+    <p class="empty-code">∅</p>
+    <h2>没有找到相关内容</h2>
+    <p>可以尝试更短的关键词，或从课程章节页浏览全部内容。</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}#chapters">浏览课程章节</a>
+  </div>
+  {% endif %}
+
+  {% if not keyword %}
+  <div class="empty-state">
+    <p class="empty-code">?</p>
+    <h2>输入关键词开始搜索</h2>
+    <p>搜索范围覆盖 16 个章节、60 个模块与 382 个知识点。</p>
+    <div class="search-suggest">
+      <span>试试：</span>
+      <a class="chip" href="{{ url_for('search') }}?q=生成器">生成器</a>
+      <a class="chip" href="{{ url_for('search') }}?q=异常">异常</a>
+      <a class="chip" href="{{ url_for('search') }}?q=字典">字典</a>
+      <a class="chip" href="{{ url_for('search') }}?q=并发">并发</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

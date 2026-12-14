@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "id": "case-temperature",
+      "lesson": "第 2 次课",
+      "title": "程序编写实例：温度转换",
+      "desc": "从输入、处理到输出，完整体验一个 IPO 小程序，也是理解 eval 与字符串切片的经典例子。",
+      "chapter": 2,
+      "code": [
+        "temp = input(\"请输入温度（如 82F）: \")",
+        "if temp[-1] in \"Ff\":",
+        "    c = (eval(temp[0:-1]) - 32) / 1.8",
+        "    print(f\"转换结果：{c:.2f}C\")",
+        "else:",
+        "    f = eval(temp[0:-1]) * 1.8 + 32",
+        "    print(f\"转换结果：{f:.2f}F\")"
+      ],
+      "output": [
+        "请输入温度（如 82F）: 82F",
+        "转换结果：27.78C"
+      ]
+    },
+    {
+      "id": "case-turtle",
+      "lesson": "第 3 次课",
+      "title": "turtle 绘图：同心圆",
+      "desc": "用 turtle 标准库把循环与坐标结合起来，观察画笔移动、抬笔与落笔的效果。",
+      "chapter": 10,
+      "code": [
+        "import turtle as t",
+        "",
+        "t.speed(0)",
+        "for r in range(20, 120, 20):",
+        "    t.penup()",
+        "    t.goto(0, -r)",
+        "    t.pendown()",
+        "    t.circle(r)",
+        "t.done()"
+      ],
+      "output": [
+        "（弹出绘图窗口，绘制 5 个同心圆）"
+      ]
+    },
+    {
+      "id": "case-progress",
+      "lesson": "第 5 次课",
+      "title": "字符串练习：文本进度条",
+      "desc": "用字符串重复、格式化与回车符 \\r，在同一行刷新进度，练习字符串与循环的组合。",
+      "chapter": 3,
+      "code": [
+        "import time",
+        "",
+        "n = 30",
+        "for i in range(n + 1):",
+        "    bar = \"█\" * i + \"░\" * (n - i)",
+        "    print(f\"\\r{bar} {i / n:>4.0%}\", end=\"\")",
+        "    time.sleep(0.05)",
+        "print()"
+      ],
+      "output": [
+        "██████████████████████████████ 100%"
+      ]
+    },
+    {
+      "id": "case-pi",
+      "lesson": "第 6 次课",
+      "title": "控制结构：蒙特卡洛求 π",
+      "desc": "用随机点落在单位圆内的比例估计 π，把循环、条件判断与随机数放在一个例子里。",
+      "chapter": 4,
+      "code": [
+        "import random",
+        "",
+        "N = 100000",
+        "hits = 0",
+        "for _ in range(N):",
+        "    x, y = random.random(), random.random()",
+        "    if x * x + y * y <= 1:",
+        "        hits += 1",
+        "",
+        "print(round(4 * hits / N, 4))"
+      ],
+      "output": [
+        "3.1432"
+      ]
+    },
+    {
+      "id": "case-function",
+      "lesson": "第 10 次课",
+      "title": "函数与代码复用：高阶函数",
+      "desc": "把函数当作参数传入另一个函数，理解 Python 中函数是一等对象的含义。",
+      "chapter": 5,
+      "code": [
+        "def apply_func(func, x):",
+        "    return func(x)",
+        "",
+        "def square(n):",
+        "    return n * n",
+        "",
+        "print(apply_func(square, 5))"
+      ],
+      "output": [
+        "25"
+      ]
+    },
+    {
+      "id": "case-file",
+      "lesson": "第 11 次课",
+      "title": "文件与数据：写入 CSV",
+      "desc": "用 csv 模块把结构化数据写入文件，体会 open、with、编码与数据格式的配合。",
+      "chapter": 9,
+      "code": [
+        "import csv",
+        "",
+        "rows = [",
+        "    [\"name\", \"score\"],",
+        "    [\"小明\", 88],",
+        "    [\"小红\", 95],",
+        "]",
+        "",
+        "with open(\"scores.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:",
+        "    csv.writer(f).writerows(rows)"
+      ],
+      "output": [
+        "生成 scores.csv，可用 Excel 直接打开"
+      ]
+    }
+  ]
+}

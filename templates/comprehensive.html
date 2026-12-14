@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}综合练习 · {{ site.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="{{ url_for('index') }}">首页</a>
+      <span>/</span>
+      <span>综合练习</span>
+    </nav>
+    <p class="kicker">COMPREHENSIVE QUIZ</p>
+    <h1>综合练习</h1>
+    <p class="lead">跨章节的 {{ item_count }} 道题目，满分 {{ total_points }} 分，限时 {{ quiz.duration }} 分钟。提交后立即判分，并逐题给出解析。</p>
+    <div class="meta-row">
+      <span>{{ item_count }} 道题</span>
+      <span>限时 {{ quiz.duration }} 分钟</span>
+      {% if best_score > 0 %}
+      <span class="score-chip">历史最好成绩 {{ best_score }}%</span>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="container quiz-layout">
+  <form class="quiz-form" id="quiz-form" method="post" action="{{ url_for('comprehensive') }}" data-duration="{{ quiz.duration }}" data-active="{{ quiz_active }}" data-total="{{ item_count }}">
+    {% if graded %}
+    <div class="result-banner {{ result.state }}">
+      <div>
+        <p class="result-kicker">本次成绩</p>
+        <p class="result-score">{{ result.percent }}<small>分</small></p>
+      </div>
+      <div class="result-copy">
+        <h2>{% if result.passed %}通过综合练习{% else %}还需要再巩固一下{% endif %}</h2>
+        <p>答对 {{ result.score }} / {{ result.total }} 题。{% if result.passed %}建议继续挑战知识图谱中的跨领域关联。{% else %}建议回顾错题所在章节后再次作答。{% endif %}</p>
+      </div>
+    </div>
+    {% else %}
+    <div class="quiz-toolbar" data-toolbar>
+      <div class="timer">
+        <span>剩余时间</span>
+        <strong data-timer>--:--</strong>
+      </div>
+      <div class="answered">
+        <span>已作答</span>
+        <strong data-progress>0 / {{ item_count }}</strong>
+      </div>
+      <div class="quiz-bar" aria-hidden="true"><span data-bar></span></div>
+      <button class="btn btn-primary btn-sm" type="submit">交卷</button>
+    </div>
+    {% endif %}
+
+    {% for q in items %}
+    <article class="question-card {{ q.state }}" id="{{ q.id }}">
+      <header class="q-head">
+        <span class="q-index">{{ q.no }}</span>
+        <span class="q-type">第 {{ q.chapter }} 章 · 单选题</span>
+        {% if graded %}
+        <span class="q-verdict {{ q.state }}">{{ q.verdict }}</span>
+        {% endif %}
+      </header>
+      <h2 class="q-stem">{{ q.stem }}</h2>
+      {% if q.code %}
+      <pre class="q-code">{{ q.code }}</pre>
+      {% endif %}
+
+      <div class="options">
+        {% for key, text in q.options.items() %}
+        <label class="option{% if graded and key == q.answer %} is-answer{% endif %}{% if graded and key == q.raw and not q.ok %} is-wrong{% endif %}">
+          <input type="radio" name="{{ q.id }}" value="{{ key }}"{% if q.raw == key %} checked{% endif %}>
+          <span class="option-key">{{ key }}</span>
+          <span class="option-text">{{ text }}</span>
+        </label>
+        {% endfor %}
+      </div>
+
+      {% if graded %}
+      <div class="feedback {{ q.state }}">
+        <p class="feedback-title">{{ q.verdict }}</p>
+        <p>正确答案：{{ q.answer }}. {{ q.correct_text }}</p>
+        <p class="feedback-explain">{{ q.explain }}</p>
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+
+    <div class="quiz-actions">
+      <button class="btn btn-primary" type="submit">提交试卷</button>
+      {% if graded %}
+      <a class="btn" href="{{ url_for('comprehensive') }}">再考一次</a>
+      {% endif %}
+      <a class="btn btn-ghost" href="{{ url_for('index') }}">返回首页</a>
+    </div>
+  </form>
+
+  <aside class="quiz-aside">
+    {% if graded %}
+    <div class="score-panel">
+      <p class="score-label">得分</p>
+      <div class="score-ring" style="--value: {{ result.percent }}">
+        <span>{{ result.percent }}<small>%</small></span>
+      </div>
+      <p class="score-line">答对 {{ result.score }} / {{ result.total }} 题</p>
+      <p class="score-tip">{{ result.state_text }}</p>
+    </div>
+    {% endif %}
+
+    <div class="aside-card">
+      <h3>答题导航</h3>
+      <div class="q-nav">
+        {% for q in items %}
+        <a class="q-nav-item {{ q.state }}" href="#{{ q.id }}">{{ q.no }}</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="aside-card">
+      <h3>考试说明</h3>
+      <ul class="rule-list">
+        <li>共 {{ item_count }} 道单选题，每题 {{ points_per_question }} 分。</li>
+        <li>限时 {{ quiz.duration }} 分钟，时间到会自动提交。</li>
+        <li>提交后可查看每道题的正确答案与解析。</li>
+        <li>建议先完成各章课后练习，再挑战综合练习。</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}" defer></script>
+{% endblock %}

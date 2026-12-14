@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 课程知识图谱（500 实体）</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --background:light-dark(#ffffff,#16181d);
+  --foreground:light-dark(#1b1e24,#e9ebef);
+  --card:light-dark(#ffffff,#1d2026);
+  --card-foreground:var(--foreground);
+  --muted:light-dark(#f2f4f7,#23262d);
+  --muted-foreground:light-dark(#5a6472,#9aa4b2);
+  --border:light-dark(#d7dbe2,#3a3f49);
+  --input:var(--border);
+  --primary:light-dark(#1f6feb,#7aa8ff);
+  --primary-foreground:light-dark(#ffffff,#11141a);
+  --accent:light-dark(#eef2ff,#2a3040);
+  --accent-foreground:var(--foreground);
+  --viz-series-1:light-dark(#2f6feb,#7aa8ff);
+  --viz-series-2:light-dark(#1f9d63,#5fd39a);
+  --viz-series-3:light-dark(#b0700a,#f0b45f);
+  --viz-series-4:light-dark(#8b46d9,#c39cf5);
+  --viz-series-5:light-dark(#c2410c,#f2976f);
+  --viz-series-6:light-dark(#0e7490,#67c7db);
+}
+html,body{margin:0}
+body{
+  background:var(--background);
+  color:var(--foreground);
+  font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.6;
+}
+.page{max-width:1024px;margin:0 auto;padding:20px 16px 40px}
+.form-label{display:block;font-size:.8rem;color:var(--muted-foreground);margin-bottom:4px;font-weight:400}
+.form-control{
+  width:100%;padding:7px 9px;font:inherit;font-size:.9rem;
+  color:var(--foreground);background:var(--card);
+  border:1px solid var(--border);border-radius:6px;
+}
+.btn{
+  padding:7px 11px;font:inherit;font-size:.85rem;line-height:1.2;
+  color:var(--foreground);background:var(--muted);
+  border:1px solid var(--border);border-radius:6px;cursor:pointer;
+}
+.btn:hover{background:var(--accent)}
+.btn[hidden]{display:none}
+.text-small{font-size:.78rem}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="page">
+<style>
+#pkg-root{--pkg-dot:var(--viz-series-1);--pkg-dot2:var(--viz-series-2);--pkg-dot3:var(--viz-series-3);--pkg-dot4:var(--viz-series-4);--pkg-dot5:var(--viz-series-5);display:flex;flex-direction:column;gap:10px;color:var(--foreground)}
+#pkg-root *{box-sizing:border-box}
+#pkg-root h2{font-size:1.05rem;font-weight:500;margin:0}
+#pkg-bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+#pkg-counts{color:var(--muted-foreground)}
+#pkg-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+#pkg-field{flex:1 1 240px;min-width:180px}
+#pkg-hits{display:flex;flex-wrap:wrap;gap:6px;min-height:0}
+#pkg-hits:empty{display:none}
+#pkg-stage{position:relative;width:100%}
+#pkg-svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab;background:transparent}
+#pkg-svg.is-panning{cursor:grabbing}
+#pkg-frame{fill:none;stroke:var(--border)}
+#pkg-links line,#pkg-links path{fill:none;stroke:var(--muted-foreground);stroke-opacity:.42;stroke-width:1}
+#pkg-links path.r-实践{stroke-opacity:.6;stroke-width:1.6}
+#pkg-links path.is-focus{stroke:var(--primary);stroke-opacity:.95;stroke-width:1.8}
+#pkg-nodes circle{stroke:var(--border);stroke-width:1}
+#pkg-nodes g[data-node-id]{cursor:pointer}
+#pkg-nodes g.is-dim{opacity:.28}
+.pkg-label{fill:var(--foreground);font-size:11px;paint-order:stroke;stroke:var(--background);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.pkg-label.is-dim{opacity:.25}
+.pkg-label-center{text-anchor:middle}
+.pkg-count{fill:var(--muted-foreground);font-size:11px;text-anchor:middle;pointer-events:none}
+.pkg-ring{fill:none;stroke:var(--primary);stroke-width:2}
+.pkg-ring-hover{fill:none;stroke:var(--foreground);stroke-width:1.4;stroke-opacity:.55}
+#pkg-detail{margin:0;min-height:1.4em;color:var(--foreground)}
+#pkg-detail .pkg-meta{color:var(--muted-foreground)}
+#pkg-legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted-foreground)}
+.pkg-legend-item{display:inline-flex;align-items:center;gap:6px}
+.pkg-legend-item svg{display:block;overflow:visible}
+.pkg-legend-swatch{width:10px;height:10px;border-radius:50%;border:1px solid var(--border)}
+.pkg-hit{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+</style>
+<div id="pkg-root">
+  <div id="pkg-bar">
+    <h2>Python 课程知识图谱</h2>
+    <span class="text-small" id="pkg-counts"></span>
+  </div>
+  <div id="pkg-controls">
+    <div id="pkg-field">
+      <label class="form-label" for="pkg-search">搜索实体</label>
+      <input class="form-control" id="pkg-search" type="search" autocomplete="off" placeholder="知识点、模块、项目或易错点">
+    </div>
+    <button class="btn" id="pkg-back" type="button" hidden>返回总览</button>
+  </div>
+  <div id="pkg-hits" aria-live="polite"></div>
+  <div id="pkg-stage">
+    <svg id="pkg-svg" role="img" aria-labelledby="pkg-svg-title">
+      <title id="pkg-svg-title">Python 课程知识图谱总览与下钻视图</title>
+      <desc id="pkg-svg-desc">可缩放的知识图谱：总览展示 16 个学习领域及其关联强度，点击领域进入其模块与知识点布局，点击节点查看前置与关联关系。</desc>
+      <rect id="pkg-frame" x="0.5" y="0.5" width="100" height="100" rx="0"></rect>
+      <g id="pkg-viewport">
+        <g id="pkg-links"></g>
+        <g id="pkg-nodes"></g>
+      </g>
+    </svg>
+  </div>
+  <p id="pkg-detail" class="text-small" aria-live="polite"></p>
+  <div id="pkg-legend" class="text-small"></div>
+</div>
+<script id="pkg-data" type="application/json">{"n":[{"i":"D01","m":"编程环境与工具链","e":"Environment & Toolchain","t":"领域","p":null,"l":1,"d":"解释器安装、开发工具配置与工程化依赖管理"},{"i":"M01-1","m":"解释器与运行环境","e":"Interpreter & Runtime","t":"模块","p":"D01","l":1,"d":"程序如何被解释执行与环境配置"},{"i":"M01-2","m":"开发工具链","e":"Editors & Tooling","t":"模块","p":"D01","l":1,"d":"编辑器、调试器与代码质量工具"},{"i":"M01-3","m":"依赖与工程管理","e":"Dependency & Project Management","t":"模块","p":"D01","l":2,"d":"虚拟环境、包管理与项目组织"},{"i":"C0101","m":"Python 解释器","e":"Python interpreter","t":"知识点","p":"M01-1","l":1,"d":"执行 Python 代码的核心程序"},{"i":"C0102","m":"CPython 与其它实现","e":"CPython and implementations","t":"知识点","p":"M01-1","l":2,"d":"官方实现及 PyPy、Jython 等替代运行时"},{"i":"C0103","m":"交互式环境 REPL","e":"REPL shell","t":"知识点","p":"M01-1","l":1,"d":"逐行输入并即时查看运行结果"},{"i":"C0104","m":"脚本文件与执行","e":"running scripts","t":"知识点","p":"M01-1","l":1,"d":"用文件组织代码并从命令行运行"},{"i":"C0105","m":"命令行参数","e":"command-line arguments","t":"知识点","p":"M01-1","l":2,"d":"通过 sys.argv 向程序传入输入"},{"i":"C0106","m":"环境变量与 PATH","e":"environment variables","t":"知识点","p":"M01-1","l":2,"d":"影响解释器查找与运行配置"},{"i":"C0107","m":"代码编辑器与 IDE","e":"editor and IDE","t":"知识点","p":"M01-2","l":1,"d":"编写、运行与调试代码的主要工具"},{"i":"C0108","m":"代码格式化","e":"code formatting","t":"知识点","p":"M01-2","l":2,"d":"用 black、isort 自动统一代码风格"},{"i":"C0109","m":"静态检查","e":"linting","t":"知识点","p":"M01-2","l":2,"d":"用 ruff、flake8 提前发现潜在错误"},{"i":"C0110","m":"断点调试","e":"debugger and breakpoints","t":"知识点","p":"M01-2","l":2,"d":"暂停执行并检查变量与调用栈"},{"i":"C0111","m":"Jupyter Notebook","e":"Jupyter Notebook","t":"知识点","p":"M01-2","l":2,"d":"融合代码、结果与说明的交互文档"},{"i":"C0112","m":"交互式帮助","e":"help and dir","t":"知识点","p":"M01-2","l":1,"d":"在运行环境中查阅对象文档"},{"i":"C0113","m":"虚拟环境","e":"virtual environment","t":"知识点","p":"M01-3","l":2,"d":"为每个项目隔离独立的依赖"},{"i":"C0114","m":"pip 包管理","e":"pip package manager","t":"知识点","p":"M01-3","l":2,"d":"安装、升级与卸载第三方库"},{"i":"C0115","m":"依赖清单","e":"requirements file","t":"知识点","p":"M01-3","l":2,"d":"记录依赖版本以便复现环境"},{"i":"C0116","m":"项目目录结构","e":"project layout","t":"知识点","p":"M01-3","l":2,"d":"源码、测试与文档的目录约定"},{"i":"C0117","m":"Git 版本控制","e":"Git version control","t":"知识点","p":"M01-3","l":2,"d":"跟踪代码变更并与他人协作"},{"i":"C0118","m":"远程代码托管","e":"remote repository hosting","t":"知识点","p":"M01-3","l":3,"d":"在 GitHub、GitLab 上托管代码"},{"i":"D02","m":"基础语法","e":"Core Syntax","t":"领域","p":null,"l":1,"d":"程序的构成要素、书写规则与基本运算"},{"i":"M02-1","m":"词法与标识符","e":"Lexical & Identifiers","t":"模块","p":"D02","l":1,"d":"代码的基本书写单位与命名"},{"i":"M02-2","m":"变量与赋值","e":"Variables & Assignment","t":"模块","p":"D02","l":1,"d":"名字、对象与引用关系"},{"i":"M02-3","m":"运算符与表达式","e":"Operators & Expressions","t":"模块","p":"D02","l":1,"d":"算术与逻辑运算的写法"},{"i":"M02-4","m":"注释与编码风格","e":"Comments & Style","t":"模块","p":"D02","l":1,"d":"可读性与团队规范"},{"i":"C0201","m":"Python 程序结构","e":"program structure","t":"知识点","p":"M02-1","l":1,"d":"语句、缩进与执行顺序组成程序"},{"i":"C0202","m":"标识符命名规则","e":"identifier rules","t":"知识点","p":"M02-1","l":1,"d":"合法名字的字符要求与限制"},{"i":"C0203","m":"关键字","e":"keywords","t":"知识点","p":"M02-1","l":1,"d":"语言保留的专用单词"},{"i":"C0204","m":"缩进与代码块","e":"indentation and blocks","t":"知识点","p":"M02-1","l":1,"d":"用缩进表达语句的隶属关系"},{"i":"C0205","m":"语句与表达式","e":"statements vs expressions","t":"知识点","p":"M02-1","l":2,"d":"执行动作与产生值的区别"},{"i":"C0206","m":"大小写敏感","e":"case sensitivity","t":"知识点","p":"M02-1","l":1,"d":"Python 中的名字区分大小写"},{"i":"C0207","m":"变量与对象引用","e":"variables and references","t":"知识点","p":"M02-2","l":1,"d":"变量名指向内存中的对象"},{"i":"C0208","m":"动态类型","e":"dynamic typing","t":"知识点","p":"M02-2","l":2,"d":"类型随所赋对象自动确定"},{"i":"C0209","m":"多重赋值","e":"multiple assignment","t":"知识点","p":"M02-2","l":2,"d":"一次为多个变量赋值"},{"i":"C0210","m":"变量交换","e":"swapping values","t":"知识点","p":"M02-2","l":1,"d":"用元组解包交换两个变量的值"},{"i":"C0211","m":"命名规范","e":"naming conventions","t":"知识点","p":"M02-2","l":1,"d":"变量、函数、类的常用命名风格"},{"i":"C0212","m":"删除变量","e":"del statement","t":"知识点","p":"M02-2","l":2,"d":"用 del 解除名字与对象的绑定"},{"i":"C0213","m":"算术运算符","e":"arithmetic operators","t":"知识点","p":"M02-3","l":1,"d":"加减乘除、取余、整除与幂运算"},{"i":"C0214","m":"比较运算符","e":"comparison operators","t":"知识点","p":"M02-3","l":1,"d":"比较两个值并返回布尔结果"},{"i":"C0215","m":"逻辑运算符","e":"boolean operators","t":"知识点","p":"M02-3","l":1,"d":"and、or、not 组合多个条件"},{"i":"C0216","m":"位运算符","e":"bitwise operators","t":"知识点","p":"M02-3","l":3,"d":"对整数二进制位进行运算"},{"i":"C0217","m":"复合赋值运算符","e":"augmented assignment","t":"知识点","p":"M02-3","l":1,"d":"+=、-= 等简写赋值形式"},{"i":"C0218","m":"运算符优先级","e":"operator precedence","t":"知识点","p":"M02-3","l":2,"d":"表达式中的计算先后顺序"},{"i":"C0219","m":"注释","e":"comments","t":"知识点","p":"M02-4","l":1,"d":"用 # 为代码添加说明"},{"i":"C0220","m":"文档字符串","e":"docstring","t":"知识点","p":"M02-4","l":1,"d":"用三引号描述模块、函数与类"},{"i":"C0221","m":"PEP 8 编码风格","e":"PEP 8","t":"知识点","p":"M02-4","l":2,"d":"官方推荐的 Python 书写规范"},{"i":"C0222","m":"换行与续行","e":"line continuation","t":"知识点","p":"M02-4","l":2,"d":"长表达式与多行语句的书写方式"},{"i":"D03","m":"数据类型","e":"Data Types","t":"领域","p":null,"l":1,"d":"内置数据类型及其常用操作"},{"i":"M03-1","m":"数字类型","e":"Numbers","t":"模块","p":"D03","l":1,"d":"整数、浮点数与布尔值"},{"i":"M03-2","m":"字符串","e":"Strings","t":"模块","p":"D03","l":1,"d":"文本表示、索引切片与格式化"},{"i":"M03-3","m":"列表","e":"Lists","t":"模块","p":"D03","l":1,"d":"最常用的有序可变序列"},{"i":"M03-4","m":"元组与集合","e":"Tuples & Sets","t":"模块","p":"D03","l":2,"d":"不可变序列与去重容器"},{"i":"M03-5","m":"字典","e":"Dictionaries","t":"模块","p":"D03","l":2,"d":"键值对映射与嵌套结构"},{"i":"C0301","m":"整数 int","e":"int","t":"知识点","p":"M03-1","l":1,"d":"任意精度的整数类型"},{"i":"C0302","m":"浮点数 float","e":"float","t":"知识点","p":"M03-1","l":1,"d":"表示小数的浮点数值"},{"i":"C0303","m":"复数 complex","e":"complex","t":"知识点","p":"M03-1","l":3,"d":"包含实部与虚部的数值类型"},{"i":"C0304","m":"数值内置函数","e":"numeric builtins","t":"知识点","p":"M03-1","l":2,"d":"abs、round、divmod、pow 等"},{"i":"C0305","m":"类型转换","e":"type conversion","t":"知识点","p":"M03-1","l":1,"d":"int、float、str 之间的显式转换"},{"i":"C0306","m":"布尔类型 bool","e":"bool","t":"知识点","p":"M03-1","l":1,"d":"只有 True 与 False 两种取值"},{"i":"C0307","m":"字符串创建与转义","e":"string literals","t":"知识点","p":"M03-2","l":1,"d":"引号、转义字符与特殊符号"},{"i":"C0308","m":"字符串索引","e":"string indexing","t":"知识点","p":"M03-2","l":1,"d":"通过下标访问单个字符"},{"i":"C0309","m":"字符串切片","e":"string slicing","t":"知识点","p":"M03-2","l":2,"d":"用 start:stop:step 截取子串"},{"i":"C0310","m":"字符串常用方法","e":"string methods","t":"知识点","p":"M03-2","l":2,"d":"upper、strip、split、replace 等"},{"i":"C0311","m":"字符串格式化","e":"string formatting","t":"知识点","p":"M03-2","l":2,"d":"f-string 与 format 占位替换"},{"i":"C0312","m":"字符串不可变性","e":"string immutability","t":"知识点","p":"M03-2","l":2,"d":"字符串创建后不能原地修改"},{"i":"C0313","m":"原始字符串","e":"raw string","t":"知识点","p":"M03-2","l":2,"d":"用 r 前缀关闭转义解析"},{"i":"C0314","m":"多行字符串","e":"multiline string","t":"知识点","p":"M03-2","l":1,"d":"三引号书写跨行文本"},{"i":"C0315","m":"列表创建","e":"list literals","t":"知识点","p":"M03-3","l":1,"d":"用中括号定义有序可变序列"},{"i":"C0316","m":"列表索引与切片","e":"list indexing","t":"知识点","p":"M03-3","l":1,"d":"访问与截取列表元素"},{"i":"C0317","m":"列表增删改","e":"list mutation","t":"知识点","p":"M03-3","l":2,"d":"append、insert、pop、remove 等操作"},{"i":"C0318","m":"列表排序","e":"list sorting","t":"知识点","p":"M03-3","l":2,"d":"sort 与 sorted 的升序降序控制"},{"i":"C0319","m":"列表反查与统计","e":"reverse, count, index","t":"知识点","p":"M03-3","l":2,"d":"反转、计数与查找元素位置"},{"i":"C0320","m":"列表浅拷贝","e":"list copy","t":"知识点","p":"M03-3","l":3,"d":"赋值、copy 与切片复制的区别"},{"i":"C0321","m":"嵌套列表","e":"nested lists","t":"知识点","p":"M03-3","l":2,"d":"用列表表示二维表格数据"},{"i":"C0322","m":"可变对象与引用","e":"mutable references","t":"知识点","p":"M03-3","l":3,"d":"共享引用导致的数据被意外修改"},{"i":"C0323","m":"元组定义","e":"tuple literals","t":"知识点","p":"M03-4","l":1,"d":"用圆括号定义不可变序列"},{"i":"C0324","m":"元组解包","e":"tuple unpacking","t":"知识点","p":"M03-4","l":2,"d":"一次取出多个元素并赋值"},{"i":"C0325","m":"集合定义","e":"set","t":"知识点","p":"M03-4","l":2,"d":"无序且元素不重复的容器"},{"i":"C0326","m":"集合运算","e":"set operations","t":"知识点","p":"M03-4","l":3,"d":"交集、并集、差集与对称差"},{"i":"C0327","m":"集合去重","e":"deduplication with sets","t":"知识点","p":"M03-4","l":2,"d":"利用集合快速去除重复元素"},{"i":"C0328","m":"不可变集合 frozenset","e":"frozenset","t":"知识点","p":"M03-4","l":3,"d":"可作为字典键的集合类型"},{"i":"C0329","m":"字典定义","e":"dict","t":"知识点","p":"M03-5","l":2,"d":"以键值对形式存储映射数据"},{"i":"C0330","m":"字典访问与 get","e":"dict access","t":"知识点","p":"M03-5","l":2,"d":"按键取值并设置默认值"},{"i":"C0331","m":"字典遍历","e":"iterating dicts","t":"知识点","p":"M03-5","l":2,"d":"遍历键、值与键值对"},{"i":"C0332","m":"字典更新与删除","e":"dict update and pop","t":"知识点","p":"M03-5","l":2,"d":"update、pop 与键存在性判断"},{"i":"C0333","m":"字典键的要求","e":"hashable keys","t":"知识点","p":"M03-5","l":3,"d":"键必须可哈希且唯一"},{"i":"C0334","m":"嵌套字典","e":"nested dicts","t":"知识点","p":"M03-5","l":2,"d":"用嵌套字典表示层级化数据"},{"i":"D04","m":"流程控制","e":"Control Flow","t":"领域","p":null,"l":1,"d":"用条件与循环改变程序的执行路径"},{"i":"M04-1","m":"条件分支","e":"Conditionals","t":"模块","p":"D04","l":1,"d":"按条件选择要执行的代码"},{"i":"M04-2","m":"循环结构","e":"Loops","t":"模块","p":"D04","l":1,"d":"重复执行与循环控制"},{"i":"M04-3","m":"推导式与迭代工具","e":"Comprehensions & Iteration","t":"模块","p":"D04","l":2,"d":"简洁高效的遍历与构造写法"},{"i":"C0401","m":"布尔表达式","e":"boolean expressions","t":"知识点","p":"M04-1","l":1,"d":"构成条件判断的表达式"},{"i":"C0402","m":"if 语句","e":"if statement","t":"知识点","p":"M04-1","l":1,"d":"条件成立时执行代码块"},{"i":"C0403","m":"if-else 分支","e":"if else","t":"知识点","p":"M04-1","l":1,"d":"在两种结果中二选一"},{"i":"C0404","m":"elif 多分支","e":"elif chains","t":"知识点","p":"M04-1","l":1,"d":"按顺序判断多个条件"},{"i":"C0405","m":"条件表达式","e":"conditional expression","t":"知识点","p":"M04-1","l":2,"d":"一行完成的分支取值写法"},{"i":"C0406","m":"真值判断","e":"truthiness","t":"知识点","p":"M04-1","l":2,"d":"对象被视为真或假的规则"},{"i":"C0407","m":"while 循环","e":"while loop","t":"知识点","p":"M04-2","l":1,"d":"条件成立时反复执行代码块"},{"i":"C0408","m":"for 循环","e":"for loop","t":"知识点","p":"M04-2","l":1,"d":"遍历序列或可迭代对象"},{"i":"C0409","m":"range 与循环次数","e":"range","t":"知识点","p":"M04-2","l":1,"d":"生成整数序列控制循环次数"},{"i":"C0410","m":"enumerate 索引遍历","e":"enumerate","t":"知识点","p":"M04-2","l":2,"d":"同时取得下标与元素"},{"i":"C0411","m":"zip 并行遍历","e":"zip","t":"知识点","p":"M04-2","l":2,"d":"同时遍历多个序列"},{"i":"C0412","m":"break 与 continue","e":"break and continue","t":"知识点","p":"M04-2","l":2,"d":"提前结束或跳过本轮循环"},{"i":"C0413","m":"循环 else 子句","e":"loop else","t":"知识点","p":"M04-2","l":3,"d":"循环未被 break 中断时执行"},{"i":"C0414","m":"嵌套循环","e":"nested loops","t":"知识点","p":"M04-2","l":2,"d":"在循环内部再写循环"},{"i":"C0415","m":"列表推导式","e":"list comprehension","t":"知识点","p":"M04-3","l":2,"d":"一行生成新的列表"},{"i":"C0416","m":"集合与字典推导式","e":"set and dict comprehensions","t":"知识点","p":"M04-3","l":2,"d":"用推导式构造集合与字典"},{"i":"C0417","m":"带条件的推导式","e":"filtered comprehension","t":"知识点","p":"M04-3","l":2,"d":"在推导式中加入过滤条件"},{"i":"C0418","m":"迭代协议","e":"iteration protocol","t":"知识点","p":"M04-3","l":3,"d":"for 循环背后的迭代器机制"},{"i":"C0419","m":"生成器表达式","e":"generator expression","t":"知识点","p":"M04-3","l":3,"d":"惰性求值的推导式写法"},{"i":"C0420","m":"循环的退出控制","e":"loop exit control","t":"知识点","p":"M04-3","l":2,"d":"用条件或 break 避免死循环"},{"i":"C0421","m":"遍历方式与性能","e":"iteration performance","t":"知识点","p":"M04-3","l":3,"d":"不同遍历写法的效率差异"},{"i":"C0422","m":"循环惯用模式","e":"common loop patterns","t":"知识点","p":"M04-3","l":2,"d":"累加、查找、计数等典型写法"},{"i":"D05","m":"函数与编程范式","e":"Functions & Paradigms","t":"领域","p":null,"l":2,"d":"用函数封装逻辑并组织可复用代码"},{"i":"M05-1","m":"函数定义与调用","e":"Defining Functions","t":"模块","p":"D05","l":1,"d":"函数的基本写法与返回值"},{"i":"M05-2","m":"参数机制","e":"Parameters","t":"模块","p":"D05","l":2,"d":"各种传参方式与规则"},{"i":"M05-3","m":"作用域与闭包","e":"Scope & Closures","t":"模块","p":"D05","l":3,"d":"名字查找规则与闭包结构"},{"i":"M05-4","m":"高阶函数与装饰器","e":"Higher-order Functions","t":"模块","p":"D05","l":3,"d":"把函数当作数据使用"},{"i":"C0501","m":"定义函数","e":"def","t":"知识点","p":"M05-1","l":1,"d":"用 def 定义可复用的代码块"},{"i":"C0502","m":"调用函数","e":"calling functions","t":"知识点","p":"M05-1","l":1,"d":"通过函数名与实参执行函数"},{"i":"C0503","m":"返回值 return","e":"return","t":"知识点","p":"M05-1","l":1,"d":"把计算结果交回调用处"},{"i":"C0504","m":"函数文档与注解","e":"function docs and annotations","t":"知识点","p":"M05-1","l":2,"d":"用文档字符串描述函数用途"},{"i":"C0505","m":"函数设计原则","e":"function design","t":"知识点","p":"M05-1","l":2,"d":"单一职责与清晰命名"},{"i":"C0506","m":"递归函数","e":"recursion","t":"知识点","p":"M05-1","l":3,"d":"函数调用自身来求解问题"},{"i":"C0507","m":"递归与迭代的取舍","e":"recursion vs iteration","t":"知识点","p":"M05-1","l":3,"d":"两种重复结构的适用场景"},{"i":"C0508","m":"内置函数与自定义函数","e":"builtins vs user functions","t":"知识点","p":"M05-1","l":2,"d":"优先复用内置能力再自建函数"},{"i":"C0509","m":"位置参数","e":"positional arguments","t":"知识点","p":"M05-2","l":1,"d":"按顺序传入的实参"},{"i":"C0510","m":"关键字参数","e":"keyword arguments","t":"知识点","p":"M05-2","l":2,"d":"按参数名传参与可读性提升"},{"i":"C0511","m":"默认参数值","e":"default arguments","t":"知识点","p":"M05-2","l":2,"d":"省略实参时使用的默认值"},{"i":"C0512","m":"可变位置参数","e":"*args","t":"知识点","p":"M05-2","l":3,"d":"接收任意数量的位置参数"},{"i":"C0513","m":"可变关键字参数","e":"**kwargs","t":"知识点","p":"M05-2","l":3,"d":"接收任意数量的关键字参数"},{"i":"C0514","m":"参数解包","e":"argument unpacking","t":"知识点","p":"M05-2","l":3,"d":"用星号展开序列或字典传参"},{"i":"C0515","m":"仅限关键字参数","e":"keyword-only arguments","t":"知识点","p":"M05-2","l":4,"d":"强制以关键字形式传参"},{"i":"C0516","m":"参数与可变对象","e":"arguments and mutable objects","t":"知识点","p":"M05-2","l":3,"d":"传引用带来的副作用风险"},{"i":"C0517","m":"局部变量与全局变量","e":"local and global variables","t":"知识点","p":"M05-3","l":2,"d":"名字的可见范围"},{"i":"C0518","m":"LEGB 作用域规则","e":"LEGB rule","t":"知识点","p":"M05-3","l":3,"d":"Python 查找名字的先后顺序"},{"i":"C0519","m":"global 与 nonlocal","e":"global and nonlocal","t":"知识点","p":"M05-3","l":3,"d":"在函数内修改外层变量"},{"i":"C0520","m":"嵌套函数","e":"nested functions","t":"知识点","p":"M05-3","l":3,"d":"在函数内部定义函数"},{"i":"C0521","m":"闭包","e":"closure","t":"知识点","p":"M05-3","l":3,"d":"记住外层变量的函数对象"},{"i":"C0522","m":"变量与对象生命周期","e":"object lifetime","t":"知识点","p":"M05-3","l":3,"d":"对象的创建、引用与回收时机"},{"i":"C0523","m":"作用域常见陷阱","e":"scope pitfalls","t":"知识点","p":"M05-3","l":3,"d":"循环变量与延迟绑定带来的问题"},{"i":"C0524","m":"一等函数","e":"first-class functions","t":"知识点","p":"M05-4","l":3,"d":"函数可以像数据一样传递"},{"i":"C0525","m":"lambda 表达式","e":"lambda","t":"知识点","p":"M05-4","l":3,"d":"匿名函数的写法与使用限制"},{"i":"C0526","m":"map 与 filter","e":"map and filter","t":"知识点","p":"M05-4","l":3,"d":"对序列做批量变换与过滤"},{"i":"C0527","m":"排序关键字 key","e":"sort key","t":"知识点","p":"M05-4","l":3,"d":"用函数自定义排序规则"},{"i":"C0528","m":"装饰器","e":"decorator","t":"知识点","p":"M05-4","l":3,"d":"在不改动源码的前提下增强函数功能"},{"i":"C0529","m":"functools 工具","e":"functools","t":"知识点","p":"M05-4","l":3,"d":"reduce、lru_cache 等函数工具"},{"i":"C0530","m":"函数式编程思想","e":"functional programming","t":"知识点","p":"M05-4","l":3,"d":"纯函数、不可变数据与组合"},{"i":"D06","m":"模块与包","e":"Modules & Packages","t":"领域","p":null,"l":2,"d":"组织、复用与分发 Python 代码"},{"i":"M06-1","m":"模块与导入","e":"Modules & Imports","t":"模块","p":"D06","l":2,"d":"模块的导入方式与查找过程"},{"i":"M06-2","m":"包与命名空间","e":"Packages & Namespace","t":"模块","p":"D06","l":2,"d":"用包组织多个模块"},{"i":"M06-3","m":"打包与分发","e":"Packaging & Distribution","t":"模块","p":"D06","l":3,"d":"把项目打包并发布出去"},{"i":"C0601","m":"模块的概念","e":"module","t":"知识点","p":"M06-1","l":2,"d":"一个 .py 文件就是一个模块"},{"i":"C0602","m":"import 语句","e":"import statement","t":"知识点","p":"M06-1","l":2,"d":"导入模块并访问其中的成员"},{"i":"C0603","m":"from-import","e":"from import","t":"知识点","p":"M06-1","l":2,"d":"只导入需要的名字"},{"i":"C0604","m":"模块搜索路径","e":"module search path","t":"知识点","p":"M06-1","l":3,"d":"解释器查找模块的目录顺序"},{"i":"C0605","m":"__name__ 与入口判断","e":"__name__ and __main__","t":"知识点","p":"M06-1","l":3,"d":"区分模块被导入还是直接运行"},{"i":"C0606","m":"代码拆分与复用","e":"code reuse","t":"知识点","p":"M06-1","l":2,"d":"按职责把代码拆成多个模块"},{"i":"C0607","m":"包与 __init__","e":"package and __init__","t":"知识点","p":"M06-2","l":2,"d":"用目录组织多个相关模块"},{"i":"C0608","m":"子包与相对导入","e":"subpackages","t":"知识点","p":"M06-2","l":3,"d":"包内部的导入写法"},{"i":"C0609","m":"命名空间与命名冲突","e":"namespace conflicts","t":"知识点","p":"M06-2","l":3,"d":"规避模块与名字的冲突"},{"i":"C0610","m":"标准库与第三方库","e":"stdlib vs third-party","t":"知识点","p":"M06-2","l":2,"d":"两类可复用代码来源的选择"},{"i":"C0611","m":"循环导入","e":"circular imports","t":"知识点","p":"M06-2","l":4,"d":"模块互相引用引发的问题"},{"i":"C0612","m":"依赖版本约束","e":"version constraints","t":"知识点","p":"M06-2","l":3,"d":"版本号语义与兼容性控制"},{"i":"C0613","m":"项目打包","e":"packaging","t":"知识点","p":"M06-3","l":4,"d":"把项目整理成可分发的形式"},{"i":"C0614","m":"PyPI 发布","e":"PyPI publishing","t":"知识点","p":"M06-3","l":4,"d":"将包发布到公共仓库供他人安装"},{"i":"C0615","m":"模块缓存与重载","e":"module caching","t":"知识点","p":"M06-3","l":3,"d":"已导入模块的缓存与重载机制"},{"i":"C0616","m":"命令行入口脚本","e":"console entry point","t":"知识点","p":"M06-3","l":3,"d":"为项目提供命令行入口"},{"i":"D07","m":"面向对象编程","e":"Object-Oriented Programming","t":"领域","p":null,"l":3,"d":"用类与对象组织复杂程序结构"},{"i":"M07-1","m":"类与对象基础","e":"Classes & Instances","t":"模块","p":"D07","l":2,"d":"类的定义与实例化"},{"i":"M07-2","m":"继承与方法解析","e":"Inheritance & MRO","t":"模块","p":"D07","l":3,"d":"继承体系与方法查找顺序"},{"i":"M07-3","m":"魔术方法","e":"Magic Methods","t":"模块","p":"D07","l":3,"d":"让对象融入语言内建行为"},{"i":"M07-4","m":"属性与封装","e":"Attributes & Encapsulation","t":"模块","p":"D07","l":3,"d":"控制属性的访问与保护"},{"i":"M07-5","m":"数据类与设计实践","e":"Dataclasses & Design","t":"模块","p":"D07","l":4,"d":"面向对象的设计与重构实践"},{"i":"C0701","m":"面向对象思想","e":"OOP concepts","t":"知识点","p":"M07-1","l":2,"d":"用对象封装数据与行为的思路"},{"i":"C0702","m":"类的定义","e":"class definition","t":"知识点","p":"M07-1","l":2,"d":"用 class 描述一类对象的模板"},{"i":"C0703","m":"实例与属性","e":"instances and attributes","t":"知识点","p":"M07-1","l":2,"d":"每个对象各自持有的数据"},{"i":"C0704","m":"__init__ 构造方法","e":"__init__","t":"知识点","p":"M07-1","l":2,"d":"创建对象时初始化状态"},{"i":"C0705","m":"self 的含义","e":"self","t":"知识点","p":"M07-1","l":2,"d":"实例方法指向对象自身的参数"},{"i":"C0706","m":"实例方法与类方法","e":"instance and class methods","t":"知识点","p":"M07-1","l":3,"d":"绑定对象与绑定类的方法区别"},{"i":"C0707","m":"静态方法","e":"staticmethod","t":"知识点","p":"M07-1","l":3,"d":"不依赖实例状态的工具方法"},{"i":"C0708","m":"继承","e":"inheritance","t":"知识点","p":"M07-2","l":3,"d":"子类复用父类的属性与方法"},{"i":"C0709","m":"方法重写","e":"method overriding","t":"知识点","p":"M07-2","l":3,"d":"子类替换父类的实现"},{"i":"C0710","m":"super 调用父类","e":"super()","t":"知识点","p":"M07-2","l":3,"d":"在子类中复用父类的实现"},{"i":"C0711","m":"MRO 方法解析顺序","e":"MRO","t":"知识点","p":"M07-2","l":4,"d":"多重继承下的属性查找顺序"},{"i":"C0712","m":"多重继承","e":"multiple inheritance","t":"知识点","p":"M07-2","l":4,"d":"一个类同时继承多个父类"},{"i":"C0713","m":"抽象基类","e":"abstract base class","t":"知识点","p":"M07-2","l":4,"d":"约束子类必须实现的方法"},{"i":"C0714","m":"组合优于继承","e":"composition over inheritance","t":"知识点","p":"M07-2","l":4,"d":"用包含关系替代深层继承"},{"i":"C0715","m":"__str__ 打印表示","e":"__str__","t":"知识点","p":"M07-3","l":3,"d":"定义对象面向用户的输出"},{"i":"C0716","m":"__repr__ 调试表示","e":"__repr__","t":"知识点","p":"M07-3","l":3,"d":"面向调试的对象表示形式"},{"i":"C0717","m":"__eq__ 与 __hash__","e":"__eq__ and __hash__","t":"知识点","p":"M07-3","l":4,"d":"自定义相等判断与哈希值"},{"i":"C0718","m":"运算符重载","e":"operator overloading","t":"知识点","p":"M07-3","l":4,"d":"让对象支持加减等运算"},{"i":"C0719","m":"__len__ 与容器协议","e":"container protocol","t":"知识点","p":"M07-3","l":4,"d":"让对象像容器一样被使用"},{"i":"C0720","m":"__call__ 可调用对象","e":"__call__","t":"知识点","p":"M07-3","l":4,"d":"让实例像函数一样被调用"},{"i":"C0721","m":"封装与私有属性","e":"encapsulation","t":"知识点","p":"M07-4","l":3,"d":"用下划线约定访问边界"},{"i":"C0722","m":"property 属性","e":"property","t":"知识点","p":"M07-4","l":3,"d":"用方法实现受控的属性访问"},{"i":"C0723","m":"描述符","e":"descriptor","t":"知识点","p":"M07-4","l":4,"d":"可复用的属性访问逻辑"},{"i":"C0724","m":"类属性与实例属性","e":"class vs instance attributes","t":"知识点","p":"M07-4","l":3,"d":"两种属性的作用范围差异"},{"i":"C0725","m":"__slots__ 限制属性","e":"__slots__","t":"知识点","p":"M07-4","l":4,"d":"限制实例属性并减少内存占用"},{"i":"C0726","m":"对象拷贝与比较","e":"copy and comparison","t":"知识点","p":"M07-4","l":3,"d":"浅拷贝、深拷贝与相等判断"},{"i":"C0727","m":"数据类 dataclass","e":"dataclass","t":"知识点","p":"M07-5","l":4,"d":"自动生成样板方法的数据容器"},{"i":"C0728","m":"枚举 Enum","e":"Enum","t":"知识点","p":"M07-5","l":4,"d":"定义有限取值的常量集合"},{"i":"C0729","m":"职责划分与设计原则","e":"design principles","t":"知识点","p":"M07-5","l":4,"d":"高内聚低耦合的组织方式"},{"i":"C0730","m":"常见设计模式","e":"design patterns","t":"知识点","p":"M07-5","l":4,"d":"单例、工厂、观察者等经典模式"},{"i":"C0731","m":"对象序列化","e":"object serialization","t":"知识点","p":"M07-5","l":4,"d":"对象与可存储结构之间的转换"},{"i":"C0732","m":"面向对象重构","e":"OOP refactoring","t":"知识点","p":"M07-5","l":4,"d":"把过程式代码改造为对象结构"},{"i":"D08","m":"异常处理与调试","e":"Exceptions & Debugging","t":"领域","p":null,"l":2,"d":"让程序在出错时保持可控与可诊断"},{"i":"M08-1","m":"异常体系与报错信息","e":"Exception Model","t":"模块","p":"D08","l":2,"d":"异常的分类、传播与阅读"},{"i":"M08-2","m":"异常处理语句","e":"Handling Exceptions","t":"模块","p":"D08","l":2,"d":"try 语句族与资源收尾"},{"i":"M08-3","m":"自定义异常与断言","e":"Custom Exceptions","t":"模块","p":"D08","l":3,"d":"表达业务语义的错误类型"},{"i":"C0801","m":"异常的概念","e":"exception concept","t":"知识点","p":"M08-1","l":2,"d":"运行时错误导致的中断与传播"},{"i":"C0802","m":"内置异常类型","e":"builtin exceptions","t":"知识点","p":"M08-1","l":2,"d":"ValueError、TypeError 等常见异常"},{"i":"C0803","m":"异常堆栈信息","e":"traceback","t":"知识点","p":"M08-1","l":2,"d":"从报错信息定位出错的代码位置"},{"i":"C0804","m":"异常传播机制","e":"exception propagation","t":"知识点","p":"M08-1","l":3,"d":"未捕获的异常沿调用栈向上抛出"},{"i":"C0805","m":"缺陷与异常的区别","e":"bugs vs exceptions","t":"知识点","p":"M08-1","l":3,"d":"逻辑缺陷、运行时错误与异常的关系"},{"i":"C0806","m":"语法错误与运行时错误","e":"syntax vs runtime errors","t":"知识点","p":"M08-1","l":2,"d":"两类错误的成因与排查方式"},{"i":"C0807","m":"try-except","e":"try except","t":"知识点","p":"M08-2","l":2,"d":"捕获异常并给出处理方案"},{"i":"C0808","m":"捕获多种异常","e":"multiple except clauses","t":"知识点","p":"M08-2","l":2,"d":"分别处理不同的异常类型"},{"i":"C0809","m":"else 子句","e":"try else","t":"知识点","p":"M08-2","l":3,"d":"未发生异常时执行的代码"},{"i":"C0810","m":"finally 与资源释放","e":"finally","t":"知识点","p":"M08-2","l":2,"d":"无论是否出错都要执行的收尾"},{"i":"C0811","m":"重新抛出异常","e":"re-raise","t":"知识点","p":"M08-2","l":3,"d":"处理记录后继续向上抛出"},{"i":"C0812","m":"异常捕获的粒度","e":"exception granularity","t":"知识点","p":"M08-2","l":3,"d":"避免过宽捕获掩盖真实问题"},{"i":"C0813","m":"异常的使用边界","e":"when to use exceptions","t":"知识点","p":"M08-2","l":3,"d":"异常与控制流的合理取舍"},{"i":"C0814","m":"自定义异常类","e":"custom exception class","t":"知识点","p":"M08-3","l":3,"d":"定义带业务语义的异常类型"},{"i":"C0815","m":"raise 抛出异常","e":"raise","t":"知识点","p":"M08-3","l":2,"d":"主动触发异常并给出原因"},{"i":"C0816","m":"异常链 from","e":"exception chaining","t":"知识点","p":"M08-3","l":4,"d":"保留原始异常上下文"},{"i":"C0817","m":"assert 断言","e":"assert","t":"知识点","p":"M08-3","l":2,"d":"校验程序运行时假设"},{"i":"C0818","m":"记录异常日志","e":"logging exceptions","t":"知识点","p":"M08-3","l":3,"d":"在异常处记录诊断信息"},{"i":"D09","m":"文件与数据持久化","e":"Files & Data Persistence","t":"领域","p":null,"l":2,"d":"读写文件、路径操作与数据序列化"},{"i":"M09-1","m":"文件读写","e":"File IO","t":"模块","p":"D09","l":2,"d":"打开、读取与写入文件"},{"i":"M09-2","m":"路径与目录操作","e":"Paths & Directories","t":"模块","p":"D09","l":2,"d":"文件系统上的定位与管理"},{"i":"M09-3","m":"数据序列化与存储","e":"Serialization","t":"模块","p":"D09","l":3,"d":"把数据保存成可复用的格式"},{"i":"C0901","m":"open 与文件模式","e":"open modes","t":"知识点","p":"M09-1","l":2,"d":"读写追加与二进制模式的选择"},{"i":"C0902","m":"读取文件","e":"reading files","t":"知识点","p":"M09-1","l":2,"d":"read、readline、readlines 的用法"},{"i":"C0903","m":"写入文件","e":"writing files","t":"知识点","p":"M09-1","l":2,"d":"write 与 writelines 输出内容"},{"i":"C0904","m":"with 自动关闭文件","e":"with statement for files","t":"知识点","p":"M09-1","l":2,"d":"上下文管理器确保资源释放"},{"i":"C0905","m":"文本编码与乱码","e":"encoding","t":"知识点","p":"M09-1","l":2,"d":"UTF-8 编码与解码问题的处理"},{"i":"C0906","m":"大文件逐行处理","e":"streaming large files","t":"知识点","p":"M09-1","l":3,"d":"逐行迭代避免内存暴涨"},{"i":"C0907","m":"文件指针与定位","e":"seek and tell","t":"知识点","p":"M09-1","l":3,"d":"控制文件读写位置"},{"i":"C0908","m":"pathlib 路径对象","e":"pathlib","t":"知识点","p":"M09-2","l":3,"d":"面向对象的路径处理方式"},{"i":"C0909","m":"目录遍历","e":"directory traversal","t":"知识点","p":"M09-2","l":2,"d":"列出与递归遍历目录内容"},{"i":"C0910","m":"创建与删除文件","e":"create and delete","t":"知识点","p":"M09-2","l":2,"d":"新建、改名与删除文件目录"},{"i":"C0911","m":"文件属性与判断","e":"file attributes","t":"知识点","p":"M09-2","l":2,"d":"判断存在性、类型与大小"},{"i":"C0912","m":"os.path 常用函数","e":"os.path","t":"知识点","p":"M09-2","l":2,"d":"拼接路径与提取扩展名"},{"i":"C0913","m":"临时文件与目录","e":"tempfile","t":"知识点","p":"M09-2","l":3,"d":"安全地创建临时文件"},{"i":"C0914","m":"CSV 读写","e":"csv module","t":"知识点","p":"M09-3","l":2,"d":"表格数据的文本存储与解析"},{"i":"C0915","m":"JSON 读写","e":"json module","t":"知识点","p":"M09-3","l":2,"d":"结构化数据的通用交换格式"},{"i":"C0916","m":"pickle 序列化","e":"pickle","t":"知识点","p":"M09-3","l":3,"d":"Python 对象的二进制序列化"},{"i":"C0917","m":"持久化方案选择","e":"choosing storage","t":"知识点","p":"M09-3","l":3,"d":"文本、二进制与数据库的取舍"},{"i":"C0918","m":"配置文件的读写","e":"config files","t":"知识点","p":"M09-3","l":2,"d":"用 ini、yaml、env 保存配置"},{"i":"D10","m":"常用标准库","e":"Standard Library","t":"领域","p":null,"l":3,"d":"开箱即用的标准库模块与工具"},{"i":"M10-1","m":"内置工具与容器","e":"Builtins & Containers","t":"模块","p":"D10","l":3,"d":"内置函数与增强容器类型"},{"i":"M10-2","m":"日期与时间","e":"Date & Time","t":"模块","p":"D10","l":3,"d":"时间表示、运算与格式转换"},{"i":"M10-3","m":"数学与随机","e":"Math & Random","t":"模块","p":"D10","l":3,"d":"数值计算、随机与统计基础"},{"i":"M10-4","m":"正则表达式","e":"Regular Expressions","t":"模块","p":"D10","l":4,"d":"文本模式匹配与提取"},{"i":"M10-5","m":"系统交互与日志","e":"System & Logging","t":"模块","p":"D10","l":3,"d":"与操作系统交互并记录运行信息"},{"i":"C1001","m":"iter 与 next","e":"iter and next","t":"知识点","p":"M10-1","l":3,"d":"手动驱动迭代器"},{"i":"C1002","m":"常用内置函数","e":"builtin functions","t":"知识点","p":"M10-1","l":2,"d":"len、sum、min、max、any、all"},{"i":"C1003","m":"itertools 迭代工具","e":"itertools","t":"知识点","p":"M10-1","l":4,"d":"排列组合与链式迭代"},{"i":"C1004","m":"collections 容器","e":"collections","t":"知识点","p":"M10-1","l":4,"d":"Counter、defaultdict、deque 等"},{"i":"C1005","m":"调试与性能工具","e":"debugging tools","t":"知识点","p":"M10-1","l":3,"d":"dis、timeit、traceback 等模块"},{"i":"C1006","m":"contextlib 工具","e":"contextlib","t":"知识点","p":"M10-1","l":4,"d":"简化上下文管理器的编写"},{"i":"C1007","m":"datetime 日期时间","e":"datetime","t":"知识点","p":"M10-2","l":3,"d":"日期与时间的表示和运算"},{"i":"C1008","m":"时间戳与 time 模块","e":"time","t":"知识点","p":"M10-2","l":3,"d":"时间戳获取与定时控制"},{"i":"C1009","m":"日期格式化与解析","e":"strftime and strptime","t":"知识点","p":"M10-2","l":3,"d":"文本与日期对象的相互转换"},{"i":"C1010","m":"timedelta 时间差","e":"timedelta","t":"知识点","p":"M10-2","l":3,"d":"时间间隔的计算与偏移"},{"i":"C1011","m":"时区处理","e":"timezone","t":"知识点","p":"M10-2","l":4,"d":"本地时间与 UTC 之间的转换"},{"i":"C1012","m":"日期计算实践","e":"date arithmetic","t":"知识点","p":"M10-2","l":3,"d":"年龄、工期等常见日期计算"},{"i":"C1013","m":"math 数学模块","e":"math","t":"知识点","p":"M10-3","l":3,"d":"常用数学函数与常量"},{"i":"C1014","m":"random 随机模块","e":"random","t":"知识点","p":"M10-3","l":3,"d":"随机数与随机抽样"},{"i":"C1015","m":"随机种子","e":"random seed","t":"知识点","p":"M10-3","l":3,"d":"让随机结果可复现"},{"i":"C1016","m":"statistics 统计模块","e":"statistics","t":"知识点","p":"M10-3","l":3,"d":"均值、中位数等统计量"},{"i":"C1017","m":"decimal 精确计算","e":"decimal","t":"知识点","p":"M10-3","l":4,"d":"定点小数与精度控制"},{"i":"C1018","m":"fractions 分数运算","e":"fractions","t":"知识点","p":"M10-3","l":4,"d":"精确的有理数运算"},{"i":"C1019","m":"正则表达式基础","e":"regex basics","t":"知识点","p":"M10-4","l":4,"d":"用模式描述文本结构"},{"i":"C1020","m":"常用元字符","e":"metacharacters","t":"知识点","p":"M10-4","l":4,"d":"字符类、量词与锚点"},{"i":"C1021","m":"re 模块函数","e":"re module","t":"知识点","p":"M10-4","l":4,"d":"search、match、findall、sub 的用法"},{"i":"C1022","m":"分组与捕获","e":"groups and capture","t":"知识点","p":"M10-4","l":4,"d":"提取匹配到的子串"},{"i":"C1023","m":"贪婪与非贪婪匹配","e":"greedy vs lazy","t":"知识点","p":"M10-4","l":4,"d":"精细控制匹配范围"},{"i":"C1024","m":"正则的可读性与性能","e":"regex performance","t":"知识点","p":"M10-4","l":4,"d":"复杂模式的优化与维护"},{"i":"C1025","m":"os 与 sys 模块","e":"os and sys","t":"知识点","p":"M10-5","l":3,"d":"与操作系统和解释器交互"},{"i":"C1026","m":"subprocess 调用外部命令","e":"subprocess","t":"知识点","p":"M10-5","l":4,"d":"运行命令并获取输出"},{"i":"C1027","m":"logging 日志","e":"logging","t":"知识点","p":"M10-5","l":3,"d":"分级记录程序运行信息"},{"i":"C1028","m":"argparse 参数解析","e":"argparse","t":"知识点","p":"M10-5","l":3,"d":"构建命令行工具的参数界面"},{"i":"C1029","m":"shutil 文件操作","e":"shutil","t":"知识点","p":"M10-5","l":3,"d":"复制、移动与打包目录"},{"i":"C1030","m":"跨平台兼容处理","e":"cross-platform scripts","t":"知识点","p":"M10-5","l":3,"d":"判断平台差异并做兼容处理"},{"i":"D11","m":"高级特性与语言机制","e":"Advanced Language Features","t":"领域","p":null,"l":4,"d":"迭代器、上下文协议、类型注解与元编程"},{"i":"M11-1","m":"迭代器与生成器","e":"Iterators & Generators","t":"模块","p":"D11","l":3,"d":"惰性计算与流式数据处理"},{"i":"M11-2","m":"上下文管理器","e":"Context Managers","t":"模块","p":"D11","l":3,"d":"资源获取与释放的协议"},{"i":"M11-3","m":"类型注解与数据模型","e":"Typing & Data Model","t":"模块","p":"D11","l":3,"d":"类型系统与可变性设计"},{"i":"M11-4","m":"元编程与性能","e":"Metaprogramming & Performance","t":"模块","p":"D11","l":4,"d":"运行机制、性能与内存分析"},{"i":"C1101","m":"可迭代对象与迭代器","e":"iterable vs iterator","t":"知识点","p":"M11-1","l":3,"d":"迭代协议中的两种角色"},{"i":"C1102","m":"生成器函数 yield","e":"yield","t":"知识点","p":"M11-1","l":3,"d":"逐步产出值的函数"},{"i":"C1103","m":"生成器的内存优势","e":"generator memory","t":"知识点","p":"M11-1","l":3,"d":"惰性计算处理超大序列"},{"i":"C1104","m":"生成器管道","e":"generator pipelines","t":"知识点","p":"M11-1","l":4,"d":"多个生成器串联处理数据流"},{"i":"C1105","m":"send 与生成器协程","e":"send and coroutines","t":"知识点","p":"M11-1","l":4,"d":"向生成器内部发送数据"},{"i":"C1106","m":"自定义可迭代对象","e":"custom iterable","t":"知识点","p":"M11-1","l":4,"d":"实现 __iter__ 与 __next__"},{"i":"C1107","m":"迭代器常见陷阱","e":"iterator pitfalls","t":"知识点","p":"M11-1","l":3,"d":"迭代器只能被消费一次"},{"i":"C1108","m":"with 语句原理","e":"with protocol","t":"知识点","p":"M11-2","l":3,"d":"上下文管理协议与资源安全"},{"i":"C1109","m":"实现上下文管理器","e":"custom context manager","t":"知识点","p":"M11-2","l":3,"d":"编写 __enter__ 与 __exit__"},{"i":"C1110","m":"contextmanager 装饰器","e":"contextmanager","t":"知识点","p":"M11-2","l":4,"d":"用生成器快速实现上下文管理"},{"i":"C1111","m":"with 中的异常处理","e":"exceptions in with","t":"知识点","p":"M11-2","l":4,"d":"上下文内部异常的传播与抑制"},{"i":"C1112","m":"资源管理与句柄泄漏","e":"resource management","t":"知识点","p":"M11-2","l":3,"d":"避免文件与句柄未释放"},{"i":"C1113","m":"连接与事务管理","e":"connection lifecycle","t":"知识点","p":"M11-2","l":3,"d":"用上下文保证连接正确关闭"},{"i":"C1114","m":"类型注解 typing","e":"type hints","t":"知识点","p":"M11-3","l":3,"d":"标注变量、参数与返回值类型"},{"i":"C1115","m":"类型检查工具","e":"mypy","t":"知识点","p":"M11-3","l":3,"d":"静态检查类型一致性"},{"i":"C1116","m":"泛型与协议","e":"generics and protocols","t":"知识点","p":"M11-3","l":4,"d":"可复用的类型抽象"},{"i":"C1117","m":"数据校验 pydantic","e":"pydantic","t":"知识点","p":"M11-3","l":4,"d":"用类型描述并校验数据"},{"i":"C1118","m":"可变默认参数陷阱","e":"mutable default arguments","t":"知识点","p":"M11-3","l":3,"d":"默认值在函数定义时只求值一次"},{"i":"C1119","m":"不可变与可哈希","e":"immutability and hashing","t":"知识点","p":"M11-3","l":3,"d":"设计可安全共享的对象"},{"i":"C1120","m":"copy 模块","e":"copy module","t":"知识点","p":"M11-3","l":4,"d":"浅拷贝与深拷贝的实现"},{"i":"C1121","m":"弱引用 weakref","e":"weakref","t":"知识点","p":"M11-3","l":4,"d":"不阻止对象被回收的引用"},{"i":"C1122","m":"元类 metaclass","e":"metaclass","t":"知识点","p":"M11-4","l":4,"d":"控制类的创建过程"},{"i":"C1123","m":"类装饰器","e":"class decorator","t":"知识点","p":"M11-4","l":4,"d":"用装饰器改造类对象"},{"i":"C1124","m":"属性查找机制","e":"attribute lookup","t":"知识点","p":"M11-4","l":4,"d":"从实例到类的属性查找链"},{"i":"C1125","m":"描述符协议","e":"descriptor protocol","t":"知识点","p":"M11-4","l":4,"d":"属性访问背后的底层协议"},{"i":"C1126","m":"性能分析 cProfile","e":"cProfile","t":"知识点","p":"M11-4","l":4,"d":"定位程序的性能瓶颈"},{"i":"C1127","m":"内存分析与优化","e":"memory profiling","t":"知识点","p":"M11-4","l":4,"d":"对象占用与内存泄漏排查"},{"i":"C1128","m":"字节码与执行模型","e":"bytecode and execution model","t":"知识点","p":"M11-4","l":4,"d":"理解 Python 代码的实际执行过程"},{"i":"D12","m":"并发与异步","e":"Concurrency & Async","t":"领域","p":null,"l":4,"d":"用进程、线程与异步任务提升程序吞吐"},{"i":"M12-1","m":"进程与线程","e":"Processes & Threads","t":"模块","p":"D12","l":3,"d":"并发的两种基本执行单元"},{"i":"M12-2","m":"同步与锁","e":"Synchronization","t":"模块","p":"D12","l":3,"d":"保证共享数据的一致与安全"},{"i":"M12-3","m":"异步编程","e":"Async Programming","t":"模块","p":"D12","l":4,"d":"事件循环驱动的高并发IO"},{"i":"C1201","m":"并发与并行","e":"concurrency vs parallelism","t":"知识点","p":"M12-1","l":3,"d":"任务交替执行与同时执行的区别"},{"i":"C1202","m":"多线程 threading","e":"threading","t":"知识点","p":"M12-1","l":3,"d":"用线程并发处理多个任务"},{"i":"C1203","m":"多进程 multiprocessing","e":"multiprocessing","t":"知识点","p":"M12-1","l":3,"d":"用进程绕开限制提升计算性能"},{"i":"C1204","m":"GIL 全局解释器锁","e":"GIL","t":"知识点","p":"M12-1","l":4,"d":"限制多线程并行执行计算代码"},{"i":"C1205","m":"线程池与进程池","e":"thread and process pools","t":"知识点","p":"M12-1","l":3,"d":"复用执行单元并控制并发规模"},{"i":"C1206","m":"任务队列","e":"task queue","t":"知识点","p":"M12-1","l":3,"d":"在执行单元之间安全传递数据"},{"i":"C1207","m":"IO 密集与计算密集","e":"IO-bound vs CPU-bound","t":"知识点","p":"M12-1","l":4,"d":"按任务类型选择并发模型"},{"i":"C1208","m":"子进程管理","e":"subprocess management","t":"知识点","p":"M12-1","l":4,"d":"启动、通信与回收子进程"},{"i":"C1209","m":"竞态条件","e":"race condition","t":"知识点","p":"M12-2","l":4,"d":"共享数据访问顺序导致的不确定结果"},{"i":"C1210","m":"互斥锁 Lock","e":"mutex lock","t":"知识点","p":"M12-2","l":4,"d":"保护临界区避免数据竞争"},{"i":"C1211","m":"死锁","e":"deadlock","t":"知识点","p":"M12-2","l":4,"d":"相互等待导致程序无法继续"},{"i":"C1212","m":"线程安全容器","e":"thread-safe containers","t":"知识点","p":"M12-2","l":4,"d":"队列等并发安全的共享结构"},{"i":"C1213","m":"共享状态设计","e":"shared state design","t":"知识点","p":"M12-2","l":4,"d":"尽量减少共享可变状态"},{"i":"C1214","m":"线程同步与事件","e":"events and conditions","t":"知识点","p":"M12-2","l":4,"d":"用事件与条件变量协调线程"},{"i":"C1215","m":"协程与 async/await","e":"async and await","t":"知识点","p":"M12-3","l":4,"d":"用协程语法表达异步流程"},{"i":"C1216","m":"事件循环","e":"event loop","t":"知识点","p":"M12-3","l":4,"d":"调度与驱动协程任务的机制"},{"i":"C1217","m":"asyncio 任务管理","e":"asyncio tasks","t":"知识点","p":"M12-3","l":4,"d":"创建、等待与取消异步任务"},{"i":"C1218","m":"异步网络请求","e":"async IO","t":"知识点","p":"M12-3","l":4,"d":"用异步客户端实现高并发访问"},{"i":"C1219","m":"异步上下文与迭代","e":"async with and async for","t":"知识点","p":"M12-3","l":4,"d":"异步资源管理与异步迭代"},{"i":"C1220","m":"异步与同步混用","e":"mixing async and blocking","t":"知识点","p":"M12-3","l":4,"d":"在异步程序中安全调用阻塞代码"},{"i":"C1221","m":"异步异常与取消","e":"async exceptions","t":"知识点","p":"M12-3","l":4,"d":"异步任务的异常传播与取消处理"},{"i":"C1222","m":"并发性能调优","e":"concurrency tuning","t":"知识点","p":"M12-3","l":4,"d":"并发方案的压测与参数调整"},{"i":"D13","m":"网络与Web开发","e":"Network & Web","t":"领域","p":null,"l":3,"d":"HTTP 通信、接口调用与 Web 服务开发"},{"i":"M13-1","m":"网络与 HTTP 基础","e":"Network & HTTP","t":"模块","p":"D13","l":3,"d":"请求响应模型与网络概念"},{"i":"M13-2","m":"网络请求与接口调用","e":"HTTP Clients","t":"模块","p":"D13","l":3,"d":"调用第三方接口与处理响应"},{"i":"M13-3","m":"Web 框架与接口开发","e":"Web Frameworks","t":"模块","p":"D13","l":4,"d":"用框架构建Web服务"},{"i":"M13-4","m":"数据抓取与部署","e":"Scraping & Deployment","t":"模块","p":"D13","l":3,"d":"抓取数据并把服务发布上线"},{"i":"C1301","m":"网络基础概念","e":"networking basics","t":"知识点","p":"M13-1","l":3,"d":"IP、端口与协议分层"},{"i":"C1302","m":"HTTP 请求与响应","e":"HTTP request and response","t":"知识点","p":"M13-1","l":3,"d":"方法、状态码与报文结构"},{"i":"C1303","m":"URL 与查询参数","e":"URL and query string","t":"知识点","p":"M13-1","l":3,"d":"资源定位与参数传递"},{"i":"C1304","m":"请求头与响应头","e":"HTTP headers","t":"知识点","p":"M13-1","l":3,"d":"内容类型、编码与认证信息"},{"i":"C1305","m":"HTTPS 与证书","e":"HTTPS and TLS","t":"知识点","p":"M13-1","l":4,"d":"加密传输与证书校验"},{"i":"C1306","m":"会话与 Cookie","e":"session and cookie","t":"知识点","p":"M13-1","l":3,"d":"HTTP 状态保持机制"},{"i":"C1307","m":"requests 库","e":"requests","t":"知识点","p":"M13-2","l":3,"d":"发送 HTTP 请求并处理响应"},{"i":"C1308","m":"响应解析与状态判断","e":"response parsing","t":"知识点","p":"M13-2","l":3,"d":"解析 JSON 与处理错误状态码"},{"i":"C1309","m":"超时与重试","e":"timeout and retry","t":"知识点","p":"M13-2","l":3,"d":"网络异常的健壮处理"},{"i":"C1310","m":"会话复用 Session","e":"requests Session","t":"知识点","p":"M13-2","l":3,"d":"保持连接与登录状态"},{"i":"C1311","m":"文件上传与下载","e":"file upload and download","t":"知识点","p":"M13-2","l":3,"d":"传输二进制内容与进度处理"},{"i":"C1312","m":"接口鉴权","e":"API authentication","t":"知识点","p":"M13-2","l":4,"d":"API Key、Token 与签名机制"},{"i":"C1313","m":"分页与批量请求","e":"pagination","t":"知识点","p":"M13-2","l":4,"d":"遍历多页接口并汇总数据"},{"i":"C1314","m":"Web 框架概念","e":"web framework concepts","t":"知识点","p":"M13-3","l":4,"d":"路由、视图与请求处理流程"},{"i":"C1315","m":"Flask 快速开发","e":"Flask","t":"知识点","p":"M13-3","l":4,"d":"轻量级 Web 应用框架"},{"i":"C1316","m":"Django 全栈框架","e":"Django","t":"知识点","p":"M13-3","l":4,"d":"自带 ORM 与后台管理的框架"},{"i":"C1317","m":"路由与视图函数","e":"routing and views","t":"知识点","p":"M13-3","l":4,"d":"把 URL 映射到处理逻辑"},{"i":"C1318","m":"请求参数与表单","e":"request data","t":"知识点","p":"M13-3","l":4,"d":"处理查询参数与表单提交"},{"i":"C1319","m":"模板渲染","e":"template rendering","t":"知识点","p":"M13-3","l":4,"d":"动态生成 HTML 页面"},{"i":"C1320","m":"RESTful API 设计","e":"REST API design","t":"知识点","p":"M13-3","l":4,"d":"资源化接口的设计规范"},{"i":"C1321","m":"Web 中的数据库集成","e":"database integration","t":"知识点","p":"M13-3","l":4,"d":"Web 应用内的数据访问与事务"},{"i":"C1322","m":"爬虫基本原理","e":"web scraping","t":"知识点","p":"M13-4","l":3,"d":"抓取网页并提取所需信息"},{"i":"C1323","m":"HTML 解析","e":"HTML parsing","t":"知识点","p":"M13-4","l":3,"d":"用解析库提取结构化内容"},{"i":"C1324","m":"请求频率与合规","e":"rate limiting and compliance","t":"知识点","p":"M13-4","l":4,"d":"节流、代理与合规抓取"},{"i":"C1325","m":"接口文档与调试","e":"API docs and testing","t":"知识点","p":"M13-4","l":3,"d":"用文档与调试工具验证接口"},{"i":"C1326","m":"Web 应用部署","e":"web deployment","t":"知识点","p":"M13-4","l":4,"d":"把 Web 应用发布到服务器"},{"i":"D14","m":"数据分析与科学计算","e":"Data Analysis","t":"领域","p":null,"l":3,"d":"用 Python 处理、分析与可视化数据"},{"i":"M14-1","m":"NumPy 数值计算","e":"NumPy","t":"模块","p":"D14","l":3,"d":"高维数组与向量化运算"},{"i":"M14-2","m":"Pandas 数据分析","e":"Pandas","t":"模块","p":"D14","l":3,"d":"表格数据的读取与变换"},{"i":"M14-3","m":"数据清洗与特征处理","e":"Data Cleaning","t":"模块","p":"D14","l":4,"d":"把原始数据整理为可用数据集"},{"i":"M14-4","m":"可视化与统计分析","e":"Visualization & Statistics","t":"模块","p":"D14","l":3,"d":"图表呈现与描述性统计"},{"i":"C1401","m":"NumPy 数组 ndarray","e":"ndarray","t":"知识点","p":"M14-1","l":3,"d":"高效的多维数值容器"},{"i":"C1402","m":"数组形状与索引","e":"array shape and indexing","t":"知识点","p":"M14-1","l":3,"d":"维度、切片与布尔索引"},{"i":"C1403","m":"向量化运算","e":"vectorized operations","t":"知识点","p":"M14-1","l":3,"d":"用整体运算替代显式循环"},{"i":"C1404","m":"广播机制","e":"broadcasting","t":"知识点","p":"M14-1","l":4,"d":"不同形状数组的自动对齐规则"},{"i":"C1405","m":"数组聚合与轴向计算","e":"aggregations and axis","t":"知识点","p":"M14-1","l":3,"d":"求和、均值与按轴统计"},{"i":"C1406","m":"随机数与矩阵运算","e":"random and linear algebra","t":"知识点","p":"M14-1","l":4,"d":"随机抽样与基础线性代数"},{"i":"C1407","m":"Series 与 DataFrame","e":"Series and DataFrame","t":"知识点","p":"M14-2","l":3,"d":"Pandas 的两种核心数据结构"},{"i":"C1408","m":"数据读取与写出","e":"read and write data","t":"知识点","p":"M14-2","l":3,"d":"从 CSV、Excel 读取并导出数据"},{"i":"C1409","m":"行列选择与筛选","e":"selection and filtering","t":"知识点","p":"M14-2","l":3,"d":"loc、iloc 与条件筛选"},{"i":"C1410","m":"分组聚合 groupby","e":"groupby","t":"知识点","p":"M14-2","l":3,"d":"按维度分组并统计汇总"},{"i":"C1411","m":"缺失值处理","e":"missing values","t":"知识点","p":"M14-2","l":3,"d":"判断、填充与删除缺失数据"},{"i":"C1412","m":"表连接与合并","e":"merge and concat","t":"知识点","p":"M14-2","l":4,"d":"多表按需连接与拼接"},{"i":"C1413","m":"时间序列处理","e":"time series","t":"知识点","p":"M14-2","l":4,"d":"日期索引与重采样"},{"i":"C1414","m":"数据清洗流程","e":"data cleaning workflow","t":"知识点","p":"M14-3","l":4,"d":"从原始数据到可用数据集"},{"i":"C1415","m":"异常值与重复值","e":"outliers and duplicates","t":"知识点","p":"M14-3","l":4,"d":"识别异常数据并去重"},{"i":"C1416","m":"数据类型转换与内存","e":"dtype conversion","t":"知识点","p":"M14-3","l":4,"d":"统一类型并优化内存占用"},{"i":"C1417","m":"特征构造","e":"feature engineering","t":"知识点","p":"M14-3","l":4,"d":"从原始字段派生新特征"},{"i":"C1418","m":"数据标准化","e":"normalization","t":"知识点","p":"M14-3","l":4,"d":"统一数值尺度便于比较与建模"},{"i":"C1419","m":"透视表与交叉分析","e":"pivot table","t":"知识点","p":"M14-3","l":4,"d":"多维汇总与交叉分析"},{"i":"C1420","m":"数据合并常见问题","e":"merge pitfalls","t":"知识点","p":"M14-3","l":4,"d":"键重复与索引错位带来的偏差"},{"i":"C1421","m":"Matplotlib 绘图","e":"Matplotlib","t":"知识点","p":"M14-4","l":3,"d":"折线、柱状与散点图"},{"i":"C1422","m":"图表美化与标注","e":"chart styling","t":"知识点","p":"M14-4","l":4,"d":"标题、图例与坐标轴设置"},{"i":"C1423","m":"Seaborn 统计图","e":"Seaborn","t":"知识点","p":"M14-4","l":4,"d":"分布图与关系图"},{"i":"C1424","m":"描述性统计","e":"descriptive statistics","t":"知识点","p":"M14-4","l":3,"d":"集中趋势与离散程度指标"},{"i":"C1425","m":"相关性分析","e":"correlation","t":"知识点","p":"M14-4","l":3,"d":"度量变量之间的关联强度"},{"i":"C1426","m":"机器学习入门","e":"machine learning basics","t":"知识点","p":"M14-4","l":4,"d":"用 scikit-learn 训练基础模型"},{"i":"D15","m":"数据库与 ORM","e":"Databases & ORM","t":"领域","p":null,"l":3,"d":"用 SQL 与 ORM 完成数据存储与查询"},{"i":"M15-1","m":"SQL 与关系型数据库","e":"SQL & RDBMS","t":"模块","p":"D15","l":3,"d":"表结构与查询语句"},{"i":"M15-2","m":"Python 数据库操作","e":"Database Access","t":"模块","p":"D15","l":3,"d":"连接数据库并执行查询"},{"i":"M15-3","m":"ORM 与数据建模","e":"ORM & Modeling","t":"模块","p":"D15","l":4,"d":"用对象方式操作数据库"},{"i":"C1501","m":"关系型数据库概念","e":"relational database","t":"知识点","p":"M15-1","l":3,"d":"表、行、列与主键"},{"i":"C1502","m":"SQL 查询基础","e":"SELECT","t":"知识点","p":"M15-1","l":3,"d":"查询语句与条件过滤"},{"i":"C1503","m":"增删改语句","e":"INSERT UPDATE DELETE","t":"知识点","p":"M15-1","l":3,"d":"数据的写入与修改"},{"i":"C1504","m":"表连接查询","e":"JOIN","t":"知识点","p":"M15-1","l":4,"d":"多表关联的数据查询"},{"i":"C1505","m":"聚合与分组","e":"GROUP BY","t":"知识点","p":"M15-1","l":4,"d":"分组统计与聚合函数"},{"i":"C1506","m":"索引与查询优化","e":"index and optimization","t":"知识点","p":"M15-1","l":4,"d":"提升查询效率的手段"},{"i":"C1507","m":"事务与一致性","e":"transactions","t":"知识点","p":"M15-1","l":4,"d":"原子提交与回滚"},{"i":"C1508","m":"SQLite 与内置数据库","e":"sqlite3","t":"知识点","p":"M15-2","l":3,"d":"标准库自带的单文件数据库"},{"i":"C1509","m":"连接与游标","e":"connection and cursor","t":"知识点","p":"M15-2","l":3,"d":"建立连接并执行语句"},{"i":"C1510","m":"参数化查询","e":"parameterized queries","t":"知识点","p":"M15-2","l":4,"d":"用占位符防止 SQL 注入"},{"i":"C1511","m":"查询结果处理","e":"result mapping","t":"知识点","p":"M15-2","l":3,"d":"把结果映射为对象或字典"},{"i":"C1512","m":"连接池与批量操作","e":"pooling and bulk operations","t":"知识点","p":"M15-2","l":4,"d":"提升数据库访问效率"},{"i":"C1513","m":"数据库迁移","e":"migration","t":"知识点","p":"M15-2","l":4,"d":"表结构变更的版本管理"},{"i":"C1514","m":"ORM 的概念","e":"ORM concepts","t":"知识点","p":"M15-3","l":4,"d":"用对象操作数据库表"},{"i":"C1515","m":"SQLAlchemy 使用","e":"SQLAlchemy","t":"知识点","p":"M15-3","l":4,"d":"主流 ORM 的模型定义与查询"},{"i":"C1516","m":"模型关系映射","e":"relationships","t":"知识点","p":"M15-3","l":4,"d":"一对一、一对多与多对多"},{"i":"C1517","m":"会话与事务管理","e":"session management","t":"知识点","p":"M15-3","l":4,"d":"ORM 中会话的生命周期"},{"i":"C1518","m":"数据建模实践","e":"data modeling","t":"知识点","p":"M15-3","l":4,"d":"表结构设计与范式取舍"},{"i":"D16","m":"测试与工程实践","e":"Testing & Engineering","t":"领域","p":null,"l":4,"d":"保证代码质量、性能与可交付性"},{"i":"M16-1","m":"单元测试","e":"Unit Testing","t":"模块","p":"D16","l":3,"d":"用自动化测试验证代码行为"},{"i":"M16-2","m":"测试设计与调试","e":"Test Design & Debugging","t":"模块","p":"D16","l":3,"d":"覆盖边界情况并定位缺陷"},{"i":"M16-3","m":"性能与代码质量","e":"Performance & Quality","t":"模块","p":"D16","l":4,"d":"效率评估与结构改进"},{"i":"M16-4","m":"部署与协作流程","e":"Delivery & Collaboration","t":"模块","p":"D16","l":4,"d":"从提交代码到上线运行"},{"i":"C1601","m":"测试的意义","e":"why testing","t":"知识点","p":"M16-1","l":3,"d":"用自动化手段持续验证行为"},{"i":"C1602","m":"unittest 框架","e":"unittest","t":"知识点","p":"M16-1","l":3,"d":"标准库自带的测试框架"},{"i":"C1603","m":"pytest 框架","e":"pytest","t":"知识点","p":"M16-1","l":3,"d":"更简洁的测试编写方式"},{"i":"C1604","m":"断言与测试用例","e":"assertions and cases","t":"知识点","p":"M16-1","l":3,"d":"用断言表达预期结果"},{"i":"C1605","m":"测试夹具 fixture","e":"fixtures","t":"知识点","p":"M16-1","l":3,"d":"测试前后的准备与清理"},{"i":"C1606","m":"测试覆盖率","e":"coverage","t":"知识点","p":"M16-1","l":4,"d":"衡量测试覆盖的代码范围"},{"i":"C1607","m":"边界与异常测试","e":"edge case testing","t":"知识点","p":"M16-2","l":3,"d":"覆盖异常输入与边界条件"},{"i":"C1608","m":"参数化测试","e":"parametrized tests","t":"知识点","p":"M16-2","l":4,"d":"用多组数据驱动同一个测试"},{"i":"C1609","m":"测试替身 mock","e":"mock","t":"知识点","p":"M16-2","l":4,"d":"隔离外部依赖的模拟对象"},{"i":"C1610","m":"集成测试","e":"integration testing","t":"知识点","p":"M16-2","l":4,"d":"验证多个模块协同工作"},{"i":"C1611","m":"调试方法论","e":"debugging methodology","t":"知识点","p":"M16-2","l":4,"d":"系统化定位问题的步骤"},{"i":"C1612","m":"日志与最小复现","e":"logging and minimal reproduction","t":"知识点","p":"M16-2","l":3,"d":"用日志与最小案例定位缺陷"},{"i":"C1613","m":"时间与空间复杂度","e":"complexity","t":"知识点","p":"M16-3","l":4,"d":"评估算法效率的基本工具"},{"i":"C1614","m":"性能瓶颈定位","e":"profiling bottlenecks","t":"知识点","p":"M16-3","l":4,"d":"用分析工具找出热点代码"},{"i":"C1615","m":"缓存与优化策略","e":"caching","t":"知识点","p":"M16-3","l":4,"d":"用缓存换取响应速度"},{"i":"C1616","m":"代码重构","e":"refactoring","t":"知识点","p":"M16-3","l":4,"d":"在不改变行为的前提下改进结构"},{"i":"C1617","m":"代码评审","e":"code review","t":"知识点","p":"M16-3","l":4,"d":"通过评审发现设计与实现问题"},{"i":"C1618","m":"配置与环境分离","e":"configuration management","t":"知识点","p":"M16-4","l":4,"d":"区分代码与部署配置"},{"i":"C1619","m":"持续集成 CI","e":"continuous integration","t":"知识点","p":"M16-4","l":4,"d":"自动运行测试与质量检查"},{"i":"C1620","m":"打包与发布流程","e":"release pipeline","t":"知识点","p":"M16-4","l":4,"d":"从代码到可交付产物的流程"},{"i":"C1621","m":"部署与运行监控","e":"deployment and monitoring","t":"知识点","p":"M16-4","l":4,"d":"上线后的健康检查与日志观察"},{"i":"C1622","m":"技术文档与知识沉淀","e":"documentation","t":"知识点","p":"M16-4","l":4,"d":"让项目可交接、可维护"},{"i":"P01","m":"实践项目：搭建个人开发环境","e":"dev environment setup","t":"项目","p":"D01","l":1,"d":"从解释器安装到虚拟环境与 Git 配置的完整流程"},{"i":"P02","m":"实践项目：学生成绩计算器","e":"grade calculator","t":"项目","p":"D02","l":1,"d":"综合变量、运算符与格式化输出完成成绩计算"},{"i":"P03","m":"实践项目：通讯录管理器","e":"contact manager","t":"项目","p":"D03","l":2,"d":"用列表与字典实现联系人的增删查改"},{"i":"P04","m":"实践项目：猜数字游戏","e":"guess the number","t":"项目","p":"D04","l":1,"d":"用循环与条件分支实现交互式小游戏"},{"i":"P05","m":"实践项目：成绩统计函数库","e":"statistics library","t":"项目","p":"D05","l":2,"d":"把统计逻辑拆分为可复用的函数模块"},{"i":"P06","m":"实践项目：个人工具箱包","e":"personal toolkit package","t":"项目","p":"D06","l":2,"d":"把常用功能组织成可导入的包"},{"i":"P07","m":"实践项目：图书管理系统","e":"library management system","t":"项目","p":"D07","l":3,"d":"用类与继承建模图书、读者与借阅流程"},{"i":"P08","m":"实践项目：健壮的文件解析器","e":"robust file parser","t":"项目","p":"D08","l":2,"d":"用异常处理应对脏数据与格式错误"},{"i":"P09","m":"实践项目：通讯录数据持久化","e":"contact storage","t":"项目","p":"D09","l":2,"d":"用文件与 JSON 保存并恢复业务数据"},{"i":"P10","m":"实践项目：命令行文本统计工具","e":"CLI text analyzer","t":"项目","p":"D10","l":3,"d":"用标准库实现参数解析与词频统计"},{"i":"P11","m":"实践项目：流式日志分析器","e":"streaming log analyzer","t":"项目","p":"D11","l":3,"d":"用生成器与上下文管理器处理大日志"},{"i":"P12","m":"实践项目：并发爬取下载器","e":"concurrent downloader","t":"项目","p":"D12","l":4,"d":"用线程池与异步任务批量下载并限流"},{"i":"P13","m":"实践项目：天气查询接口服务","e":"weather API service","t":"项目","p":"D13","l":3,"d":"调用第三方接口并对外提供 Web 服务"},{"i":"P14","m":"实践项目：销售数据分析报告","e":"sales analysis report","t":"项目","p":"D14","l":3,"d":"用 Pandas 清洗数据并输出可视化结论"},{"i":"P15","m":"实践项目：学生成绩数据库应用","e":"grades database app","t":"项目","p":"D15","l":3,"d":"用 SQL 与 ORM 完成数据建模与查询"},{"i":"P16","m":"实践项目：课程综合项目（博客系统）","e":"capstone blog system","t":"项目","p":"D16","l":4,"d":"综合测试、部署与持续集成交付完整项目"},{"i":"E01","m":"易错点：缩进不一致","e":"indentation error","t":"易错点","p":"D02","l":1,"d":"混用空格与制表符导致语法错误"},{"i":"E02","m":"易错点：用 == 比较浮点数","e":"float comparison","t":"易错点","p":"D03","l":2,"d":"浮点精度误差导致相等判断失败"},{"i":"E03","m":"易错点：可变默认参数","e":"mutable default argument","t":"易错点","p":"D05","l":3,"d":"默认值只创建一次导致多次调用互相影响"},{"i":"E04","m":"易错点：浅拷贝误用","e":"shallow copy","t":"易错点","p":"D03","l":3,"d":"嵌套结构未被真正复制导致源数据被改"},{"i":"E05","m":"易错点：整除与除法混淆","e":"division confusion","t":"易错点","p":"D02","l":1,"d":"误用整除得到非预期的整数结果"},{"i":"E06","m":"易错点：字符串与数字拼接","e":"type mismatch concat","t":"易错点","p":"D03","l":1,"d":"未做类型转换导致 TypeError"},{"i":"E07","m":"易错点：循环中修改列表","e":"mutating while iterating","t":"易错点","p":"D04","l":2,"d":"遍历时增删元素导致跳过或重复处理"},{"i":"E08","m":"易错点：迭代器被消费","e":"exhausted iterator","t":"易错点","p":"D04","l":2,"d":"迭代器只能遍历一次导致第二次为空"},{"i":"E09","m":"易错点：用列表作字典键","e":"unhashable key","t":"易错点","p":"D03","l":3,"d":"不可哈希对象不能作为字典键"},{"i":"E10","m":"易错点：异常捕获过宽","e":"broad except","t":"易错点","p":"D08","l":3,"d":"吞掉所有异常掩盖真实缺陷"},{"i":"E11","m":"易错点：文件未关闭","e":"unclosed file","t":"易错点","p":"D09","l":2,"d":"未使用上下文管理器导致句柄泄漏"},{"i":"E12","m":"易错点：文件编码不一致","e":"encoding mismatch","t":"易错点","p":"D09","l":2,"d":"读写未指定编码导致中文乱码"},{"i":"E13","m":"易错点：循环导入","e":"circular import","t":"易错点","p":"D06","l":4,"d":"模块互相导入导致导入失败"},{"i":"E14","m":"易错点：相对导入路径错误","e":"relative import error","t":"易错点","p":"D06","l":3,"d":"以脚本方式运行包内模块导致导入异常"},{"i":"E15","m":"易错点：混淆 is 与 ==","e":"is versus equals","t":"易错点","p":"D03","l":2,"d":"身份比较与值比较的语义不同"},{"i":"E16","m":"易错点：UnboundLocalError","e":"unbound local","t":"易错点","p":"D05","l":3,"d":"函数内赋值使名字被视为局部变量"},{"i":"E17","m":"易错点：闭包延迟绑定","e":"late binding closure","t":"易错点","p":"D05","l":3,"d":"闭包捕获循环变量得到最终值"},{"i":"E18","m":"易错点：多线程共享数据未加锁","e":"unsynchronized shared state","t":"易错点","p":"D12","l":4,"d":"并发写入导致数据竞争与统计错误"},{"i":"E19","m":"易错点：锁顺序不一致导致死锁","e":"deadlock by lock order","t":"易错点","p":"D12","l":4,"d":"多个锁交叉获取造成互相等待"},{"i":"E20","m":"易错点：异步中调用阻塞IO","e":"blocking call in async","t":"易错点","p":"D12","l":4,"d":"阻塞调用冻结事件循环影响整体性能"},{"i":"E21","m":"易错点：拼接 SQL 字符串","e":"SQL injection","t":"易错点","p":"D15","l":4,"d":"未使用参数化查询导致注入风险"},{"i":"E22","m":"易错点：直接吞掉异常信息","e":"silent exception","t":"易错点","p":"D08","l":2,"d":"不记录日志导致问题无法定位"},{"i":"E23","m":"易错点：用列表做成员判断","e":"list membership cost","t":"易错点","p":"D03","l":3,"d":"大数据量下查找效率明显下降"},{"i":"E24","m":"易错点：过深的继承层次","e":"deep inheritance","t":"易错点","p":"D07","l":4,"d":"继承链过长导致理解与维护困难"},{"i":"E25","m":"易错点：滥用全局变量","e":"global state","t":"易错点","p":"D05","l":2,"d":"状态分散导致难以测试与排查"},{"i":"E26","m":"易错点：忽略接口超时与重试","e":"missing timeout","t":"易错点","p":"D13","l":3,"d":"网络请求缺少超时控制导致程序挂起"}],"l":[["D01","M01-1","包含"],["D01","M01-2","包含"],["D01","M01-3","包含"],["D01","P01","包含"],["D02","E01","包含"],["D02","E05","包含"],["D02","M02-1","包含"],["D02","M02-2","包含"],["D02","M02-3","包含"],["D02","M02-4","包含"],["D02","P02","包含"],["D03","E02","包含"],["D03","E04","包含"],["D03","E06","包含"],["D03","E09","包含"],["D03","E15","包含"],["D03","E23","包含"],["D03","M03-1","包含"],["D03","M03-2","包含"],["D03","M03-3","包含"],["D03","M03-4","包含"],["D03","M03-5","包含"],["D03","P03","包含"],["D04","E07","包含"],["D04","E08","包含"],["D04","M04-1","包含"],["D04","M04-2","包含"],["D04","M04-3","包含"],["D04","P04","包含"],["D05","E03","包含"],["D05","E16","包含"],["D05","E17","包含"],["D05","E25","包含"],["D05","M05-1","包含"],["D05","M05-2","包含"],["D05","M05-3","包含"],["D05","M05-4","包含"],["D05","P05","包含"],["D06","E13","包含"],["D06","E14","包含"],["D06","M06-1","包含"],["D06","M06-2","包含"],["D06","M06-3","包含"],["D06","P06","包含"],["D07","E24","包含"],["D07","M07-1","包含"],["D07","M07-2","包含"],["D07","M07-3","包含"],["D07","M07-4","包含"],["D07","M07-5","包含"],["D07","P07","包含"],["D08","E10","包含"],["D08","E22","包含"],["D08","M08-1","包含"],["D08","M08-2","包含"],["D08","M08-3","包含"],["D08","P08","包含"],["D09","E11","包含"],["D09","E12","包含"],["D09","M09-1","包含"],["D09","M09-2","包含"],["D09","M09-3","包含"],["D09","P09","包含"],["D10","M10-1","包含"],["D10","M10-2","包含"],["D10","M10-3","包含"],["D10","M10-4","包含"],["D10","M10-5","包含"],["D10","P10","包含"],["D11","M11-1","包含"],["D11","M11-2","包含"],["D11","M11-3","包含"],["D11","M11-4","包含"],["D11","P11","包含"],["D12","E18","包含"],["D12","E19","包含"],["D12","E20","包含"],["D12","M12-1","包含"],["D12","M12-2","包含"],["D12","M12-3","包含"],["D12","P12","包含"],["D13","E26","包含"],["D13","M13-1","包含"],["D13","M13-2","包含"],["D13","M13-3","包含"],["D13","M13-4","包含"],["D13","P13","包含"],["D14","M14-1","包含"],["D14","M14-2","包含"],["D14","M14-3","包含"],["D14","M14-4","包含"],["D14","P14","包含"],["D15","E21","包含"],["D15","M15-1","包含"],["D15","M15-2","包含"],["D15","M15-3","包含"],["D15","P15","包含"],["D16","M16-1","包含"],["D16","M16-2","包含"],["D16","M16-3","包含"],["D16","M16-4","包含"],["D16","P16","包含"],["M01-1","C0101","包含"],["M01-1","C0102","包含"],["M01-1","C0103","包含"],["M01-1","C0104","包含"],["M01-1","C0105","包含"],["M01-1","C0106","包含"],["M01-2","C0107","包含"],["M01-2","C0108","包含"],["M01-2","C0109","包含"],["M01-2","C0110","包含"],["M01-2","C0111","包含"],["M01-2","C0112","包含"],["M01-3","C0113","包含"],["M01-3","C0114","包含"],["M01-3","C0115","包含"],["M01-3","C0116","包含"],["M01-3","C0117","包含"],["M01-3","C0118","包含"],["M02-1","C0201","包含"],["M02-1","C0202","包含"],["M02-1","C0203","包含"],["M02-1","C0204","包含"],["M02-1","C0205","包含"],["M02-1","C0206","包含"],["M02-2","C0207","包含"],["M02-2","C0208","包含"],["M02-2","C0209","包含"],["M02-2","C0210","包含"],["M02-2","C0211","包含"],["M02-2","C0212","包含"],["M02-3","C0213","包含"],["M02-3","C0214","包含"],["M02-3","C0215","包含"],["M02-3","C0216","包含"],["M02-3","C0217","包含"],["M02-3","C0218","包含"],["M02-4","C0219","包含"],["M02-4","C0220","包含"],["M02-4","C0221","包含"],["M02-4","C0222","包含"],["M03-1","C0301","包含"],["M03-1","C0302","包含"],["M03-1","C0303","包含"],["M03-1","C0304","包含"],["M03-1","C0305","包含"],["M03-1","C0306","包含"],["M03-2","C0307","包含"],["M03-2","C0308","包含"],["M03-2","C0309","包含"],["M03-2","C0310","包含"],["M03-2","C0311","包含"],["M03-2","C0312","包含"],["M03-2","C0313","包含"],["M03-2","C0314","包含"],["M03-3","C0315","包含"],["M03-3","C0316","包含"],["M03-3","C0317","包含"],["M03-3","C0318","包含"],["M03-3","C0319","包含"],["M03-3","C0320","包含"],["M03-3","C0321","包含"],["M03-3","C0322","包含"],["M03-4","C0323","包含"],["M03-4","C0324","包含"],["M03-4","C0325","包含"],["M03-4","C0326","包含"],["M03-4","C0327","包含"],["M03-4","C0328","包含"],["M03-5","C0329","包含"],["M03-5","C0330","包含"],["M03-5","C0331","包含"],["M03-5","C0332","包含"],["M03-5","C0333","包含"],["M03-5","C0334","包含"],["M04-1","C0401","包含"],["M04-1","C0402","包含"],["M04-1","C0403","包含"],["M04-1","C0404","包含"],["M04-1","C0405","包含"],["M04-1","C0406","包含"],["M04-2","C0407","包含"],["M04-2","C0408","包含"],["M04-2","C0409","包含"],["M04-2","C0410","包含"],["M04-2","C0411","包含"],["M04-2","C0412","包含"],["M04-2","C0413","包含"],["M04-2","C0414","包含"],["M04-3","C0415","包含"],["M04-3","C0416","包含"],["M04-3","C0417","包含"],["M04-3","C0418","包含"],["M04-3","C0419","包含"],["M04-3","C0420","包含"],["M04-3","C0421","包含"],["M04-3","C0422","包含"],["M05-1","C0501","包含"],["M05-1","C0502","包含"],["M05-1","C0503","包含"],["M05-1","C0504","包含"],["M05-1","C0505","包含"],["M05-1","C0506","包含"],["M05-1","C0507","包含"],["M05-1","C0508","包含"],["M05-2","C0509","包含"],["M05-2","C0510","包含"],["M05-2","C0511","包含"],["M05-2","C0512","包含"],["M05-2","C0513","包含"],["M05-2","C0514","包含"],["M05-2","C0515","包含"],["M05-2","C0516","包含"],["M05-3","C0517","包含"],["M05-3","C0518","包含"],["M05-3","C0519","包含"],["M05-3","C0520","包含"],["M05-3","C0521","包含"],["M05-3","C0522","包含"],["M05-3","C0523","包含"],["M05-4","C0524","包含"],["M05-4","C0525","包含"],["M05-4","C0526","包含"],["M05-4","C0527","包含"],["M05-4","C0528","包含"],["M05-4","C0529","包含"],["M05-4","C0530","包含"],["M06-1","C0601","包含"],["M06-1","C0602","包含"],["M06-1","C0603","包含"],["M06-1","C0604","包含"],["M06-1","C0605","包含"],["M06-1","C0606","包含"],["M06-2","C0607","包含"],["M06-2","C0608","包含"],["M06-2","C0609","包含"],["M06-2","C0610","包含"],["M06-2","C0611","包含"],["M06-2","C0612","包含"],["M06-3","C0613","包含"],["M06-3","C0614","包含"],["M06-3","C0615","包含"],["M06-3","C0616","包含"],["M07-1","C0701","包含"],["M07-1","C0702","包含"],["M07-1","C0703","包含"],["M07-1","C0704","包含"],["M07-1","C0705","包含"],["M07-1","C0706","包含"],["M07-1","C0707","包含"],["M07-2","C0708","包含"],["M07-2","C0709","包含"],["M07-2","C0710","包含"],["M07-2","C0711","包含"],["M07-2","C0712","包含"],["M07-2","C0713","包含"],["M07-2","C0714","包含"],["M07-3","C0715","包含"],["M07-3","C0716","包含"],["M07-3","C0717","包含"],["M07-3","C0718","包含"],["M07-3","C0719","包含"],["M07-3","C0720","包含"],["M07-4","C0721","包含"],["M07-4","C0722","包含"],["M07-4","C0723","包含"],["M07-4","C0724","包含"],["M07-4","C0725","包含"],["M07-4","C0726","包含"],["M07-5","C0727","包含"],["M07-5","C0728","包含"],["M07-5","C0729","包含"],["M07-5","C0730","包含"],["M07-5","C0731","包含"],["M07-5","C0732","包含"],["M08-1","C0801","包含"],["M08-1","C0802","包含"],["M08-1","C0803","包含"],["M08-1","C0804","包含"],["M08-1","C0805","包含"],["M08-1","C0806","包含"],["M08-2","C0807","包含"],["M08-2","C0808","包含"],["M08-2","C0809","包含"],["M08-2","C0810","包含"],["M08-2","C0811","包含"],["M08-2","C0812","包含"],["M08-2","C0813","包含"],["M08-3","C0814","包含"],["M08-3","C0815","包含"],["M08-3","C0816","包含"],["M08-3","C0817","包含"],["M08-3","C0818","包含"],["M09-1","C0901","包含"],["M09-1","C0902","包含"],["M09-1","C0903","包含"],["M09-1","C0904","包含"],["M09-1","C0905","包含"],["M09-1","C0906","包含"],["M09-1","C0907","包含"],["M09-2","C0908","包含"],["M09-2","C0909","包含"],["M09-2","C0910","包含"],["M09-2","C0911","包含"],["M09-2","C0912","包含"],["M09-2","C0913","包含"],["M09-3","C0914","包含"],["M09-3","C0915","包含"],["M09-3","C0916","包含"],["M09-3","C0917","包含"],["M09-3","C0918","包含"],["M10-1","C1001","包含"],["M10-1","C1002","包含"],["M10-1","C1003","包含"],["M10-1","C1004","包含"],["M10-1","C1005","包含"],["M10-1","C1006","包含"],["M10-2","C1007","包含"],["M10-2","C1008","包含"],["M10-2","C1009","包含"],["M10-2","C1010","包含"],["M10-2","C1011","包含"],["M10-2","C1012","包含"],["M10-3","C1013","包含"],["M10-3","C1014","包含"],["M10-3","C1015","包含"],["M10-3","C1016","包含"],["M10-3","C1017","包含"],["M10-3","C1018","包含"],["M10-4","C1019","包含"],["M10-4","C1020","包含"],["M10-4","C1021","包含"],["M10-4","C1022","包含"],["M10-4","C1023","包含"],["M10-4","C1024","包含"],["M10-5","C1025","包含"],["M10-5","C1026","包含"],["M10-5","C1027","包含"],["M10-5","C1028","包含"],["M10-5","C1029","包含"],["M10-5","C1030","包含"],["M11-1","C1101","包含"],["M11-1","C1102","包含"],["M11-1","C1103","包含"],["M11-1","C1104","包含"],["M11-1","C1105","包含"],["M11-1","C1106","包含"],["M11-1","C1107","包含"],["M11-2","C1108","包含"],["M11-2","C1109","包含"],["M11-2","C1110","包含"],["M11-2","C1111","包含"],["M11-2","C1112","包含"],["M11-2","C1113","包含"],["M11-3","C1114","包含"],["M11-3","C1115","包含"],["M11-3","C1116","包含"],["M11-3","C1117","包含"],["M11-3","C1118","包含"],["M11-3","C1119","包含"],["M11-3","C1120","包含"],["M11-3","C1121","包含"],["M11-4","C1122","包含"],["M11-4","C1123","包含"],["M11-4","C1124","包含"],["M11-4","C1125","包含"],["M11-4","C1126","包含"],["M11-4","C1127","包含"],["M11-4","C1128","包含"],["M12-1","C1201","包含"],["M12-1","C1202","包含"],["M12-1","C1203","包含"],["M12-1","C1204","包含"],["M12-1","C1205","包含"],["M12-1","C1206","包含"],["M12-1","C1207","包含"],["M12-1","C1208","包含"],["M12-2","C1209","包含"],["M12-2","C1210","包含"],["M12-2","C1211","包含"],["M12-2","C1212","包含"],["M12-2","C1213","包含"],["M12-2","C1214","包含"],["M12-3","C1215","包含"],["M12-3","C1216","包含"],["M12-3","C1217","包含"],["M12-3","C1218","包含"],["M12-3","C1219","包含"],["M12-3","C1220","包含"],["M12-3","C1221","包含"],["M12-3","C1222","包含"],["M13-1","C1301","包含"],["M13-1","C1302","包含"],["M13-1","C1303","包含"],["M13-1","C1304","包含"],["M13-1","C1305","包含"],["M13-1","C1306","包含"],["M13-2","C1307","包含"],["M13-2","C1308","包含"],["M13-2","C1309","包含"],["M13-2","C1310","包含"],["M13-2","C1311","包含"],["M13-2","C1312","包含"],["M13-2","C1313","包含"],["M13-3","C1314","包含"],["M13-3","C1315","包含"],["M13-3","C1316","包含"],["M13-3","C1317","包含"],["M13-3","C1318","包含"],["M13-3","C1319","包含"],["M13-3","C1320","包含"],["M13-3","C1321","包含"],["M13-4","C1322","包含"],["M13-4","C1323","包含"],["M13-4","C1324","包含"],["M13-4","C1325","包含"],["M13-4","C1326","包含"],["M14-1","C1401","包含"],["M14-1","C1402","包含"],["M14-1","C1403","包含"],["M14-1","C1404","包含"],["M14-1","C1405","包含"],["M14-1","C1406","包含"],["M14-2","C1407","包含"],["M14-2","C1408","包含"],["M14-2","C1409","包含"],["M14-2","C1410","包含"],["M14-2","C1411","包含"],["M14-2","C1412","包含"],["M14-2","C1413","包含"],["M14-3","C1414","包含"],["M14-3","C1415","包含"],["M14-3","C1416","包含"],["M14-3","C1417","包含"],["M14-3","C1418","包含"],["M14-3","C1419","包含"],["M14-3","C1420","包含"],["M14-4","C1421","包含"],["M14-4","C1422","包含"],["M14-4","C1423","包含"],["M14-4","C1424","包含"],["M14-4","C1425","包含"],["M14-4","C1426","包含"],["M15-1","C1501","包含"],["M15-1","C1502","包含"],["M15-1","C1503","包含"],["M15-1","C1504","包含"],["M15-1","C1505","包含"],["M15-1","C1506","包含"],["M15-1","C1507","包含"],["M15-2","C1508","包含"],["M15-2","C1509","包含"],["M15-2","C1510","包含"],["M15-2","C1511","包含"],["M15-2","C1512","包含"],["M15-2","C1513","包含"],["M15-3","C1514","包含"],["M15-3","C1515","包含"],["M15-3","C1516","包含"],["M15-3","C1517","包含"],["M15-3","C1518","包含"],["M16-1","C1601","包含"],["M16-1","C1602","包含"],["M16-1","C1603","包含"],["M16-1","C1604","包含"],["M16-1","C1605","包含"],["M16-1","C1606","包含"],["M16-2","C1607","包含"],["M16-2","C1608","包含"],["M16-2","C1609","包含"],["M16-2","C1610","包含"],["M16-2","C1611","包含"],["M16-2","C1612","包含"],["M16-3","C1613","包含"],["M16-3","C1614","包含"],["M16-3","C1615","包含"],["M16-3","C1616","包含"],["M16-3","C1617","包含"],["M16-4","C1618","包含"],["M16-4","C1619","包含"],["M16-4","C1620","包含"],["M16-4","C1621","包含"],["M16-4","C1622","包含"],["C0315","C0323","对比"],["C0320","C1120","对比"],["C0325","C0329","对比"],["C0406","C0306","对比"],["C0407","C0408","对比"],["C0415","C0419","对比"],["C0501","C0525","对比"],["C0512","C0513","对比"],["C0524","C0720","对比"],["C0528","C1123","对比"],["C0708","C0714","对比"],["C0727","C1117","对比"],["C0805","C0806","对比"],["C0807","C0817","对比"],["C1017","C0302","对比"],["C1202","C1215","对比"],["C1209","C1211","对比"],["C1218","C1307","对比"],["C1403","C0408","对比"],["C1407","C0329","对比"],["C1409","C1502","对比"],["C1410","C1505","对比"],["C1412","C1504","对比"],["C1416","C0305","对比"],["C1506","C1615","对比"],["C1508","C1514","对比"],["C1515","C1509","对比"],["C0101","C0102","前置"],["C0101","C0103","前置"],["C0101","C0106","前置"],["C0103","C0104","前置"],["C0104","C0105","前置"],["C0107","C0108","前置"],["C0107","C0109","前置"],["C0107","C0110","前置"],["C0107","C0117","前置"],["C0113","C0114","前置"],["C0114","C0115","前置"],["C0116","C0117","前置"],["C0117","C0118","前置"],["C0201","C0202","前置"],["C0201","C0204","前置"],["C0201","C0205","前置"],["C0201","C0213","前置"],["C0202","C0203","前置"],["C0207","C0208","前置"],["C0207","C0209","前置"],["C0207","C0211","前置"],["C0209","C0210","前置"],["C0213","C0214","前置"],["C0213","C0217","前置"],["C0214","C0215","前置"],["C0217","C0218","前置"],["C0219","C0220","前置"],["C0219","C0221","前置"],["C0221","C0222","前置"],["C0301","C0302","前置"],["C0301","C0304","前置"],["C0301","C0305","前置"],["C0302","C0303","前置"],["C0306","C0401","前置"],["C0307","C0308","前置"],["C0307","C0313","前置"],["C0307","C0314","前置"],["C0308","C0309","前置"],["C0309","C0310","前置"],["C0310","C0311","前置"],["C0315","C0316","前置"],["C0316","C0317","前置"],["C0316","C0321","前置"],["C0317","C0318","前置"],["C0318","C0319","前置"],["C0320","C0322","前置"],["C0323","C0324","前置"],["C0325","C0326","前置"],["C0325","C0327","前置"],["C0327","C0328","前置"],["C0329","C0330","前置"],["C0329","C0333","前置"],["C0329","C0334","前置"],["C0330","C0331","前置"],["C0331","C0332","前置"],["C0402","C0403","前置"],["C0402","C0405","前置"],["C0403","C0404","前置"],["C0406","C0402","前置"],["C0407","C0412","前置"],["C0408","C0409","前置"],["C0408","C0413","前置"],["C0408","C0414","前置"],["C0408","C0415","前置"],["C0408","C0420","前置"],["C0408","C0421","前置"],["C0408","C0422","前置"],["C0409","C0410","前置"],["C0409","C0411","前置"],["C0415","C0416","前置"],["C0416","C0417","前置"],["C0418","C0419","前置"],["C0418","C1101","前置"],["C0501","C0502","前置"],["C0501","C0509","前置"],["C0502","C0503","前置"],["C0503","C0504","前置"],["C0503","C0506","前置"],["C0506","C0507","前置"],["C0509","C0510","前置"],["C0509","C0516","前置"],["C0510","C0511","前置"],["C0511","C0515","前置"],["C0511","C1118","前置"],["C0512","C0514","前置"],["C0513","C0514","前置"],["C0517","C0518","前置"],["C0518","C0519","前置"],["C0518","C0522","前置"],["C0518","C0523","前置"],["C0519","C0520","前置"],["C0520","C0521","前置"],["C0521","C0528","前置"],["C0524","C0525","前置"],["C0525","C0526","前置"],["C0525","C0527","前置"],["C0526","C0530","前置"],["C0528","C0529","前置"],["C0601","C0602","前置"],["C0602","C0603","前置"],["C0602","C0604","前置"],["C0602","C0605","前置"],["C0602","C0607","前置"],["C0602","C0610","前置"],["C0605","C0616","前置"],["C0607","C0608","前置"],["C0607","C0611","前置"],["C0607","C0615","前置"],["C0608","C0609","前置"],["C0610","C0612","前置"],["C0612","C0613","前置"],["C0613","C0614","前置"],["C0701","C0702","前置"],["C0702","C0703","前置"],["C0702","C0708","前置"],["C0702","C0727","前置"],["C0703","C0704","前置"],["C0703","C0717","前置"],["C0703","C0721","前置"],["C0703","C0724","前置"],["C0703","C0726","前置"],["C0704","C0705","前置"],["C0704","C0715","前置"],["C0705","C0706","前置"],["C0706","C0707","前置"],["C0708","C0709","前置"],["C0708","C0711","前置"],["C0708","C0713","前置"],["C0708","C0732","前置"],["C0709","C0710","前置"],["C0711","C0712","前置"],["C0712","C0714","前置"],["C0714","C0729","前置"],["C0715","C0716","前置"],["C0717","C0718","前置"],["C0717","C1119","前置"],["C0718","C0719","前置"],["C0719","C0720","前置"],["C0721","C0722","前置"],["C0722","C0723","前置"],["C0724","C0725","前置"],["C0727","C0728","前置"],["C0727","C0731","前置"],["C0729","C0730","前置"],["C0801","C0802","前置"],["C0801","C0805","前置"],["C0802","C0803","前置"],["C0802","C0806","前置"],["C0802","C0807","前置"],["C0803","C0804","前置"],["C0807","C0808","前置"],["C0807","C0809","前置"],["C0807","C0810","前置"],["C0807","C0813","前置"],["C0809","C0811","前置"],["C0810","C0812","前置"],["C0810","C0818","前置"],["C0812","C0817","前置"],["C0814","C0815","前置"],["C0815","C0816","前置"],["C0901","C0902","前置"],["C0902","C0903","前置"],["C0902","C0904","前置"],["C0902","C0905","前置"],["C0904","C0906","前置"],["C0904","C0907","前置"],["C0908","C0909","前置"],["C0908","C0912","前置"],["C0909","C0910","前置"],["C0910","C0911","前置"],["C0910","C0913","前置"],["C0914","C0915","前置"],["C0915","C0916","前置"],["C0915","C0918","前置"],["C0916","C0917","前置"],["C1001","C1003","前置"],["C1001","C1005","前置"],["C1002","C1004","前置"],["C1006","C1108","前置"],["C1007","C1008","前置"],["C1008","C1009","前置"],["C1009","C1010","前置"],["C1010","C1011","前置"],["C1010","C1012","前置"],["C1013","C1014","前置"],["C1013","C1016","前置"],["C1014","C1015","前置"],["C1016","C1017","前置"],["C1017","C1018","前置"],["C1019","C1020","前置"],["C1020","C1021","前置"],["C1021","C1022","前置"],["C1022","C1023","前置"],["C1023","C1024","前置"],["C1025","C1026","前置"],["C1025","C1030","前置"],["C1027","C1028","前置"],["C1028","C1029","前置"],["C1101","C1102","前置"],["C1101","C1106","前置"],["C1101","C1107","前置"],["C1102","C1103","前置"],["C1103","C1104","前置"],["C1104","C1105","前置"],["C1108","C1109","前置"],["C1109","C1110","前置"],["C1109","C1111","前置"],["C1109","C1112","前置"],["C1112","C1113","前置"],["C1114","C1115","前置"],["C1115","C1116","前置"],["C1116","C1117","前置"],["C1120","C1121","前置"],["C1122","C1123","前置"],["C1122","C1124","前置"],["C1124","C1125","前置"],["C1126","C1127","前置"],["C1127","C1128","前置"],["C1201","C1202","前置"],["C1202","C1203","前置"],["C1203","C1204","前置"],["C1204","C1207","前置"],["C1205","C1206","前置"],["C1205","C1208","前置"],["C1209","C1210","前置"],["C1210","C1211","前置"],["C1211","C1212","前置"],["C1212","C1213","前置"],["C1213","C1214","前置"],["C1215","C1216","前置"],["C1216","C1217","前置"],["C1217","C1218","前置"],["C1218","C1219","前置"],["C1219","C1220","前置"],["C1220","C1221","前置"],["C1221","C1222","前置"],["C1301","C1302","前置"],["C1302","C1303","前置"],["C1302","C1314","前置"],["C1303","C1304","前置"],["C1304","C1305","前置"],["C1304","C1306","前置"],["C1307","C1308","前置"],["C1307","C1322","前置"],["C1308","C1309","前置"],["C1309","C1310","前置"],["C1310","C1311","前置"],["C1311","C1312","前置"],["C1312","C1313","前置"],["C1314","C1315","前置"],["C1314","C1317","前置"],["C1315","C1316","前置"],["C1317","C1318","前置"],["C1317","C1320","前置"],["C1318","C1319","前置"],["C1320","C1321","前置"],["C1320","C1325","前置"],["C1321","C1326","前置"],["C1322","C1323","前置"],["C1323","C1324","前置"],["C1401","C1402","前置"],["C1402","C1403","前置"],["C1403","C1404","前置"],["C1403","C1405","前置"],["C1405","C1406","前置"],["C1407","C1408","前置"],["C1408","C1409","前置"],["C1409","C1410","前置"],["C1410","C1411","前置"],["C1411","C1412","前置"],["C1412","C1413","前置"],["C1414","C1415","前置"],["C1415","C1416","前置"],["C1416","C1417","前置"],["C1417","C1418","前置"],["C1418","C1419","前置"],["C1419","C1420","前置"],["C1421","C1422","前置"],["C1422","C1423","前置"],["C1424","C1425","前置"],["C1425","C1426","前置"],["C1501","C1502","前置"],["C1502","C1503","前置"],["C1503","C1504","前置"],["C1504","C1505","前置"],["C1505","C1506","前置"],["C1506","C1507","前置"],["C1508","C1509","前置"],["C1509","C1510","前置"],["C1510","C1511","前置"],["C1511","C1512","前置"],["C1512","C1513","前置"],["C1514","C1515","前置"],["C1515","C1516","前置"],["C1516","C1517","前置"],["C1517","C1518","前置"],["C1601","C1602","前置"],["C1602","C1603","前置"],["C1603","C1604","前置"],["C1604","C1605","前置"],["C1605","C1606","前置"],["C1607","C1608","前置"],["C1608","C1609","前置"],["C1609","C1610","前置"],["C1610","C1611","前置"],["C1611","C1612","前置"],["C1613","C1614","前置"],["C1614","C1615","前置"],["C1615","C1616","前置"],["C1616","C1617","前置"],["C1618","C1619","前置"],["C1619","C1620","前置"],["C1620","C1621","前置"],["C1621","C1622","前置"],["P01","M01-1","实践"],["P01","M01-2","实践"],["P01","M01-3","实践"],["P02","M02-2","实践"],["P02","M02-3","实践"],["P02","M02-4","实践"],["P03","M03-3","实践"],["P03","M03-5","实践"],["P03","M04-2","实践"],["P04","M02-2","实践"],["P04","M04-1","实践"],["P04","M04-2","实践"],["P05","M04-3","实践"],["P05","M05-1","实践"],["P05","M05-2","实践"],["P06","M06-1","实践"],["P06","M06-2","实践"],["P06","M06-3","实践"],["P07","M07-1","实践"],["P07","M07-2","实践"],["P07","M07-3","实践"],["P07","M07-4","实践"],["P08","M08-1","实践"],["P08","M08-2","实践"],["P08","M08-3","实践"],["P08","M09-1","实践"],["P09","M03-5","实践"],["P09","M09-1","实践"],["P09","M09-3","实践"],["P10","M09-1","实践"],["P10","M10-1","实践"],["P10","M10-5","实践"],["P11","M09-1","实践"],["P11","M11-1","实践"],["P11","M11-2","实践"],["P12","M12-1","实践"],["P12","M12-2","实践"],["P12","M12-3","实践"],["P13","M13-1","实践"],["P13","M13-2","实践"],["P13","M13-3","实践"],["P13","M13-4","实践"],["P14","M14-1","实践"],["P14","M14-2","实践"],["P14","M14-3","实践"],["P14","M14-4","实践"],["P15","M15-1","实践"],["P15","M15-2","实践"],["P15","M15-3","实践"],["P16","M13-3","实践"],["P16","M16-1","实践"],["P16","M16-2","实践"],["P16","M16-3","实践"],["P16","M16-4","实践"],["C0104","C0605","相关"],["C0108","C0221","相关"],["C0109","C0221","相关"],["C0110","C1611","相关"],["C0111","C1408","相关"],["C0112","C0220","相关"],["C0113","C0612","相关"],["C0113","C0613","相关"],["C0115","C0612","相关"],["C0116","C0613","相关"],["C0116","C0616","相关"],["C0118","C1619","相关"],["C0208","C0516","相关"],["C0210","C0324","相关"],["C0211","C0221","相关"],["C0211","C0505","相关"],["C0216","C1403","相关"],["C0305","C0311","相关"],["C0310","C1021","相关"],["C0312","C1119","相关"],["C0316","C1402","相关"],["C0321","C1407","相关"],["C0322","C1118","相关"],["C0324","C0509","相关"],["C0328","C0717","相关"],["C0329","C0915","相关"],["C0333","C1119","相关"],["C0415","C1403","相关"],["C0419","C1102","相关"],["C0421","C1613","相关"],["C0501","C0524","相关"],["C0516","C1118","相关"],["C0519","C0523","相关"],["C0529","C1615","相关"],["C0602","C0106","相关"],["C0614","C0118","相关"],["C0704","C0727","相关"],["C0709","C0713","相关"],["C0713","C0730","相关"],["C0719","C1106","相关"],["C0721","C0725","相关"],["C0731","C0916","相关"],["C0732","C1616","相关"],["C0801","C0814","相关"],["C0803","C1611","相关"],["C0804","C0811","相关"],["C0807","C0904","相关"],["C0807","C1111","相关"],["C0817","C1604","相关"],["C0817","C1607","相关"],["C0818","C1027","相关"],["C0904","C1109","相关"],["C0906","C1103","相关"],["C0908","C0913","相关"],["C0913","C1112","相关"],["C0914","C1408","相关"],["C0915","C1308","相关"],["C0917","C1514","相关"],["C0918","C1618","相关"],["C1001","C1101","相关"],["C1001","C1102","相关"],["C1003","C0418","相关"],["C1003","C1004","相关"],["C1004","C1410","相关"],["C1005","C1614","相关"],["C1006","C1110","相关"],["C1009","C1413","相关"],["C1011","C1413","相关"],["C1013","C1405","相关"],["C1014","C1406","相关"],["C1021","C1323","相关"],["C1025","C1208","相关"],["C1026","C1208","相关"],["C1027","C1612","相关"],["C1028","C0105","相关"],["C1104","C0419","相关"],["C1113","C1517","相关"],["C1114","C1117","相关"],["C1115","C0109","相关"],["C1124","C0711","相关"],["C1125","C0723","相关"],["C1126","C1614","相关"],["C1127","C1615","相关"],["C1202","C1205","相关"],["C1215","C1217","相关"],["C1216","C1218","相关"],["C1304","C1312","相关"],["C1305","C1312","相关"],["C1306","C1310","相关"],["C1311","C0903","相关"],["C1320","C1313","相关"],["C1321","C1515","相关"],["C1326","C1621","相关"],["C1401","C1407","相关"],["C1405","C1016","相关"],["C1406","C1426","相关"],["C1409","C1402","相关"],["C1420","C1412","相关"],["C1424","C1016","相关"],["C1426","C1418","相关"],["C1505","C1419","相关"],["C1506","C1512","相关"],["C1507","C1517","相关"],["C1512","C1615","相关"],["C1513","C0612","相关"],["C1603","C1612","相关"],["C1612","C0803","相关"],["C1616","C0729","相关"],["C1621","C0818","相关"],["C1621","C1027","相关"],["C1622","C0220","相关"],["C1622","C0504","相关"],["E01","C0204","易错"],["E01","C0221","易错"],["E02","C0214","易错"],["E02","C0302","易错"],["E03","C0511","易错"],["E03","C1118","易错"],["E04","C0320","易错"],["E04","C1120","易错"],["E05","C0213","易错"],["E06","C0305","易错"],["E06","C0311","易错"],["E07","C0317","易错"],["E07","C0408","易错"],["E08","C0419","易错"],["E08","C1107","易错"],["E09","C0333","易错"],["E10","C0812","易错"],["E11","C0904","易错"],["E11","C1112","易错"],["E12","C0905","易错"],["E13","C0611","易错"],["E14","C0608","易错"],["E15","C0214","易错"],["E15","C0717","易错"],["E16","C0517","易错"],["E16","C0518","易错"],["E17","C0521","易错"],["E17","C0523","易错"],["E18","C1209","易错"],["E18","C1210","易错"],["E19","C1211","易错"],["E20","C1220","易错"],["E21","C1510","易错"],["E22","C0803","易错"],["E22","C0818","易错"],["E23","C0317","易错"],["E23","C0325","易错"],["E24","C0708","易错"],["E24","C0714","易错"],["E25","C0517","易错"],["E26","C1309","易错"]]}</script>
+<script>
+(function () {
+  var root = document.getElementById('pkg-root');
+  if (!root) { return; }
+  var RAW = JSON.parse(document.getElementById('pkg-data').textContent);
+  var NODES = RAW.n.map(function (o) {
+    return { id: o.i, name: o.m, en: o.e, type: o.t, parent: o.p, level: o.l, desc: o.d };
+  });
+  var LINKS = RAW.l.map(function (a) { return { s: a[0], t: a[1], r: a[2] }; });
+  var byId = new Map();
+  NODES.forEach(function (n) { byId.set(n.id, n); });
+  var kids = new Map();
+  NODES.forEach(function (n) {
+    if (!n.parent) { return; }
+    if (!kids.has(n.parent)) { kids.set(n.parent, []); }
+    kids.get(n.parent).push(n);
+  });
+  function childrenOf(id) { return kids.get(id) || []; }
+  function topDomain(n) {
+    var cur = n, guard = 0;
+    while (cur && cur.type !== '领域' && cur.parent && guard < 8) { cur = byId.get(cur.parent); guard += 1; }
+    return cur && cur.type === '领域' ? cur : null;
+  }
+  NODES.forEach(function (n) {
+    var d = topDomain(n);
+    n.domainId = d ? d.id : null;
+    n.domainName = d ? d.name : '';
+  });
+  var adj = new Map();
+  NODES.forEach(function (n) { adj.set(n.id, []); });
+  LINKS.forEach(function (l) {
+    if (!byId.has(l.s) || !byId.has(l.t)) { return; }
+    adj.get(l.s).push({ id: l.t, r: l.r });
+    adj.get(l.t).push({ id: l.s, r: l.r });
+  });
+  var DOMAINS = NODES.filter(function (n) { return n.type === '领域'; })
+    .sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+  var domainSize = new Map();
+  DOMAINS.forEach(function (d) {
+    domainSize.set(d.id, NODES.filter(function (n) { return n.domainId === d.id && n.id !== d.id; }).length);
+  });
+  var LEVELS = { 1: '入门', 2: '基础', 3: '进阶', 4: '高级' };
+  var TYPE_COLOR = { '领域': 'var(--viz-series-1)', '模块': 'var(--viz-series-2)', '知识点': 'var(--viz-series-3)', '项目': 'var(--viz-series-4)', '易错点': 'var(--viz-series-5)' };
+  var DASH = { '包含': '', '前置': '5 3', '相关': '2 4', '对比': '8 3 2 3', '实践': '1 3', '易错': '4 2 1 2' };
+  var REL_ORDER = ['包含', '前置', '相关', '对比', '实践', '易错'];
+
+  var stage = document.getElementById('pkg-stage');
+  var svg = document.getElementById('pkg-svg');
+  var svgFrame = document.getElementById('pkg-frame');
+  var linksLayer = document.getElementById('pkg-links');
+  var nodesLayer = document.getElementById('pkg-nodes');
+  var detail = document.getElementById('pkg-detail');
+  var counts = document.getElementById('pkg-counts');
+  var legend = document.getElementById('pkg-legend');
+  var hits = document.getElementById('pkg-hits');
+  var search = document.getElementById('pkg-search');
+  var back = document.getElementById('pkg-back');
+
+  var state = { view: 'overview', domainId: null, selected: null, hovered: null, k: 1, x: 0, y: 0 };
+  var width = 0, height = 0;
+  var linkEls = [];
+  var nodeEls = new Map();
+
+  counts.textContent = NODES.length + ' 个实体 · ' + LINKS.length + ' 条关系 · ' + DOMAINS.length + ' 个学习领域（按课程顺序顺时针排列）';
+  legend.innerHTML = REL_ORDER.map(function (r) {
+    return '<span class="pkg-legend-item"><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="var(--muted-foreground)" stroke-width="1.4"></line></svg>' + r + '</span>';
+  }).join('') + Object.keys(TYPE_COLOR).map(function (t) {
+    return '<span class="pkg-legend-item"><svg width="26" height="10" aria-hidden="true"><circle cx="13" cy="5" r="4.5" fill="' + TYPE_COLOR[t] + '" fill-opacity=".28" stroke="var(--border)"></circle></svg>' + t + '</span>';
+  }).join('');
+  legend.querySelectorAll('svg line').forEach(function (line, i) {
+    var d = DASH[REL_ORDER[i]];
+    if (d) { line.setAttribute('stroke-dasharray', d); }
+  });
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function nodeRadius(n) {
+    if (n.type === '领域') { return 11 + Math.sqrt(domainSize.get(n.id) || 1) * 2.3; }
+    if (n.type === '模块') { return 9; }
+    if (n.type === '项目') { return 7; }
+    if (n.type === '易错点') { return 6; }
+    return 3.4 + (n.level - 1) * 1.15;
+  }
+  function applySize(h) {
+    width = Math.max(300, stage.clientWidth);
+    height = Math.max(320, Math.round(h));
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.setAttribute('width', width);
+    svg.setAttribute('height', height);
+    svgFrame.setAttribute('width', width - 1);
+    svgFrame.setAttribute('height', height - 1);
+  }
+  function defaultHeight() {
+    return Math.max(340, Math.min(620, Math.round(width * 0.78)));
+  }
+  function labelBox(n, mode) {
+    var off = n.r + 6;
+    if (mode === 'radial') {
+      var ca = Math.cos(n.angle), sa = Math.sin(n.angle);
+      if (Math.abs(ca) < 0.24) {
+        return { x: n.x, y: n.y + (sa >= 0 ? off + 11 : -off - 2), anchor: 'middle' };
+      }
+      return { x: n.x + ca * off, y: n.y + sa * off + 3.6, anchor: ca > 0 ? 'start' : 'end' };
+    }
+    if (mode === 'right') { return { x: n.x + off, y: n.y + 3.6, anchor: 'start' }; }
+    var right = Math.cos(n.angle) >= -0.05;
+    return { x: n.x + (right ? off : -off), y: n.y + 3.6, anchor: right ? 'start' : 'end' };
+  }
+  function layoutOverviewList() {
+    var rowH = 30;
+    DOMAINS.forEach(function (d, i) {
+      d.angle = 0;
+      d.r = Math.min(15, 7 + Math.sqrt(domainSize.get(d.id) || 1) * 1.1);
+      d.x = 40;
+      d.y = 32 + i * rowH;
+    });
+    return { nodes: DOMAINS, height: 46 + DOMAINS.length * rowH, list: true };
+  }
+  function layoutDomainOutline(domain) {
+    var rowH = 22, x = 18, indent = 26, y = 28;
+    var nodes = [];
+    domain.angle = 0; domain.r = 12; domain.x = x; domain.y = y;
+    nodes.push(domain);
+    y += rowH + 8;
+    var mods = childrenOf(domain.id).filter(function (n) { return n.type === '模块'; });
+    var extra = childrenOf(domain.id).filter(function (n) { return n.type !== '模块'; });
+    mods.forEach(function (m) {
+      m.angle = 0; m.r = 7; m.x = x + 6; m.y = y;
+      nodes.push(m);
+      y += rowH;
+      childrenOf(m.id).forEach(function (c) {
+        c.angle = 0; c.r = 3.4 + (c.level - 1) * 1.15; c.x = x + 6 + indent; c.y = y;
+        nodes.push(c);
+        y += rowH;
+      });
+      y += 8;
+    });
+    extra.forEach(function (p) {
+      p.angle = 0; p.r = nodeRadius(p); p.x = x + 6 + indent; p.y = y;
+      nodes.push(p);
+      y += rowH;
+    });
+    return { nodes: nodes, height: y + 18 };
+  }
+  function layoutOverview() {
+    var cx = width / 2, cy = height / 2;
+    var R = Math.min(width * 0.36, height * 0.40);
+    DOMAINS.forEach(function (d, i) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / DOMAINS.length;
+      d.angle = a;
+      d.r = nodeRadius(d);
+      d.x = cx + R * Math.cos(a);
+      d.y = cy + R * Math.sin(a);
+    });
+    return DOMAINS;
+  }
+  function layoutDomain(domain) {
+    var cx = width / 2, cy = height / 2;
+    var R = Math.min(width, height) / 2 - 52;
+    domain.x = cx; domain.y = cy; domain.r = 22; domain.angle = Math.PI / 2;
+    var group = [domain];
+    var mods = childrenOf(domain.id).filter(function (n) { return n.type === '模块'; });
+    var extra = childrenOf(domain.id).filter(function (n) { return n.type !== '模块'; });
+    var k = Math.max(mods.length, 1);
+    mods.forEach(function (m, j) {
+      var a = -Math.PI / 2 + (j + 0.5) * 2 * Math.PI / k;
+      m.angle = a; m.r = nodeRadius(m);
+      m.x = cx + R * 0.40 * Math.cos(a);
+      m.y = cy + R * 0.40 * Math.sin(a);
+      group.push(m);
+      var cs = childrenOf(m.id);
+      var cols = cs.length <= 4 ? 2 : 3;
+      var rows = Math.ceil(cs.length / cols);
+      var spread = (2 * Math.PI / k) * 0.58;
+      cs.forEach(function (c, i) {
+        var row = Math.floor(i / cols), col = i % cols;
+        var t = cols === 1 ? 0 : (col / (cols - 1) - 0.5);
+        var ang = a + t * spread;
+        var frac = rows === 1 ? 0.85 : 0.70 + 0.30 * row / (rows - 1);
+        c.angle = ang; c.r = nodeRadius(c);
+        c.x = cx + R * frac * Math.cos(ang);
+        c.y = cy + R * frac * Math.sin(ang);
+        group.push(c);
+      });
+    });
+    extra.forEach(function (p, i) {
+      var a = -Math.PI / 2 + (i + 0.5) * 2 * Math.PI / Math.max(extra.length, 1) + Math.PI / Math.max(extra.length, 1) * 0.5;
+      p.angle = a; p.r = nodeRadius(p);
+      p.x = cx + R * 0.22 * Math.cos(a);
+      p.y = cy + R * 0.22 * Math.sin(a);
+      group.push(p);
+    });
+    return group;
+  }
+  function trim(a, b) {
+    var dx = b.x - a.x, dy = b.y - a.y;
+    var d = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ux = dx / d, uy = dy / d;
+    return {
+      x1: a.x + ux * (a.r + 2), y1: a.y + uy * (a.r + 2),
+      x2: b.x - ux * (b.r + 3), y2: b.y - uy * (b.r + 3)
+    };
+  }
+  function curve(p, cx, cy, bend) {
+    var mx = (p.x1 + p.x2) / 2, my = (p.y1 + p.y2) / 2;
+    var qx = mx + (cx - mx) * bend, qy = my + (cy - my) * bend;
+    return 'M' + p.x1.toFixed(1) + ' ' + p.y1.toFixed(1) + ' Q' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + p.x2.toFixed(1) + ' ' + p.y2.toFixed(1);
+  }
+  function overviewLinks() {
+    var bucket = new Map();
+    LINKS.forEach(function (l) {
+      var a = byId.get(l.s), b = byId.get(l.t);
+      if (!a || !b || !a.domainId || !b.domainId || a.domainId === b.domainId) { return; }
+      var key = a.domainId < b.domainId ? a.domainId + '|' + b.domainId : b.domainId + '|' + a.domainId;
+      if (!bucket.has(key)) { bucket.set(key, { a: a.domainId, b: b.domainId, n: 0 }); }
+      bucket.get(key).n += 1;
+    });
+    return Array.from(bucket.values()).sort(function (x, y) { return y.n - x.n; });
+  }
+  function neighborsOf(id) {
+    var set = new Set([id]);
+    (adj.get(id) || []).forEach(function (e) { set.add(e.id); });
+    return set;
+  }
+  function render() {
+    var w = Math.max(300, stage.clientWidth);
+    var narrow = w < 520;
+    var listMode = false;
+    var view;
+    if (state.view === 'overview') {
+      if (narrow) { var lo = layoutOverviewList(); view = lo.nodes; listMode = true; applySize(lo.height); }
+      else { width = w; applySize(defaultHeight()); view = layoutOverview(); }
+    } else {
+      var dom = byId.get(state.domainId);
+      if (narrow) { var ld = layoutDomainOutline(dom); view = ld.nodes; applySize(ld.height); }
+      else { width = w; applySize(defaultHeight()); view = layoutDomain(dom); }
+    }
+    var visible = new Set(view.map(function (n) { return n.id; }));
+    var cx = width / 2, cy = height / 2;
+    var markupLinks = [];
+    linkEls = [];
+    if (!narrow && state.view === 'overview') {
+      overviewLinks().forEach(function (e) {
+        var a = byId.get(e.a), b = byId.get(e.b);
+        var p = trim(a, b);
+        var sw = 0.8 + Math.min(e.n, 8) * 0.35;
+        markupLinks.push('<path d="' + curve(p, cx, cy, 0.45) + '" stroke-width="' + sw.toFixed(2) + '" data-agg="' + e.a + '|' + e.b + '"></path>');
+      });
+    } else if (!narrow) {
+      LINKS.forEach(function (l) {
+        if (!visible.has(l.s) || !visible.has(l.t)) { return; }
+        var p = trim(byId.get(l.s), byId.get(l.t));
+        var dash = DASH[l.r] ? ' stroke-dasharray="' + DASH[l.r] + '"' : '';
+        markupLinks.push('<path class="r-' + l.r + '" d="' + curve(p, cx, cy, 0.28) + '" data-s="' + l.s + '" data-t="' + l.t + '"' + dash + '></path>');
+      });
+    }
+    linksLayer.innerHTML = markupLinks.join('');
+    linkEls = Array.prototype.slice.call(linksLayer.children).map(function (el, i) {
+      return { el: el, s: el.getAttribute('data-s'), t: el.getAttribute('data-t'), agg: el.getAttribute('data-agg') };
+    });
+
+    var markupNodes = [];
+    var mode = narrow ? 'right' : (state.view === 'overview' ? 'radial' : 'side');
+    view.forEach(function (n) {
+      var isCenter = state.view === 'domain' && n.id === state.domainId;
+      var lb = (isCenter && !narrow) ? labelBox(n, 'radial') : labelBox(n, mode);
+      var opacity = n.type === '知识点' ? 0.32 : 0.26;
+      markupNodes.push(
+        '<g data-node-id="' + n.id + '">' +
+        '<circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + n.r.toFixed(1) + '" fill="' + TYPE_COLOR[n.type] + '" fill-opacity="' + opacity + '"></circle>' +
+        '<text class="pkg-label" x="' + lb.x.toFixed(1) + '" y="' + lb.y.toFixed(1) + '" text-anchor="' + lb.anchor + '">' + esc(n.name) + '</text>' +
+        '</g>'
+      );
+      if (listMode) {
+        markupNodes.push('<text class="pkg-label" x="' + (width - 12) + '" y="' + (n.y + 3.6).toFixed(1) + '" text-anchor="end">' + domainSize.get(n.id) + '</text>');
+      }
+    });
+    if (state.view === 'overview' && !narrow) {
+      DOMAINS.forEach(function (d) {
+        markupNodes.push('<text class="pkg-count" x="' + d.x.toFixed(1) + '" y="' + (d.y + 4).toFixed(1) + '">' + domainSize.get(d.id) + '</text>');
+      });
+    }
+    nodesLayer.innerHTML = markupNodes.join('');
+    nodeEls = new Map();
+    Array.prototype.forEach.call(nodesLayer.children, function (g) {
+      var id = g.getAttribute('data-node-id');
+      if (id) { nodeEls.set(id, g); }
+    });
+    drawRing();
+    applyTransform();
+    updateHighlight();
+  }
+  function drawRing() {
+    Array.prototype.forEach.call(nodesLayer.querySelectorAll('.pkg-ring, .pkg-ring-hover'), function (el) { el.remove(); });
+    var id = state.selected || state.hovered;
+    if (!id || !nodeEls.has(id)) { return; }
+    var n = byId.get(id);
+    var hoverOnly = !state.selected && state.hovered;
+    var ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    ring.setAttribute('cx', n.x); ring.setAttribute('cy', n.y);
+    ring.setAttribute('r', n.r + (hoverOnly ? 4 : 5));
+    ring.setAttribute('class', hoverOnly ? 'pkg-ring-hover' : 'pkg-ring');
+    nodeEls.get(id).appendChild(ring);
+  }
+  function updateHighlight() {
+    var active = state.selected;
+    var keep = active ? neighborsOf(active) : null;
+    nodeEls.forEach(function (g, id) {
+      var dim = keep ? !keep.has(id) : false;
+      g.classList.toggle('is-dim', dim);
+      var label = g.querySelector('.pkg-label');
+      if (label) { label.classList.toggle('is-dim', dim); }
+    });
+    linkEls.forEach(function (l) {
+      if (l.agg) {
+        var parts = l.agg.split('|');
+        var on = active && (parts[0] === active || parts[1] === active);
+        l.el.classList.toggle('is-focus', !!on);
+        l.el.setAttribute('stroke-opacity', active ? (on ? 0.9 : 0.10) : 0.42);
+      } else {
+        var on2 = active && (l.s === active || l.t === active);
+        l.el.classList.toggle('is-focus', !!on2);
+        l.el.setAttribute('stroke-opacity', active ? (on2 ? 0.95 : 0.08) : 0.42);
+      }
+    });
+  }
+  function applyTransform() {
+    document.getElementById('pkg-viewport').setAttribute('transform',
+      'translate(' + state.x.toFixed(1) + ' ' + state.y.toFixed(1) + ') scale(' + state.k.toFixed(3) + ')');
+  }
+  function relSummary(id) {
+    var counts2 = {};
+    (adj.get(id) || []).forEach(function (e) { counts2[e.r] = (counts2[e.r] || 0) + 1; });
+    var order = ['包含', '前置', '相关', '对比', '实践', '易错'];
+    var parts = order.filter(function (r) { return counts2[r]; }).map(function (r) { return r + ' ' + counts2[r]; });
+    return parts.join(' · ');
+  }
+  function showDetail(id) {
+    var n = byId.get(id);
+    if (!n) { detail.textContent = ''; return; }
+    var cross = 0;
+    (adj.get(id) || []).forEach(function (e) {
+      var o = byId.get(e.id);
+      if (o && o.domainId && n.domainId && o.domainId !== n.domainId) { cross += 1; }
+    });
+    detail.innerHTML = '<strong>' + esc(n.name) + '</strong> <span class="pkg-meta">' + esc(n.en) + ' · ' + n.type +
+      (n.level ? ' · ' + LEVELS[n.level] : '') + ' · ' + esc(n.domainName) + '</span> — ' + esc(n.desc) +
+      ' <span class="pkg-meta">｜ ' + relSummary(id) + (cross ? ' · 跨领域 ' + cross : '') + '</span>';
+  }
+  function select(id) {
+    state.selected = id;
+    if (state.hovered) { state.hovered = null; }
+    drawRing();
+    updateHighlight();
+    showDetail(id);
+  }
+  function enterDomain(id) {
+    state.view = 'domain';
+    state.domainId = id;
+    state.selected = null;
+    state.hovered = null;
+    state.k = 1; state.x = 0; state.y = 0;
+    back.hidden = false;
+    render();
+    var d = byId.get(id);
+    detail.innerHTML = '<strong>' + esc(d.name) + '</strong> <span class="pkg-meta">' + esc(d.en) + ' · 领域 · ' +
+      domainSize.get(id) + ' 个实体</span> — ' + esc(d.desc);
+  }
+  function exitOverview() {
+    state.view = 'overview';
+    state.domainId = null;
+    state.selected = null;
+    state.hovered = null;
+    state.k = 1; state.x = 0; state.y = 0;
+    back.hidden = true;
+    render();
+    detail.textContent = '';
+  }
+  function focusNode(id) {
+    var n = byId.get(id);
+    if (!n) { return; }
+    if (n.type === '领域') { exitOverview(); select(id); return; }
+    if (n.domainId && n.domainId !== state.domainId) { enterDomain(n.domainId); }
+    select(id);
+  }
+  svg.addEventListener('click', function (e) {
+    if (dragged) { dragged = false; return; }
+    var g = e.target.closest ? e.target.closest('[data-node-id]') : null;
+    if (g) {
+      var id = g.getAttribute('data-node-id');
+      var n = byId.get(id);
+      if (n.type === '领域' && state.view === 'overview') { enterDomain(id); }
+      else { select(id); }
+    }
+  });
+  svg.addEventListener('mousemove', function (e) {
+    var g = e.target.closest ? e.target.closest('[data-node-id]') : null;
+    var id = g ? g.getAttribute('data-node-id') : null;
+    if (id !== state.hovered) {
+      state.hovered = id;
+      drawRing();
+      if (id) { showDetail(id); } else if (state.selected) { showDetail(state.selected); } else { detail.textContent = ''; }
+    }
+  });
+  svg.addEventListener('mouseleave', function () {
+    state.hovered = null;
+    drawRing();
+    if (state.selected) { showDetail(state.selected); } else { detail.textContent = ''; }
+  });
+  var panning = null;
+  var dragged = false;
+  svg.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('[data-node-id]')) { return; }
+    panning = { x: e.clientX, y: e.clientY, ox: state.x, oy: state.y };
+    dragged = false;
+    svg.classList.add('is-panning');
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!panning) { return; }
+    if (Math.abs(e.clientX - panning.x) > 4 || Math.abs(e.clientY - panning.y) > 4) { dragged = true; }
+    state.x = panning.ox + (e.clientX - panning.x);
+    state.y = panning.oy + (e.clientY - panning.y);
+    applyTransform();
+  });
+  window.addEventListener('pointerup', function () {
+    panning = null;
+    svg.classList.remove('is-panning');
+  });
+  svg.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var rect = svg.getBoundingClientRect();
+    var px = (e.clientX - rect.left) * (width / rect.width);
+    var py = (e.clientY - rect.top) * (height / rect.height);
+    var next = Math.min(4, Math.max(0.6, state.k * Math.exp(-e.deltaY * 0.0012)));
+    var ratio = next / state.k;
+    state.x = px - (px - state.x) * ratio;
+    state.y = py - (py - state.y) * ratio;
+    state.k = next;
+    applyTransform();
+  }, { passive: false });
+  back.addEventListener('click', exitOverview);
+  search.addEventListener('input', function () {
+    var q = search.value.trim().toLowerCase();
+    if (!q) { hits.innerHTML = ''; return; }
+    var found = NODES.filter(function (n) {
+      return n.name.toLowerCase().indexOf(q) >= 0 || n.en.toLowerCase().indexOf(q) >= 0 || n.desc.toLowerCase().indexOf(q) >= 0;
+    }).slice(0, 8);
+    hits.innerHTML = found.map(function (n) {
+      return '<button class="btn pkg-hit" type="button" data-hit="' + n.id + '">' + esc(n.name) + ' · ' + n.type + '</button>';
+    }).join('') || '<span class="text-small">没有匹配的实体</span>';
+  });
+  hits.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-hit]') : null;
+    if (!b) { return; }
+    focusNode(b.getAttribute('data-hit'));
+  });
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () {
+      if (Math.max(300, stage.clientWidth) === width) { return; }
+      render();
+    });
+    ro.observe(stage);
+  } else {
+    window.addEventListener('resize', function () { render(); });
+  }
+  function deepLink() {
+    var hash = (location.hash || '').replace('#', '').trim();
+    if (!hash || !byId.has(hash)) { return; }
+    var target = byId.get(hash);
+    if (target.type === '领域') { enterDomain(hash); return; }
+    if (target.domainId && target.domainId !== state.domainId) { enterDomain(target.domainId); }
+    if (nodeEls.has(hash)) { select(hash); }
+  }
+  window.addEventListener('hashchange', deepLink);
+  render();
+  deepLink();
+})();
+</script>
+
+</div>
+</body>
+</html>

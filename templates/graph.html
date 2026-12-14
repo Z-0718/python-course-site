@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}课程知识图谱 · {{ site.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero graph-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="{{ url_for('index') }}">首页</a>
+      <span>/</span>
+      <span>知识图谱</span>
+    </nav>
+    <p class="kicker">KNOWLEDGE GRAPH</p>
+    <h1>Python 课程知识图谱</h1>
+    <p class="lead">
+      {{ stats.entities }} 个实体、{{ stats.relations }} 条关系，覆盖 {{ stats.chapters }} 个学习领域。
+      支持缩放、搜索与下钻，点击节点即可查看它与其它知识点的前置、相关与对比关系。
+    </p>
+    <div class="meta-row">
+      <span>{{ stats.chapters }} 个领域</span>
+      <span>{{ stats.concepts }} 个知识点</span>
+      <span>{{ stats.modules }} 个模块</span>
+      {% if domain_chapter %}
+      <span class="score-chip">当前定位：第 {{ domain_chapter.id }} 章 {{ domain_chapter.title }}</span>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="container graph-page">
+  <div class="graph-toolbar">
+    <div class="chips" aria-label="按章节定位图谱">
+      <a class="chip{% if not domain %} is-active{% endif %}" href="{{ url_for('graph') }}">全部</a>
+      {% for ch in chapters %}
+      <a class="chip{% if domain == ch.code %} is-active{% endif %}" href="{{ url_for('graph') }}?domain={{ ch.code }}">{{ ch.num_text }} {{ ch.title }}</a>
+      {% endfor %}
+    </div>
+    <div class="graph-actions">
+      <span class="graph-hint">滚轮缩放 · 拖动画布 · 点击节点查看关系</span>
+      <a class="btn btn-sm" href="{{ url_for('static', filename='kg/index.html') }}" target="_blank" rel="noopener">全屏打开</a>
+    </div>
+  </div>
+
+  <div class="graph-frame">
+    <iframe
+      src="{{ url_for('static', filename='kg/index.html') }}{% if domain %}#{{ domain }}{% endif %}"
+      title="Python 课程知识图谱交互视图"
+      loading="lazy"></iframe>
+  </div>
+
+  <div class="kg-grid">
+    <div class="kg-card">
+      <p class="eyebrow">STRUCTURE</p>
+      <h3>三层知识结构</h3>
+      <p>领域 → 模块 → 知识点构成主干，实践项目与易错点挂在对应领域下，形成“学什么、怎么练、容易错在哪”的完整闭环。</p>
+    </div>
+    <div class="kg-card">
+      <p class="eyebrow">RELATIONS</p>
+      <h3>六类语义关系</h3>
+      <p>包含、前置、相关、对比、实践、易错六类关系，既表达课程层级，也表达学习顺序与跨领域联系。</p>
+    </div>
+    <div class="kg-card">
+      <p class="eyebrow">NAVIGATION</p>
+      <h3>从章节直达图谱</h3>
+      <p>每个章节页都提供“本章图谱”入口，自动定位到对应领域，帮助你在读完内容后立即建立整体结构感。</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

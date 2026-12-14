@@ -1,0 +1,16 @@
+{
+  "chapters": 16,
+  "modules": 60,
+  "concepts": 382,
+  "entities": 500,
+  "relations": 1032,
+  "exercises": 64,
+  "comprehensive": 20,
+  "hours": 55,
+  "levels": {
+    "入门": 4,
+    "基础": 4,
+    "进阶": 5,
+    "高级": 3
+  }
+}

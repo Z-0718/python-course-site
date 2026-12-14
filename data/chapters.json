@@ -1,0 +1,3728 @@
+[
+  {
+    "id": 1,
+    "num_text": "01",
+    "code": "D01",
+    "title": "编程环境与工具链",
+    "en": "Environment & Toolchain",
+    "level": 1,
+    "level_name": "入门",
+    "duration": "2 学时",
+    "hours": 2,
+    "intro": "写代码之前先把工具准备好：安装解释器、配置编辑器、用虚拟环境隔离依赖，并用 Git 管理每一次修改。这一章搭建的是后续所有实验的地基。",
+    "goals": [
+      "安装并验证 Python 解释器",
+      "用 venv 创建虚拟环境并用 pip 管理依赖",
+      "用 Git 记录代码版本与提交历史"
+    ],
+    "example": {
+      "title": "检查运行环境",
+      "code": "import platform\nimport sys\n\nprint(\"解释器:\", sys.executable)\nprint(\"版本:\", platform.python_version())\nprint(\"平台:\", platform.system())",
+      "output": "解释器: D:\\course\\python.exe\n版本: 3.12.4\n平台: Windows"
+    },
+    "takeaways": [
+      "虚拟环境让每个项目的依赖互不干扰",
+      "pip 安装的包只作用于当前激活的环境",
+      "提交代码前先写好 .gitignore"
+    ],
+    "module_count": 3,
+    "concept_count": 18,
+    "modules": [
+      {
+        "id": "M01-1",
+        "name": "解释器与运行环境",
+        "en": "Interpreter & Runtime",
+        "desc": "程序如何被解释执行与环境配置",
+        "points": [
+          {
+            "id": "C0101",
+            "name": "Python 解释器",
+            "en": "Python interpreter",
+            "desc": "执行 Python 代码的核心程序",
+            "level": 1
+          },
+          {
+            "id": "C0102",
+            "name": "CPython 与其它实现",
+            "en": "CPython and implementations",
+            "desc": "官方实现及 PyPy、Jython 等替代运行时",
+            "level": 2
+          },
+          {
+            "id": "C0103",
+            "name": "交互式环境 REPL",
+            "en": "REPL shell",
+            "desc": "逐行输入并即时查看运行结果",
+            "level": 1
+          },
+          {
+            "id": "C0104",
+            "name": "脚本文件与执行",
+            "en": "running scripts",
+            "desc": "用文件组织代码并从命令行运行",
+            "level": 1
+          },
+          {
+            "id": "C0105",
+            "name": "命令行参数",
+            "en": "command-line arguments",
+            "desc": "通过 sys.argv 向程序传入输入",
+            "level": 2
+          },
+          {
+            "id": "C0106",
+            "name": "环境变量与 PATH",
+            "en": "environment variables",
+            "desc": "影响解释器查找与运行配置",
+            "level": 2
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M01-2",
+        "name": "开发工具链",
+        "en": "Editors & Tooling",
+        "desc": "编辑器、调试器与代码质量工具",
+        "points": [
+          {
+            "id": "C0107",
+            "name": "代码编辑器与 IDE",
+            "en": "editor and IDE",
+            "desc": "编写、运行与调试代码的主要工具",
+            "level": 1
+          },
+          {
+            "id": "C0108",
+            "name": "代码格式化",
+            "en": "code formatting",
+            "desc": "用 black、isort 自动统一代码风格",
+            "level": 2
+          },
+          {
+            "id": "C0109",
+            "name": "静态检查",
+            "en": "linting",
+            "desc": "用 ruff、flake8 提前发现潜在错误",
+            "level": 2
+          },
+          {
+            "id": "C0110",
+            "name": "断点调试",
+            "en": "debugger and breakpoints",
+            "desc": "暂停执行并检查变量与调用栈",
+            "level": 2
+          },
+          {
+            "id": "C0111",
+            "name": "Jupyter Notebook",
+            "en": "Jupyter Notebook",
+            "desc": "融合代码、结果与说明的交互文档",
+            "level": 2
+          },
+          {
+            "id": "C0112",
+            "name": "交互式帮助",
+            "en": "help and dir",
+            "desc": "在运行环境中查阅对象文档",
+            "level": 1
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M01-3",
+        "name": "依赖与工程管理",
+        "en": "Dependency & Project Management",
+        "desc": "虚拟环境、包管理与项目组织",
+        "points": [
+          {
+            "id": "C0113",
+            "name": "虚拟环境",
+            "en": "virtual environment",
+            "desc": "为每个项目隔离独立的依赖",
+            "level": 2
+          },
+          {
+            "id": "C0114",
+            "name": "pip 包管理",
+            "en": "pip package manager",
+            "desc": "安装、升级与卸载第三方库",
+            "level": 2
+          },
+          {
+            "id": "C0115",
+            "name": "依赖清单",
+            "en": "requirements file",
+            "desc": "记录依赖版本以便复现环境",
+            "level": 2
+          },
+          {
+            "id": "C0116",
+            "name": "项目目录结构",
+            "en": "project layout",
+            "desc": "源码、测试与文档的目录约定",
+            "level": 2
+          },
+          {
+            "id": "C0117",
+            "name": "Git 版本控制",
+            "en": "Git version control",
+            "desc": "跟踪代码变更并与他人协作",
+            "level": 2
+          },
+          {
+            "id": "C0118",
+            "name": "远程代码托管",
+            "en": "remote repository hosting",
+            "desc": "在 GitHub、GitLab 上托管代码",
+            "level": 3
+          }
+        ],
+        "no": 3
+      }
+    ],
+    "domain_desc": "解释器安装、开发工具配置与工程化依赖管理"
+  },
+  {
+    "id": 2,
+    "num_text": "02",
+    "code": "D02",
+    "title": "基础语法",
+    "en": "Core Syntax",
+    "level": 1,
+    "level_name": "入门",
+    "duration": "3 学时",
+    "hours": 3,
+    "intro": "变量是名字，赋值是绑定；运算符与表达式负责计算。掌握缩进、命名和运算符优先级，才能写出可读且不出错的 Python 代码。",
+    "goals": [
+      "理解变量、对象与引用之间的关系",
+      "熟练使用算术、比较与逻辑运算符",
+      "遵循 PEP 8 写注释与命名"
+    ],
+    "example": {
+      "title": "成绩等级换算",
+      "code": "name = \"小明\"\nscore = 87\nlevel = \"优秀\" if score >= 85 else \"良好\"\n\nprint(f\"{name} 的成绩是 {score} 分，等级：{level}\")\naverage = (87 + 92 + 78) / 3\nprint(f\"平均分：{average:.1f}\")",
+      "output": "小明 的成绩是 87 分，等级：优秀\n平均分：85.7"
+    },
+    "takeaways": [
+      "Python 是动态类型语言，变量不声明类型",
+      "缩进是语法的一部分，同一代码块缩进必须一致",
+      "运算符优先级不确定时，用括号表达意图"
+    ],
+    "module_count": 4,
+    "concept_count": 22,
+    "modules": [
+      {
+        "id": "M02-1",
+        "name": "词法与标识符",
+        "en": "Lexical & Identifiers",
+        "desc": "代码的基本书写单位与命名",
+        "points": [
+          {
+            "id": "C0201",
+            "name": "Python 程序结构",
+            "en": "program structure",
+            "desc": "语句、缩进与执行顺序组成程序",
+            "level": 1
+          },
+          {
+            "id": "C0202",
+            "name": "标识符命名规则",
+            "en": "identifier rules",
+            "desc": "合法名字的字符要求与限制",
+            "level": 1
+          },
+          {
+            "id": "C0203",
+            "name": "关键字",
+            "en": "keywords",
+            "desc": "语言保留的专用单词",
+            "level": 1
+          },
+          {
+            "id": "C0204",
+            "name": "缩进与代码块",
+            "en": "indentation and blocks",
+            "desc": "用缩进表达语句的隶属关系",
+            "level": 1
+          },
+          {
+            "id": "C0205",
+            "name": "语句与表达式",
+            "en": "statements vs expressions",
+            "desc": "执行动作与产生值的区别",
+            "level": 2
+          },
+          {
+            "id": "C0206",
+            "name": "大小写敏感",
+            "en": "case sensitivity",
+            "desc": "Python 中的名字区分大小写",
+            "level": 1
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M02-2",
+        "name": "变量与赋值",
+        "en": "Variables & Assignment",
+        "desc": "名字、对象与引用关系",
+        "points": [
+          {
+            "id": "C0207",
+            "name": "变量与对象引用",
+            "en": "variables and references",
+            "desc": "变量名指向内存中的对象",
+            "level": 1
+          },
+          {
+            "id": "C0208",
+            "name": "动态类型",
+            "en": "dynamic typing",
+            "desc": "类型随所赋对象自动确定",
+            "level": 2
+          },
+          {
+            "id": "C0209",
+            "name": "多重赋值",
+            "en": "multiple assignment",
+            "desc": "一次为多个变量赋值",
+            "level": 2
+          },
+          {
+            "id": "C0210",
+            "name": "变量交换",
+            "en": "swapping values",
+            "desc": "用元组解包交换两个变量的值",
+            "level": 1
+          },
+          {
+            "id": "C0211",
+            "name": "命名规范",
+            "en": "naming conventions",
+            "desc": "变量、函数、类的常用命名风格",
+            "level": 1
+          },
+          {
+            "id": "C0212",
+            "name": "删除变量",
+            "en": "del statement",
+            "desc": "用 del 解除名字与对象的绑定",
+            "level": 2
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M02-3",
+        "name": "运算符与表达式",
+        "en": "Operators & Expressions",
+        "desc": "算术与逻辑运算的写法",
+        "points": [
+          {
+            "id": "C0213",
+            "name": "算术运算符",
+            "en": "arithmetic operators",
+            "desc": "加减乘除、取余、整除与幂运算",
+            "level": 1
+          },
+          {
+            "id": "C0214",
+            "name": "比较运算符",
+            "en": "comparison operators",
+            "desc": "比较两个值并返回布尔结果",
+            "level": 1
+          },
+          {
+            "id": "C0215",
+            "name": "逻辑运算符",
+            "en": "boolean operators",
+            "desc": "and、or、not 组合多个条件",
+            "level": 1
+          },
+          {
+            "id": "C0216",
+            "name": "位运算符",
+            "en": "bitwise operators",
+            "desc": "对整数二进制位进行运算",
+            "level": 3
+          },
+          {
+            "id": "C0217",
+            "name": "复合赋值运算符",
+            "en": "augmented assignment",
+            "desc": "+=、-= 等简写赋值形式",
+            "level": 1
+          },
+          {
+            "id": "C0218",
+            "name": "运算符优先级",
+            "en": "operator precedence",
+            "desc": "表达式中的计算先后顺序",
+            "level": 2
+          }
+        ],
+        "no": 3
+      },
+      {
+        "id": "M02-4",
+        "name": "注释与编码风格",
+        "en": "Comments & Style",
+        "desc": "可读性与团队规范",
+        "points": [
+          {
+            "id": "C0219",
+            "name": "注释",
+            "en": "comments",
+            "desc": "用 # 为代码添加说明",
+            "level": 1
+          },
+          {
+            "id": "C0220",
+            "name": "文档字符串",
+            "en": "docstring",
+            "desc": "用三引号描述模块、函数与类",
+            "level": 1
+          },
+          {
+            "id": "C0221",
+            "name": "PEP 8 编码风格",
+            "en": "PEP 8",
+            "desc": "官方推荐的 Python 书写规范",
+            "level": 2
+          },
+          {
+            "id": "C0222",
+            "name": "换行与续行",
+            "en": "line continuation",
+            "desc": "长表达式与多行语句的书写方式",
+            "level": 2
+          }
+        ],
+        "no": 4
+      }
+    ],
+    "domain_desc": "程序的构成要素、书写规则与基本运算"
+  },
+  {
+    "id": 3,
+    "num_text": "03",
+    "code": "D03",
+    "title": "数据类型",
+    "en": "Data Types",
+    "level": 1,
+    "level_name": "入门",
+    "duration": "4 学时",
+    "hours": 4,
+    "intro": "列表、元组、字典、集合各有适用场景：有序可变、只读、键值映射、去重与集合运算。选对容器，代码会短很多。",
+    "goals": [
+      "区分可变类型与不可变类型",
+      "熟练使用列表与字典完成增删查改",
+      "掌握切片、解包与推导式的常见写法"
+    ],
+    "example": {
+      "title": "词频统计",
+      "code": "text = \"python is simple and python is powerful\"\ncounts = {}\nfor word in text.split():\n    counts[word] = counts.get(word, 0) + 1\n\nprint(counts)\nprint(sorted(counts.items(), key=lambda kv: kv[1], reverse=True))",
+      "output": "{'python': 2, 'is': 2, 'simple': 1, 'and': 1, 'powerful': 1}\n[('python', 2), ('is', 2), ('simple', 1), ('and', 1), ('powerful', 1)]"
+    },
+    "takeaways": [
+      "dict.get 可以避免键不存在时的 KeyError",
+      "切片 lst[start:stop:step] 左闭右开",
+      "需要去重时优先考虑 set"
+    ],
+    "module_count": 5,
+    "concept_count": 34,
+    "modules": [
+      {
+        "id": "M03-1",
+        "name": "数字类型",
+        "en": "Numbers",
+        "desc": "整数、浮点数与布尔值",
+        "points": [
+          {
+            "id": "C0301",
+            "name": "整数 int",
+            "en": "int",
+            "desc": "任意精度的整数类型",
+            "level": 1
+          },
+          {
+            "id": "C0302",
+            "name": "浮点数 float",
+            "en": "float",
+            "desc": "表示小数的浮点数值",
+            "level": 1
+          },
+          {
+            "id": "C0303",
+            "name": "复数 complex",
+            "en": "complex",
+            "desc": "包含实部与虚部的数值类型",
+            "level": 3
+          },
+          {
+            "id": "C0304",
+            "name": "数值内置函数",
+            "en": "numeric builtins",
+            "desc": "abs、round、divmod、pow 等",
+            "level": 2
+          },
+          {
+            "id": "C0305",
+            "name": "类型转换",
+            "en": "type conversion",
+            "desc": "int、float、str 之间的显式转换",
+            "level": 1
+          },
+          {
+            "id": "C0306",
+            "name": "布尔类型 bool",
+            "en": "bool",
+            "desc": "只有 True 与 False 两种取值",
+            "level": 1
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M03-2",
+        "name": "字符串",
+        "en": "Strings",
+        "desc": "文本表示、索引切片与格式化",
+        "points": [
+          {
+            "id": "C0307",
+            "name": "字符串创建与转义",
+            "en": "string literals",
+            "desc": "引号、转义字符与特殊符号",
+            "level": 1
+          },
+          {
+            "id": "C0308",
+            "name": "字符串索引",
+            "en": "string indexing",
+            "desc": "通过下标访问单个字符",
+            "level": 1
+          },
+          {
+            "id": "C0309",
+            "name": "字符串切片",
+            "en": "string slicing",
+            "desc": "用 start:stop:step 截取子串",
+            "level": 2
+          },
+          {
+            "id": "C0310",
+            "name": "字符串常用方法",
+            "en": "string methods",
+            "desc": "upper、strip、split、replace 等",
+            "level": 2
+          },
+          {
+            "id": "C0311",
+            "name": "字符串格式化",
+            "en": "string formatting",
+            "desc": "f-string 与 format 占位替换",
+            "level": 2
+          },
+          {
+            "id": "C0312",
+            "name": "字符串不可变性",
+            "en": "string immutability",
+            "desc": "字符串创建后不能原地修改",
+            "level": 2
+          },
+          {
+            "id": "C0313",
+            "name": "原始字符串",
+            "en": "raw string",
+            "desc": "用 r 前缀关闭转义解析",
+            "level": 2
+          },
+          {
+            "id": "C0314",
+            "name": "多行字符串",
+            "en": "multiline string",
+            "desc": "三引号书写跨行文本",
+            "level": 1
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M03-3",
+        "name": "列表",
+        "en": "Lists",
+        "desc": "最常用的有序可变序列",
+        "points": [
+          {
+            "id": "C0315",
+            "name": "列表创建",
+            "en": "list literals",
+            "desc": "用中括号定义有序可变序列",
+            "level": 1
+          },
+          {
+            "id": "C0316",
+            "name": "列表索引与切片",
+            "en": "list indexing",
+            "desc": "访问与截取列表元素",
+            "level": 1
+          },
+          {
+            "id": "C0317",
+            "name": "列表增删改",
+            "en": "list mutation",
+            "desc": "append、insert、pop、remove 等操作",
+            "level": 2
+          },
+          {
+            "id": "C0318",
+            "name": "列表排序",
+            "en": "list sorting",
+            "desc": "sort 与 sorted 的升序降序控制",
+            "level": 2
+          },
+          {
+            "id": "C0319",
+            "name": "列表反查与统计",
+            "en": "reverse, count, index",
+            "desc": "反转、计数与查找元素位置",
+            "level": 2
+          },
+          {
+            "id": "C0320",
+            "name": "列表浅拷贝",
+            "en": "list copy",
+            "desc": "赋值、copy 与切片复制的区别",
+            "level": 3
+          },
+          {
+            "id": "C0321",
+            "name": "嵌套列表",
+            "en": "nested lists",
+            "desc": "用列表表示二维表格数据",
+            "level": 2
+          },
+          {
+            "id": "C0322",
+            "name": "可变对象与引用",
+            "en": "mutable references",
+            "desc": "共享引用导致的数据被意外修改",
+            "level": 3
+          }
+        ],
+        "no": 3
+      },
+      {
+        "id": "M03-4",
+        "name": "元组与集合",
+        "en": "Tuples & Sets",
+        "desc": "不可变序列与去重容器",
+        "points": [
+          {
+            "id": "C0323",
+            "name": "元组定义",
+            "en": "tuple literals",
+            "desc": "用圆括号定义不可变序列",
+            "level": 1
+          },
+          {
+            "id": "C0324",
+            "name": "元组解包",
+            "en": "tuple unpacking",
+            "desc": "一次取出多个元素并赋值",
+            "level": 2
+          },
+          {
+            "id": "C0325",
+            "name": "集合定义",
+            "en": "set",
+            "desc": "无序且元素不重复的容器",
+            "level": 2
+          },
+          {
+            "id": "C0326",
+            "name": "集合运算",
+            "en": "set operations",
+            "desc": "交集、并集、差集与对称差",
+            "level": 3
+          },
+          {
+            "id": "C0327",
+            "name": "集合去重",
+            "en": "deduplication with sets",
+            "desc": "利用集合快速去除重复元素",
+            "level": 2
+          },
+          {
+            "id": "C0328",
+            "name": "不可变集合 frozenset",
+            "en": "frozenset",
+            "desc": "可作为字典键的集合类型",
+            "level": 3
+          }
+        ],
+        "no": 4
+      },
+      {
+        "id": "M03-5",
+        "name": "字典",
+        "en": "Dictionaries",
+        "desc": "键值对映射与嵌套结构",
+        "points": [
+          {
+            "id": "C0329",
+            "name": "字典定义",
+            "en": "dict",
+            "desc": "以键值对形式存储映射数据",
+            "level": 2
+          },
+          {
+            "id": "C0330",
+            "name": "字典访问与 get",
+            "en": "dict access",
+            "desc": "按键取值并设置默认值",
+            "level": 2
+          },
+          {
+            "id": "C0331",
+            "name": "字典遍历",
+            "en": "iterating dicts",
+            "desc": "遍历键、值与键值对",
+            "level": 2
+          },
+          {
+            "id": "C0332",
+            "name": "字典更新与删除",
+            "en": "dict update and pop",
+            "desc": "update、pop 与键存在性判断",
+            "level": 2
+          },
+          {
+            "id": "C0333",
+            "name": "字典键的要求",
+            "en": "hashable keys",
+            "desc": "键必须可哈希且唯一",
+            "level": 3
+          },
+          {
+            "id": "C0334",
+            "name": "嵌套字典",
+            "en": "nested dicts",
+            "desc": "用嵌套字典表示层级化数据",
+            "level": 2
+          }
+        ],
+        "no": 5
+      }
+    ],
+    "domain_desc": "内置数据类型及其常用操作"
+  },
+  {
+    "id": 4,
+    "num_text": "04",
+    "code": "D04",
+    "title": "流程控制",
+    "en": "Control Flow",
+    "level": 1,
+    "level_name": "入门",
+    "duration": "3 学时",
+    "hours": 3,
+    "intro": "条件决定走哪条路，循环决定走多少遍。推导式把「遍历 + 过滤 + 构造」压缩成一行，但可读性永远优先。",
+    "goals": [
+      "用 if/elif/else 表达多分支逻辑",
+      "掌握 for/while 与 break/continue 的控制",
+      "写出清晰的列表推导式"
+    ],
+    "example": {
+      "title": "筛选 50 以内的质数",
+      "code": "def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nprimes = [n for n in range(2, 50) if is_prime(n)]\nprint(primes)",
+      "output": "[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]"
+    },
+    "takeaways": [
+      "range 生成的是左闭右开区间",
+      "break 结束整个循环，continue 只跳过本轮",
+      "推导式适合简单映射，复杂逻辑用普通循环"
+    ],
+    "module_count": 3,
+    "concept_count": 22,
+    "modules": [
+      {
+        "id": "M04-1",
+        "name": "条件分支",
+        "en": "Conditionals",
+        "desc": "按条件选择要执行的代码",
+        "points": [
+          {
+            "id": "C0401",
+            "name": "布尔表达式",
+            "en": "boolean expressions",
+            "desc": "构成条件判断的表达式",
+            "level": 1
+          },
+          {
+            "id": "C0402",
+            "name": "if 语句",
+            "en": "if statement",
+            "desc": "条件成立时执行代码块",
+            "level": 1
+          },
+          {
+            "id": "C0403",
+            "name": "if-else 分支",
+            "en": "if else",
+            "desc": "在两种结果中二选一",
+            "level": 1
+          },
+          {
+            "id": "C0404",
+            "name": "elif 多分支",
+            "en": "elif chains",
+            "desc": "按顺序判断多个条件",
+            "level": 1
+          },
+          {
+            "id": "C0405",
+            "name": "条件表达式",
+            "en": "conditional expression",
+            "desc": "一行完成的分支取值写法",
+            "level": 2
+          },
+          {
+            "id": "C0406",
+            "name": "真值判断",
+            "en": "truthiness",
+            "desc": "对象被视为真或假的规则",
+            "level": 2
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M04-2",
+        "name": "循环结构",
+        "en": "Loops",
+        "desc": "重复执行与循环控制",
+        "points": [
+          {
+            "id": "C0407",
+            "name": "while 循环",
+            "en": "while loop",
+            "desc": "条件成立时反复执行代码块",
+            "level": 1
+          },
+          {
+            "id": "C0408",
+            "name": "for 循环",
+            "en": "for loop",
+            "desc": "遍历序列或可迭代对象",
+            "level": 1
+          },
+          {
+            "id": "C0409",
+            "name": "range 与循环次数",
+            "en": "range",
+            "desc": "生成整数序列控制循环次数",
+            "level": 1
+          },
+          {
+            "id": "C0410",
+            "name": "enumerate 索引遍历",
+            "en": "enumerate",
+            "desc": "同时取得下标与元素",
+            "level": 2
+          },
+          {
+            "id": "C0411",
+            "name": "zip 并行遍历",
+            "en": "zip",
+            "desc": "同时遍历多个序列",
+            "level": 2
+          },
+          {
+            "id": "C0412",
+            "name": "break 与 continue",
+            "en": "break and continue",
+            "desc": "提前结束或跳过本轮循环",
+            "level": 2
+          },
+          {
+            "id": "C0413",
+            "name": "循环 else 子句",
+            "en": "loop else",
+            "desc": "循环未被 break 中断时执行",
+            "level": 3
+          },
+          {
+            "id": "C0414",
+            "name": "嵌套循环",
+            "en": "nested loops",
+            "desc": "在循环内部再写循环",
+            "level": 2
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M04-3",
+        "name": "推导式与迭代工具",
+        "en": "Comprehensions & Iteration",
+        "desc": "简洁高效的遍历与构造写法",
+        "points": [
+          {
+            "id": "C0415",
+            "name": "列表推导式",
+            "en": "list comprehension",
+            "desc": "一行生成新的列表",
+            "level": 2
+          },
+          {
+            "id": "C0416",
+            "name": "集合与字典推导式",
+            "en": "set and dict comprehensions",
+            "desc": "用推导式构造集合与字典",
+            "level": 2
+          },
+          {
+            "id": "C0417",
+            "name": "带条件的推导式",
+            "en": "filtered comprehension",
+            "desc": "在推导式中加入过滤条件",
+            "level": 2
+          },
+          {
+            "id": "C0418",
+            "name": "迭代协议",
+            "en": "iteration protocol",
+            "desc": "for 循环背后的迭代器机制",
+            "level": 3
+          },
+          {
+            "id": "C0419",
+            "name": "生成器表达式",
+            "en": "generator expression",
+            "desc": "惰性求值的推导式写法",
+            "level": 3
+          },
+          {
+            "id": "C0420",
+            "name": "循环的退出控制",
+            "en": "loop exit control",
+            "desc": "用条件或 break 避免死循环",
+            "level": 2
+          },
+          {
+            "id": "C0421",
+            "name": "遍历方式与性能",
+            "en": "iteration performance",
+            "desc": "不同遍历写法的效率差异",
+            "level": 3
+          },
+          {
+            "id": "C0422",
+            "name": "循环惯用模式",
+            "en": "common loop patterns",
+            "desc": "累加、查找、计数等典型写法",
+            "level": 2
+          }
+        ],
+        "no": 3
+      }
+    ],
+    "domain_desc": "用条件与循环改变程序的执行路径"
+  },
+  {
+    "id": 5,
+    "num_text": "05",
+    "code": "D05",
+    "title": "函数与编程范式",
+    "en": "Functions & Paradigms",
+    "level": 2,
+    "level_name": "基础",
+    "duration": "4 学时",
+    "hours": 4,
+    "intro": "函数是复用与抽象的最小单位。参数怎么传、返回值怎么设计、变量在哪里可见，决定了代码是否好维护。",
+    "goals": [
+      "掌握位置参数、关键字参数与默认参数",
+      "理解 LEGB 作用域与闭包",
+      "能用装饰器在不改源码的前提下增强函数"
+    ],
+    "example": {
+      "title": "计时装饰器",
+      "code": "import time\nfrom functools import wraps\n\ndef timer(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = fn(*args, **kwargs)\n        print(f\"{fn.__name__} 用时 {time.perf_counter() - start:.4f}s\")\n        return result\n    return wrapper\n\n@timer\ndef total(n):\n    return sum(range(n))\n\nprint(total(1_000_000))",
+      "output": "total 用时 0.0213s\n499999500000"
+    },
+    "takeaways": [
+      "不要用可变对象做默认参数",
+      "闭包会记住外层函数中的变量",
+      "functools.wraps 保留被装饰函数的元信息"
+    ],
+    "module_count": 4,
+    "concept_count": 30,
+    "modules": [
+      {
+        "id": "M05-1",
+        "name": "函数定义与调用",
+        "en": "Defining Functions",
+        "desc": "函数的基本写法与返回值",
+        "points": [
+          {
+            "id": "C0501",
+            "name": "定义函数",
+            "en": "def",
+            "desc": "用 def 定义可复用的代码块",
+            "level": 1
+          },
+          {
+            "id": "C0502",
+            "name": "调用函数",
+            "en": "calling functions",
+            "desc": "通过函数名与实参执行函数",
+            "level": 1
+          },
+          {
+            "id": "C0503",
+            "name": "返回值 return",
+            "en": "return",
+            "desc": "把计算结果交回调用处",
+            "level": 1
+          },
+          {
+            "id": "C0504",
+            "name": "函数文档与注解",
+            "en": "function docs and annotations",
+            "desc": "用文档字符串描述函数用途",
+            "level": 2
+          },
+          {
+            "id": "C0505",
+            "name": "函数设计原则",
+            "en": "function design",
+            "desc": "单一职责与清晰命名",
+            "level": 2
+          },
+          {
+            "id": "C0506",
+            "name": "递归函数",
+            "en": "recursion",
+            "desc": "函数调用自身来求解问题",
+            "level": 3
+          },
+          {
+            "id": "C0507",
+            "name": "递归与迭代的取舍",
+            "en": "recursion vs iteration",
+            "desc": "两种重复结构的适用场景",
+            "level": 3
+          },
+          {
+            "id": "C0508",
+            "name": "内置函数与自定义函数",
+            "en": "builtins vs user functions",
+            "desc": "优先复用内置能力再自建函数",
+            "level": 2
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M05-2",
+        "name": "参数机制",
+        "en": "Parameters",
+        "desc": "各种传参方式与规则",
+        "points": [
+          {
+            "id": "C0509",
+            "name": "位置参数",
+            "en": "positional arguments",
+            "desc": "按顺序传入的实参",
+            "level": 1
+          },
+          {
+            "id": "C0510",
+            "name": "关键字参数",
+            "en": "keyword arguments",
+            "desc": "按参数名传参与可读性提升",
+            "level": 2
+          },
+          {
+            "id": "C0511",
+            "name": "默认参数值",
+            "en": "default arguments",
+            "desc": "省略实参时使用的默认值",
+            "level": 2
+          },
+          {
+            "id": "C0512",
+            "name": "可变位置参数",
+            "en": "*args",
+            "desc": "接收任意数量的位置参数",
+            "level": 3
+          },
+          {
+            "id": "C0513",
+            "name": "可变关键字参数",
+            "en": "**kwargs",
+            "desc": "接收任意数量的关键字参数",
+            "level": 3
+          },
+          {
+            "id": "C0514",
+            "name": "参数解包",
+            "en": "argument unpacking",
+            "desc": "用星号展开序列或字典传参",
+            "level": 3
+          },
+          {
+            "id": "C0515",
+            "name": "仅限关键字参数",
+            "en": "keyword-only arguments",
+            "desc": "强制以关键字形式传参",
+            "level": 4
+          },
+          {
+            "id": "C0516",
+            "name": "参数与可变对象",
+            "en": "arguments and mutable objects",
+            "desc": "传引用带来的副作用风险",
+            "level": 3
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M05-3",
+        "name": "作用域与闭包",
+        "en": "Scope & Closures",
+        "desc": "名字查找规则与闭包结构",
+        "points": [
+          {
+            "id": "C0517",
+            "name": "局部变量与全局变量",
+            "en": "local and global variables",
+            "desc": "名字的可见范围",
+            "level": 2
+          },
+          {
+            "id": "C0518",
+            "name": "LEGB 作用域规则",
+            "en": "LEGB rule",
+            "desc": "Python 查找名字的先后顺序",
+            "level": 3
+          },
+          {
+            "id": "C0519",
+            "name": "global 与 nonlocal",
+            "en": "global and nonlocal",
+            "desc": "在函数内修改外层变量",
+            "level": 3
+          },
+          {
+            "id": "C0520",
+            "name": "嵌套函数",
+            "en": "nested functions",
+            "desc": "在函数内部定义函数",
+            "level": 3
+          },
+          {
+            "id": "C0521",
+            "name": "闭包",
+            "en": "closure",
+            "desc": "记住外层变量的函数对象",
+            "level": 3
+          },
+          {
+            "id": "C0522",
+            "name": "变量与对象生命周期",
+            "en": "object lifetime",
+            "desc": "对象的创建、引用与回收时机",
+            "level": 3
+          },
+          {
+            "id": "C0523",
+            "name": "作用域常见陷阱",
+            "en": "scope pitfalls",
+            "desc": "循环变量与延迟绑定带来的问题",
+            "level": 3
+          }
+        ],
+        "no": 3
+      },
+      {
+        "id": "M05-4",
+        "name": "高阶函数与装饰器",
+        "en": "Higher-order Functions",
+        "desc": "把函数当作数据使用",
+        "points": [
+          {
+            "id": "C0524",
+            "name": "一等函数",
+            "en": "first-class functions",
+            "desc": "函数可以像数据一样传递",
+            "level": 3
+          },
+          {
+            "id": "C0525",
+            "name": "lambda 表达式",
+            "en": "lambda",
+            "desc": "匿名函数的写法与使用限制",
+            "level": 3
+          },
+          {
+            "id": "C0526",
+            "name": "map 与 filter",
+            "en": "map and filter",
+            "desc": "对序列做批量变换与过滤",
+            "level": 3
+          },
+          {
+            "id": "C0527",
+            "name": "排序关键字 key",
+            "en": "sort key",
+            "desc": "用函数自定义排序规则",
+            "level": 3
+          },
+          {
+            "id": "C0528",
+            "name": "装饰器",
+            "en": "decorator",
+            "desc": "在不改动源码的前提下增强函数功能",
+            "level": 3
+          },
+          {
+            "id": "C0529",
+            "name": "functools 工具",
+            "en": "functools",
+            "desc": "reduce、lru_cache 等函数工具",
+            "level": 3
+          },
+          {
+            "id": "C0530",
+            "name": "函数式编程思想",
+            "en": "functional programming",
+            "desc": "纯函数、不可变数据与组合",
+            "level": 3
+          }
+        ],
+        "no": 4
+      }
+    ],
+    "domain_desc": "用函数封装逻辑并组织可复用代码"
+  },
+  {
+    "id": 6,
+    "num_text": "06",
+    "code": "D06",
+    "title": "模块与包",
+    "en": "Modules & Packages",
+    "level": 2,
+    "level_name": "基础",
+    "duration": "3 学时",
+    "hours": 3,
+    "intro": "一个 .py 文件就是模块，一个包含 __init__.py 的目录就是包。用模块拆分职责，用包组织模块，用 pip 管理依赖。",
+    "goals": [
+      "理解 import 与 from ... import 的差异",
+      "会组织包结构并处理模块入口",
+      "能管理依赖版本与 requirements.txt"
+    ],
+    "example": {
+      "title": "模块的入口判断",
+      "code": "# utils.py\ndef average(numbers):\n    return sum(numbers) / len(numbers)\n\n# main.py\nfrom utils import average\n\nif __name__ == \"__main__\":\n    print(average([88, 92, 76]))",
+      "output": "85.33333333333333"
+    },
+    "takeaways": [
+      "__name__ 判断让模块既能被导入又能直接运行",
+      "避免模块之间互相导入形成循环",
+      "依赖清单让环境可以复现"
+    ],
+    "module_count": 3,
+    "concept_count": 16,
+    "modules": [
+      {
+        "id": "M06-1",
+        "name": "模块与导入",
+        "en": "Modules & Imports",
+        "desc": "模块的导入方式与查找过程",
+        "points": [
+          {
+            "id": "C0601",
+            "name": "模块的概念",
+            "en": "module",
+            "desc": "一个 .py 文件就是一个模块",
+            "level": 2
+          },
+          {
+            "id": "C0602",
+            "name": "import 语句",
+            "en": "import statement",
+            "desc": "导入模块并访问其中的成员",
+            "level": 2
+          },
+          {
+            "id": "C0603",
+            "name": "from-import",
+            "en": "from import",
+            "desc": "只导入需要的名字",
+            "level": 2
+          },
+          {
+            "id": "C0604",
+            "name": "模块搜索路径",
+            "en": "module search path",
+            "desc": "解释器查找模块的目录顺序",
+            "level": 3
+          },
+          {
+            "id": "C0605",
+            "name": "__name__ 与入口判断",
+            "en": "__name__ and __main__",
+            "desc": "区分模块被导入还是直接运行",
+            "level": 3
+          },
+          {
+            "id": "C0606",
+            "name": "代码拆分与复用",
+            "en": "code reuse",
+            "desc": "按职责把代码拆成多个模块",
+            "level": 2
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M06-2",
+        "name": "包与命名空间",
+        "en": "Packages & Namespace",
+        "desc": "用包组织多个模块",
+        "points": [
+          {
+            "id": "C0607",
+            "name": "包与 __init__",
+            "en": "package and __init__",
+            "desc": "用目录组织多个相关模块",
+            "level": 2
+          },
+          {
+            "id": "C0608",
+            "name": "子包与相对导入",
+            "en": "subpackages",
+            "desc": "包内部的导入写法",
+            "level": 3
+          },
+          {
+            "id": "C0609",
+            "name": "命名空间与命名冲突",
+            "en": "namespace conflicts",
+            "desc": "规避模块与名字的冲突",
+            "level": 3
+          },
+          {
+            "id": "C0610",
+            "name": "标准库与第三方库",
+            "en": "stdlib vs third-party",
+            "desc": "两类可复用代码来源的选择",
+            "level": 2
+          },
+          {
+            "id": "C0611",
+            "name": "循环导入",
+            "en": "circular imports",
+            "desc": "模块互相引用引发的问题",
+            "level": 4
+          },
+          {
+            "id": "C0612",
+            "name": "依赖版本约束",
+            "en": "version constraints",
+            "desc": "版本号语义与兼容性控制",
+            "level": 3
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M06-3",
+        "name": "打包与分发",
+        "en": "Packaging & Distribution",
+        "desc": "把项目打包并发布出去",
+        "points": [
+          {
+            "id": "C0613",
+            "name": "项目打包",
+            "en": "packaging",
+            "desc": "把项目整理成可分发的形式",
+            "level": 4
+          },
+          {
+            "id": "C0614",
+            "name": "PyPI 发布",
+            "en": "PyPI publishing",
+            "desc": "将包发布到公共仓库供他人安装",
+            "level": 4
+          },
+          {
+            "id": "C0615",
+            "name": "模块缓存与重载",
+            "en": "module caching",
+            "desc": "已导入模块的缓存与重载机制",
+            "level": 3
+          },
+          {
+            "id": "C0616",
+            "name": "命令行入口脚本",
+            "en": "console entry point",
+            "desc": "为项目提供命令行入口",
+            "level": 3
+          }
+        ],
+        "no": 3
+      }
+    ],
+    "domain_desc": "组织、复用与分发 Python 代码"
+  },
+  {
+    "id": 7,
+    "num_text": "07",
+    "code": "D07",
+    "title": "面向对象编程",
+    "en": "Object-Oriented Programming",
+    "level": 3,
+    "level_name": "进阶",
+    "duration": "4 学时",
+    "hours": 4,
+    "intro": "类把数据和行为绑在一起。继承复用结构，组合复用能力；魔术方法让自定义对象融入 Python 的语法。",
+    "goals": [
+      "定义类、实例属性与方法",
+      "理解继承、重写与 super",
+      "用 property 与魔术方法写出自然的对象接口"
+    ],
+    "example": {
+      "title": "图书对象",
+      "code": "class Book:\n    def __init__(self, title, price):\n        self.title = title\n        self._price = price\n\n    @property\n    def price(self):\n        return self._price\n\n    def __repr__(self):\n        return f\"Book({self.title!r}, {self._price})\"\n\n    def __len__(self):\n        return len(self.title)\n\nb = Book(\"Python 编程\", 59.8)\nprint(b, len(b), b.price)",
+      "output": "Book('Python 编程', 59.8) 9 59.8"
+    },
+    "takeaways": [
+      "self 指向调用方法的实例",
+      "super() 用于复用父类实现",
+      "组合往往比深层继承更灵活"
+    ],
+    "module_count": 5,
+    "concept_count": 32,
+    "modules": [
+      {
+        "id": "M07-1",
+        "name": "类与对象基础",
+        "en": "Classes & Instances",
+        "desc": "类的定义与实例化",
+        "points": [
+          {
+            "id": "C0701",
+            "name": "面向对象思想",
+            "en": "OOP concepts",
+            "desc": "用对象封装数据与行为的思路",
+            "level": 2
+          },
+          {
+            "id": "C0702",
+            "name": "类的定义",
+            "en": "class definition",
+            "desc": "用 class 描述一类对象的模板",
+            "level": 2
+          },
+          {
+            "id": "C0703",
+            "name": "实例与属性",
+            "en": "instances and attributes",
+            "desc": "每个对象各自持有的数据",
+            "level": 2
+          },
+          {
+            "id": "C0704",
+            "name": "__init__ 构造方法",
+            "en": "__init__",
+            "desc": "创建对象时初始化状态",
+            "level": 2
+          },
+          {
+            "id": "C0705",
+            "name": "self 的含义",
+            "en": "self",
+            "desc": "实例方法指向对象自身的参数",
+            "level": 2
+          },
+          {
+            "id": "C0706",
+            "name": "实例方法与类方法",
+            "en": "instance and class methods",
+            "desc": "绑定对象与绑定类的方法区别",
+            "level": 3
+          },
+          {
+            "id": "C0707",
+            "name": "静态方法",
+            "en": "staticmethod",
+            "desc": "不依赖实例状态的工具方法",
+            "level": 3
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M07-2",
+        "name": "继承与方法解析",
+        "en": "Inheritance & MRO",
+        "desc": "继承体系与方法查找顺序",
+        "points": [
+          {
+            "id": "C0708",
+            "name": "继承",
+            "en": "inheritance",
+            "desc": "子类复用父类的属性与方法",
+            "level": 3
+          },
+          {
+            "id": "C0709",
+            "name": "方法重写",
+            "en": "method overriding",
+            "desc": "子类替换父类的实现",
+            "level": 3
+          },
+          {
+            "id": "C0710",
+            "name": "super 调用父类",
+            "en": "super()",
+            "desc": "在子类中复用父类的实现",
+            "level": 3
+          },
+          {
+            "id": "C0711",
+            "name": "MRO 方法解析顺序",
+            "en": "MRO",
+            "desc": "多重继承下的属性查找顺序",
+            "level": 4
+          },
+          {
+            "id": "C0712",
+            "name": "多重继承",
+            "en": "multiple inheritance",
+            "desc": "一个类同时继承多个父类",
+            "level": 4
+          },
+          {
+            "id": "C0713",
+            "name": "抽象基类",
+            "en": "abstract base class",
+            "desc": "约束子类必须实现的方法",
+            "level": 4
+          },
+          {
+            "id": "C0714",
+            "name": "组合优于继承",
+            "en": "composition over inheritance",
+            "desc": "用包含关系替代深层继承",
+            "level": 4
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M07-3",
+        "name": "魔术方法",
+        "en": "Magic Methods",
+        "desc": "让对象融入语言内建行为",
+        "points": [
+          {
+            "id": "C0715",
+            "name": "__str__ 打印表示",
+            "en": "__str__",
+            "desc": "定义对象面向用户的输出",
+            "level": 3
+          },
+          {
+            "id": "C0716",
+            "name": "__repr__ 调试表示",
+            "en": "__repr__",
+            "desc": "面向调试的对象表示形式",
+            "level": 3
+          },
+          {
+            "id": "C0717",
+            "name": "__eq__ 与 __hash__",
+            "en": "__eq__ and __hash__",
+            "desc": "自定义相等判断与哈希值",
+            "level": 4
+          },
+          {
+            "id": "C0718",
+            "name": "运算符重载",
+            "en": "operator overloading",
+            "desc": "让对象支持加减等运算",
+            "level": 4
+          },
+          {
+            "id": "C0719",
+            "name": "__len__ 与容器协议",
+            "en": "container protocol",
+            "desc": "让对象像容器一样被使用",
+            "level": 4
+          },
+          {
+            "id": "C0720",
+            "name": "__call__ 可调用对象",
+            "en": "__call__",
+            "desc": "让实例像函数一样被调用",
+            "level": 4
+          }
+        ],
+        "no": 3
+      },
+      {
+        "id": "M07-4",
+        "name": "属性与封装",
+        "en": "Attributes & Encapsulation",
+        "desc": "控制属性的访问与保护",
+        "points": [
+          {
+            "id": "C0721",
+            "name": "封装与私有属性",
+            "en": "encapsulation",
+            "desc": "用下划线约定访问边界",
+            "level": 3
+          },
+          {
+            "id": "C0722",
+            "name": "property 属性",
+            "en": "property",
+            "desc": "用方法实现受控的属性访问",
+            "level": 3
+          },
+          {
+            "id": "C0723",
+            "name": "描述符",
+            "en": "descriptor",
+            "desc": "可复用的属性访问逻辑",
+            "level": 4
+          },
+          {
+            "id": "C0724",
+            "name": "类属性与实例属性",
+            "en": "class vs instance attributes",
+            "desc": "两种属性的作用范围差异",
+            "level": 3
+          },
+          {
+            "id": "C0725",
+            "name": "__slots__ 限制属性",
+            "en": "__slots__",
+            "desc": "限制实例属性并减少内存占用",
+            "level": 4
+          },
+          {
+            "id": "C0726",
+            "name": "对象拷贝与比较",
+            "en": "copy and comparison",
+            "desc": "浅拷贝、深拷贝与相等判断",
+            "level": 3
+          }
+        ],
+        "no": 4
+      },
+      {
+        "id": "M07-5",
+        "name": "数据类与设计实践",
+        "en": "Dataclasses & Design",
+        "desc": "面向对象的设计与重构实践",
+        "points": [
+          {
+            "id": "C0727",
+            "name": "数据类 dataclass",
+            "en": "dataclass",
+            "desc": "自动生成样板方法的数据容器",
+            "level": 4
+          },
+          {
+            "id": "C0728",
+            "name": "枚举 Enum",
+            "en": "Enum",
+            "desc": "定义有限取值的常量集合",
+            "level": 4
+          },
+          {
+            "id": "C0729",
+            "name": "职责划分与设计原则",
+            "en": "design principles",
+            "desc": "高内聚低耦合的组织方式",
+            "level": 4
+          },
+          {
+            "id": "C0730",
+            "name": "常见设计模式",
+            "en": "design patterns",
+            "desc": "单例、工厂、观察者等经典模式",
+            "level": 4
+          },
+          {
+            "id": "C0731",
+            "name": "对象序列化",
+            "en": "object serialization",
+            "desc": "对象与可存储结构之间的转换",
+            "level": 4
+          },
+          {
+            "id": "C0732",
+            "name": "面向对象重构",
+            "en": "OOP refactoring",
+            "desc": "把过程式代码改造为对象结构",
+            "level": 4
+          }
+        ],
+        "no": 5
+      }
+    ],
+    "domain_desc": "用类与对象组织复杂程序结构"
+  },
+  {
+    "id": 8,
+    "num_text": "08",
+    "code": "D08",
+    "title": "异常处理与调试",
+    "en": "Exceptions & Debugging",
+    "level": 2,
+    "level_name": "基础",
+    "duration": "3 学时",
+    "hours": 3,
+    "intro": "异常不是错误日志的终点，而是程序表达「这里出问题了」的机制。捕获要精准，恢复要明确，信息要可诊断。",
+    "goals": [
+      "读懂异常类型与 traceback",
+      "正确使用 try/except/else/finally",
+      "定义业务语义的自定义异常"
+    ],
+    "example": {
+      "title": "成绩校验与自定义异常",
+      "code": "class ScoreError(ValueError):\n    pass\n\ndef normalize(score):\n    if not 0 <= score <= 100:\n        raise ScoreError(f\"成绩超出范围: {score}\")\n    return score / 100\n\ntry:\n    print(normalize(120))\nexcept ScoreError as e:\n    print(\"输入有误:\", e)\nfinally:\n    print(\"检查结束\")",
+      "output": "输入有误: 成绩超出范围: 120\n检查结束"
+    },
+    "takeaways": [
+      "不要用裸 except 吞掉所有异常",
+      "raise ... from ... 可以保留原始异常链",
+      "资源释放交给 with 更可靠"
+    ],
+    "module_count": 3,
+    "concept_count": 18,
+    "modules": [
+      {
+        "id": "M08-1",
+        "name": "异常体系与报错信息",
+        "en": "Exception Model",
+        "desc": "异常的分类、传播与阅读",
+        "points": [
+          {
+            "id": "C0801",
+            "name": "异常的概念",
+            "en": "exception concept",
+            "desc": "运行时错误导致的中断与传播",
+            "level": 2
+          },
+          {
+            "id": "C0802",
+            "name": "内置异常类型",
+            "en": "builtin exceptions",
+            "desc": "ValueError、TypeError 等常见异常",
+            "level": 2
+          },
+          {
+            "id": "C0803",
+            "name": "异常堆栈信息",
+            "en": "traceback",
+            "desc": "从报错信息定位出错的代码位置",
+            "level": 2
+          },
+          {
+            "id": "C0804",
+            "name": "异常传播机制",
+            "en": "exception propagation",
+            "desc": "未捕获的异常沿调用栈向上抛出",
+            "level": 3
+          },
+          {
+            "id": "C0805",
+            "name": "缺陷与异常的区别",
+            "en": "bugs vs exceptions",
+            "desc": "逻辑缺陷、运行时错误与异常的关系",
+            "level": 3
+          },
+          {
+            "id": "C0806",
+            "name": "语法错误与运行时错误",
+            "en": "syntax vs runtime errors",
+            "desc": "两类错误的成因与排查方式",
+            "level": 2
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M08-2",
+        "name": "异常处理语句",
+        "en": "Handling Exceptions",
+        "desc": "try 语句族与资源收尾",
+        "points": [
+          {
+            "id": "C0807",
+            "name": "try-except",
+            "en": "try except",
+            "desc": "捕获异常并给出处理方案",
+            "level": 2
+          },
+          {
+            "id": "C0808",
+            "name": "捕获多种异常",
+            "en": "multiple except clauses",
+            "desc": "分别处理不同的异常类型",
+            "level": 2
+          },
+          {
+            "id": "C0809",
+            "name": "else 子句",
+            "en": "try else",
+            "desc": "未发生异常时执行的代码",
+            "level": 3
+          },
+          {
+            "id": "C0810",
+            "name": "finally 与资源释放",
+            "en": "finally",
+            "desc": "无论是否出错都要执行的收尾",
+            "level": 2
+          },
+          {
+            "id": "C0811",
+            "name": "重新抛出异常",
+            "en": "re-raise",
+            "desc": "处理记录后继续向上抛出",
+            "level": 3
+          },
+          {
+            "id": "C0812",
+            "name": "异常捕获的粒度",
+            "en": "exception granularity",
+            "desc": "避免过宽捕获掩盖真实问题",
+            "level": 3
+          },
+          {
+            "id": "C0813",
+            "name": "异常的使用边界",
+            "en": "when to use exceptions",
+            "desc": "异常与控制流的合理取舍",
+            "level": 3
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M08-3",
+        "name": "自定义异常与断言",
+        "en": "Custom Exceptions",
+        "desc": "表达业务语义的错误类型",
+        "points": [
+          {
+            "id": "C0814",
+            "name": "自定义异常类",
+            "en": "custom exception class",
+            "desc": "定义带业务语义的异常类型",
+            "level": 3
+          },
+          {
+            "id": "C0815",
+            "name": "raise 抛出异常",
+            "en": "raise",
+            "desc": "主动触发异常并给出原因",
+            "level": 2
+          },
+          {
+            "id": "C0816",
+            "name": "异常链 from",
+            "en": "exception chaining",
+            "desc": "保留原始异常上下文",
+            "level": 4
+          },
+          {
+            "id": "C0817",
+            "name": "assert 断言",
+            "en": "assert",
+            "desc": "校验程序运行时假设",
+            "level": 2
+          },
+          {
+            "id": "C0818",
+            "name": "记录异常日志",
+            "en": "logging exceptions",
+            "desc": "在异常处记录诊断信息",
+            "level": 3
+          }
+        ],
+        "no": 3
+      }
+    ],
+    "domain_desc": "让程序在出错时保持可控与可诊断"
+  },
+  {
+    "id": 9,
+    "num_text": "09",
+    "code": "D09",
+    "title": "文件与数据持久化",
+    "en": "Files & Data Persistence",
+    "level": 2,
+    "level_name": "基础",
+    "duration": "3 学时",
+    "hours": 3,
+    "intro": "数据要落地：文本、CSV、JSON 是最常用的三种形态。路径用 pathlib，读写用 with，编码统一 UTF-8。",
+    "goals": [
+      "用 with 管理文件资源",
+      "处理路径、目录与编码问题",
+      "读写 JSON 与 CSV 数据"
+    ],
+    "example": {
+      "title": "用 JSON 保存成绩",
+      "code": "import json\nfrom pathlib import Path\n\npath = Path(\"scores.json\")\ndata = {\"小明\": 88, \"小红\": 95}\n\npath.write_text(\n    json.dumps(data, ensure_ascii=False, indent=2),\n    encoding=\"utf-8\",\n)\nprint(json.loads(path.read_text(encoding=\"utf-8\")))",
+      "output": "{'小明': 88, '小红': 95}"
+    },
+    "takeaways": [
+      "with 保证文件在异常时也能关闭",
+      "读写文本时显式指定 encoding",
+      "大文件逐行迭代，避免一次读入内存"
+    ],
+    "module_count": 3,
+    "concept_count": 18,
+    "modules": [
+      {
+        "id": "M09-1",
+        "name": "文件读写",
+        "en": "File IO",
+        "desc": "打开、读取与写入文件",
+        "points": [
+          {
+            "id": "C0901",
+            "name": "open 与文件模式",
+            "en": "open modes",
+            "desc": "读写追加与二进制模式的选择",
+            "level": 2
+          },
+          {
+            "id": "C0902",
+            "name": "读取文件",
+            "en": "reading files",
+            "desc": "read、readline、readlines 的用法",
+            "level": 2
+          },
+          {
+            "id": "C0903",
+            "name": "写入文件",
+            "en": "writing files",
+            "desc": "write 与 writelines 输出内容",
+            "level": 2
+          },
+          {
+            "id": "C0904",
+            "name": "with 自动关闭文件",
+            "en": "with statement for files",
+            "desc": "上下文管理器确保资源释放",
+            "level": 2
+          },
+          {
+            "id": "C0905",
+            "name": "文本编码与乱码",
+            "en": "encoding",
+            "desc": "UTF-8 编码与解码问题的处理",
+            "level": 2
+          },
+          {
+            "id": "C0906",
+            "name": "大文件逐行处理",
+            "en": "streaming large files",
+            "desc": "逐行迭代避免内存暴涨",
+            "level": 3
+          },
+          {
+            "id": "C0907",
+            "name": "文件指针与定位",
+            "en": "seek and tell",
+            "desc": "控制文件读写位置",
+            "level": 3
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M09-2",
+        "name": "路径与目录操作",
+        "en": "Paths & Directories",
+        "desc": "文件系统上的定位与管理",
+        "points": [
+          {
+            "id": "C0908",
+            "name": "pathlib 路径对象",
+            "en": "pathlib",
+            "desc": "面向对象的路径处理方式",
+            "level": 3
+          },
+          {
+            "id": "C0909",
+            "name": "目录遍历",
+            "en": "directory traversal",
+            "desc": "列出与递归遍历目录内容",
+            "level": 2
+          },
+          {
+            "id": "C0910",
+            "name": "创建与删除文件",
+            "en": "create and delete",
+            "desc": "新建、改名与删除文件目录",
+            "level": 2
+          },
+          {
+            "id": "C0911",
+            "name": "文件属性与判断",
+            "en": "file attributes",
+            "desc": "判断存在性、类型与大小",
+            "level": 2
+          },
+          {
+            "id": "C0912",
+            "name": "os.path 常用函数",
+            "en": "os.path",
+            "desc": "拼接路径与提取扩展名",
+            "level": 2
+          },
+          {
+            "id": "C0913",
+            "name": "临时文件与目录",
+            "en": "tempfile",
+            "desc": "安全地创建临时文件",
+            "level": 3
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M09-3",
+        "name": "数据序列化与存储",
+        "en": "Serialization",
+        "desc": "把数据保存成可复用的格式",
+        "points": [
+          {
+            "id": "C0914",
+            "name": "CSV 读写",
+            "en": "csv module",
+            "desc": "表格数据的文本存储与解析",
+            "level": 2
+          },
+          {
+            "id": "C0915",
+            "name": "JSON 读写",
+            "en": "json module",
+            "desc": "结构化数据的通用交换格式",
+            "level": 2
+          },
+          {
+            "id": "C0916",
+            "name": "pickle 序列化",
+            "en": "pickle",
+            "desc": "Python 对象的二进制序列化",
+            "level": 3
+          },
+          {
+            "id": "C0917",
+            "name": "持久化方案选择",
+            "en": "choosing storage",
+            "desc": "文本、二进制与数据库的取舍",
+            "level": 3
+          },
+          {
+            "id": "C0918",
+            "name": "配置文件的读写",
+            "en": "config files",
+            "desc": "用 ini、yaml、env 保存配置",
+            "level": 2
+          }
+        ],
+        "no": 3
+      }
+    ],
+    "domain_desc": "读写文件、路径操作与数据序列化"
+  },
+  {
+    "id": 10,
+    "num_text": "10",
+    "code": "D10",
+    "title": "常用标准库",
+    "en": "Standard Library",
+    "level": 3,
+    "level_name": "进阶",
+    "duration": "4 学时",
+    "hours": 4,
+    "intro": "Python 自带「电池」：时间、随机、统计、正则、日志、命令行参数，标准库里几乎都有。先查标准库，再考虑第三方包。",
+    "goals": [
+      "用 datetime 处理日期与时间差",
+      "用 collections 与 re 解决常见文本问题",
+      "用 logging 与 argparse 写可用的命令行工具"
+    ],
+    "example": {
+      "title": "词频与时间",
+      "code": "from collections import Counter\nfrom datetime import datetime\n\nwords = \"data python data model python data\".split()\nprint(Counter(words).most_common(3))\nprint(datetime.now().strftime(\"%Y-%m-%d %H:%M\"))",
+      "output": "[('data', 3), ('python', 2), ('model', 1)]\n2026-12-13 10:24"
+    },
+    "takeaways": [
+      "Counter 是统计频次的利器",
+      "正则适合结构化文本，但要注意可读性",
+      "logging 比 print 更适合记录运行信息"
+    ],
+    "module_count": 5,
+    "concept_count": 30,
+    "modules": [
+      {
+        "id": "M10-1",
+        "name": "内置工具与容器",
+        "en": "Builtins & Containers",
+        "desc": "内置函数与增强容器类型",
+        "points": [
+          {
+            "id": "C1001",
+            "name": "iter 与 next",
+            "en": "iter and next",
+            "desc": "手动驱动迭代器",
+            "level": 3
+          },
+          {
+            "id": "C1002",
+            "name": "常用内置函数",
+            "en": "builtin functions",
+            "desc": "len、sum、min、max、any、all",
+            "level": 2
+          },
+          {
+            "id": "C1003",
+            "name": "itertools 迭代工具",
+            "en": "itertools",
+            "desc": "排列组合与链式迭代",
+            "level": 4
+          },
+          {
+            "id": "C1004",
+            "name": "collections 容器",
+            "en": "collections",
+            "desc": "Counter、defaultdict、deque 等",
+            "level": 4
+          },
+          {
+            "id": "C1005",
+            "name": "调试与性能工具",
+            "en": "debugging tools",
+            "desc": "dis、timeit、traceback 等模块",
+            "level": 3
+          },
+          {
+            "id": "C1006",
+            "name": "contextlib 工具",
+            "en": "contextlib",
+            "desc": "简化上下文管理器的编写",
+            "level": 4
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M10-2",
+        "name": "日期与时间",
+        "en": "Date & Time",
+        "desc": "时间表示、运算与格式转换",
+        "points": [
+          {
+            "id": "C1007",
+            "name": "datetime 日期时间",
+            "en": "datetime",
+            "desc": "日期与时间的表示和运算",
+            "level": 3
+          },
+          {
+            "id": "C1008",
+            "name": "时间戳与 time 模块",
+            "en": "time",
+            "desc": "时间戳获取与定时控制",
+            "level": 3
+          },
+          {
+            "id": "C1009",
+            "name": "日期格式化与解析",
+            "en": "strftime and strptime",
+            "desc": "文本与日期对象的相互转换",
+            "level": 3
+          },
+          {
+            "id": "C1010",
+            "name": "timedelta 时间差",
+            "en": "timedelta",
+            "desc": "时间间隔的计算与偏移",
+            "level": 3
+          },
+          {
+            "id": "C1011",
+            "name": "时区处理",
+            "en": "timezone",
+            "desc": "本地时间与 UTC 之间的转换",
+            "level": 4
+          },
+          {
+            "id": "C1012",
+            "name": "日期计算实践",
+            "en": "date arithmetic",
+            "desc": "年龄、工期等常见日期计算",
+            "level": 3
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M10-3",
+        "name": "数学与随机",
+        "en": "Math & Random",
+        "desc": "数值计算、随机与统计基础",
+        "points": [
+          {
+            "id": "C1013",
+            "name": "math 数学模块",
+            "en": "math",
+            "desc": "常用数学函数与常量",
+            "level": 3
+          },
+          {
+            "id": "C1014",
+            "name": "random 随机模块",
+            "en": "random",
+            "desc": "随机数与随机抽样",
+            "level": 3
+          },
+          {
+            "id": "C1015",
+            "name": "随机种子",
+            "en": "random seed",
+            "desc": "让随机结果可复现",
+            "level": 3
+          },
+          {
+            "id": "C1016",
+            "name": "statistics 统计模块",
+            "en": "statistics",
+            "desc": "均值、中位数等统计量",
+            "level": 3
+          },
+          {
+            "id": "C1017",
+            "name": "decimal 精确计算",
+            "en": "decimal",
+            "desc": "定点小数与精度控制",
+            "level": 4
+          },
+          {
+            "id": "C1018",
+            "name": "fractions 分数运算",
+            "en": "fractions",
+            "desc": "精确的有理数运算",
+            "level": 4
+          }
+        ],
+        "no": 3
+      },
+      {
+        "id": "M10-4",
+        "name": "正则表达式",
+        "en": "Regular Expressions",
+        "desc": "文本模式匹配与提取",
+        "points": [
+          {
+            "id": "C1019",
+            "name": "正则表达式基础",
+            "en": "regex basics",
+            "desc": "用模式描述文本结构",
+            "level": 4
+          },
+          {
+            "id": "C1020",
+            "name": "常用元字符",
+            "en": "metacharacters",
+            "desc": "字符类、量词与锚点",
+            "level": 4
+          },
+          {
+            "id": "C1021",
+            "name": "re 模块函数",
+            "en": "re module",
+            "desc": "search、match、findall、sub 的用法",
+            "level": 4
+          },
+          {
+            "id": "C1022",
+            "name": "分组与捕获",
+            "en": "groups and capture",
+            "desc": "提取匹配到的子串",
+            "level": 4
+          },
+          {
+            "id": "C1023",
+            "name": "贪婪与非贪婪匹配",
+            "en": "greedy vs lazy",
+            "desc": "精细控制匹配范围",
+            "level": 4
+          },
+          {
+            "id": "C1024",
+            "name": "正则的可读性与性能",
+            "en": "regex performance",
+            "desc": "复杂模式的优化与维护",
+            "level": 4
+          }
+        ],
+        "no": 4
+      },
+      {
+        "id": "M10-5",
+        "name": "系统交互与日志",
+        "en": "System & Logging",
+        "desc": "与操作系统交互并记录运行信息",
+        "points": [
+          {
+            "id": "C1025",
+            "name": "os 与 sys 模块",
+            "en": "os and sys",
+            "desc": "与操作系统和解释器交互",
+            "level": 3
+          },
+          {
+            "id": "C1026",
+            "name": "subprocess 调用外部命令",
+            "en": "subprocess",
+            "desc": "运行命令并获取输出",
+            "level": 4
+          },
+          {
+            "id": "C1027",
+            "name": "logging 日志",
+            "en": "logging",
+            "desc": "分级记录程序运行信息",
+            "level": 3
+          },
+          {
+            "id": "C1028",
+            "name": "argparse 参数解析",
+            "en": "argparse",
+            "desc": "构建命令行工具的参数界面",
+            "level": 3
+          },
+          {
+            "id": "C1029",
+            "name": "shutil 文件操作",
+            "en": "shutil",
+            "desc": "复制、移动与打包目录",
+            "level": 3
+          },
+          {
+            "id": "C1030",
+            "name": "跨平台兼容处理",
+            "en": "cross-platform scripts",
+            "desc": "判断平台差异并做兼容处理",
+            "level": 3
+          }
+        ],
+        "no": 5
+      }
+    ],
+    "domain_desc": "开箱即用的标准库模块与工具"
+  },
+  {
+    "id": 11,
+    "num_text": "11",
+    "code": "D11",
+    "title": "高级特性与语言机制",
+    "en": "Advanced Language Features",
+    "level": 4,
+    "level_name": "高级",
+    "duration": "4 学时",
+    "hours": 4,
+    "intro": "生成器让数据流式处理，上下文管理器保证资源安全，类型注解让协作更清晰。这些特性把你从「会写」带到「写得专业」。",
+    "goals": [
+      "理解迭代协议与生成器",
+      "实现或使用上下文管理器",
+      "用类型注解表达接口契约"
+    ],
+    "example": {
+      "title": "生成器与上下文管理器",
+      "code": "from contextlib import contextmanager\nfrom typing import Iterator\n\n@contextmanager\ndef section(name: str):\n    print(f\"[{name}] 开始\")\n    try:\n        yield\n    finally:\n        print(f\"[{name}] 结束\")\n\ndef squares(n: int) -> Iterator[int]:\n    for i in range(n):\n        yield i * i\n\nwith section(\"计算\"):\n    print(list(squares(5)))",
+      "output": "[计算] 开始\n[0, 1, 4, 9, 16]\n[计算] 结束"
+    },
+    "takeaways": [
+      "yield 让函数变成惰性生成的生成器",
+      "上下文管理器用 __enter__/__exit__ 管理资源",
+      "类型注解不会改变运行行为，但能提升可维护性"
+    ],
+    "module_count": 4,
+    "concept_count": 28,
+    "modules": [
+      {
+        "id": "M11-1",
+        "name": "迭代器与生成器",
+        "en": "Iterators & Generators",
+        "desc": "惰性计算与流式数据处理",
+        "points": [
+          {
+            "id": "C1101",
+            "name": "可迭代对象与迭代器",
+            "en": "iterable vs iterator",
+            "desc": "迭代协议中的两种角色",
+            "level": 3
+          },
+          {
+            "id": "C1102",
+            "name": "生成器函数 yield",
+            "en": "yield",
+            "desc": "逐步产出值的函数",
+            "level": 3
+          },
+          {
+            "id": "C1103",
+            "name": "生成器的内存优势",
+            "en": "generator memory",
+            "desc": "惰性计算处理超大序列",
+            "level": 3
+          },
+          {
+            "id": "C1104",
+            "name": "生成器管道",
+            "en": "generator pipelines",
+            "desc": "多个生成器串联处理数据流",
+            "level": 4
+          },
+          {
+            "id": "C1105",
+            "name": "send 与生成器协程",
+            "en": "send and coroutines",
+            "desc": "向生成器内部发送数据",
+            "level": 4
+          },
+          {
+            "id": "C1106",
+            "name": "自定义可迭代对象",
+            "en": "custom iterable",
+            "desc": "实现 __iter__ 与 __next__",
+            "level": 4
+          },
+          {
+            "id": "C1107",
+            "name": "迭代器常见陷阱",
+            "en": "iterator pitfalls",
+            "desc": "迭代器只能被消费一次",
+            "level": 3
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M11-2",
+        "name": "上下文管理器",
+        "en": "Context Managers",
+        "desc": "资源获取与释放的协议",
+        "points": [
+          {
+            "id": "C1108",
+            "name": "with 语句原理",
+            "en": "with protocol",
+            "desc": "上下文管理协议与资源安全",
+            "level": 3
+          },
+          {
+            "id": "C1109",
+            "name": "实现上下文管理器",
+            "en": "custom context manager",
+            "desc": "编写 __enter__ 与 __exit__",
+            "level": 3
+          },
+          {
+            "id": "C1110",
+            "name": "contextmanager 装饰器",
+            "en": "contextmanager",
+            "desc": "用生成器快速实现上下文管理",
+            "level": 4
+          },
+          {
+            "id": "C1111",
+            "name": "with 中的异常处理",
+            "en": "exceptions in with",
+            "desc": "上下文内部异常的传播与抑制",
+            "level": 4
+          },
+          {
+            "id": "C1112",
+            "name": "资源管理与句柄泄漏",
+            "en": "resource management",
+            "desc": "避免文件与句柄未释放",
+            "level": 3
+          },
+          {
+            "id": "C1113",
+            "name": "连接与事务管理",
+            "en": "connection lifecycle",
+            "desc": "用上下文保证连接正确关闭",
+            "level": 3
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M11-3",
+        "name": "类型注解与数据模型",
+        "en": "Typing & Data Model",
+        "desc": "类型系统与可变性设计",
+        "points": [
+          {
+            "id": "C1114",
+            "name": "类型注解 typing",
+            "en": "type hints",
+            "desc": "标注变量、参数与返回值类型",
+            "level": 3
+          },
+          {
+            "id": "C1115",
+            "name": "类型检查工具",
+            "en": "mypy",
+            "desc": "静态检查类型一致性",
+            "level": 3
+          },
+          {
+            "id": "C1116",
+            "name": "泛型与协议",
+            "en": "generics and protocols",
+            "desc": "可复用的类型抽象",
+            "level": 4
+          },
+          {
+            "id": "C1117",
+            "name": "数据校验 pydantic",
+            "en": "pydantic",
+            "desc": "用类型描述并校验数据",
+            "level": 4
+          },
+          {
+            "id": "C1118",
+            "name": "可变默认参数陷阱",
+            "en": "mutable default arguments",
+            "desc": "默认值在函数定义时只求值一次",
+            "level": 3
+          },
+          {
+            "id": "C1119",
+            "name": "不可变与可哈希",
+            "en": "immutability and hashing",
+            "desc": "设计可安全共享的对象",
+            "level": 3
+          },
+          {
+            "id": "C1120",
+            "name": "copy 模块",
+            "en": "copy module",
+            "desc": "浅拷贝与深拷贝的实现",
+            "level": 4
+          },
+          {
+            "id": "C1121",
+            "name": "弱引用 weakref",
+            "en": "weakref",
+            "desc": "不阻止对象被回收的引用",
+            "level": 4
+          }
+        ],
+        "no": 3
+      },
+      {
+        "id": "M11-4",
+        "name": "元编程与性能",
+        "en": "Metaprogramming & Performance",
+        "desc": "运行机制、性能与内存分析",
+        "points": [
+          {
+            "id": "C1122",
+            "name": "元类 metaclass",
+            "en": "metaclass",
+            "desc": "控制类的创建过程",
+            "level": 4
+          },
+          {
+            "id": "C1123",
+            "name": "类装饰器",
+            "en": "class decorator",
+            "desc": "用装饰器改造类对象",
+            "level": 4
+          },
+          {
+            "id": "C1124",
+            "name": "属性查找机制",
+            "en": "attribute lookup",
+            "desc": "从实例到类的属性查找链",
+            "level": 4
+          },
+          {
+            "id": "C1125",
+            "name": "描述符协议",
+            "en": "descriptor protocol",
+            "desc": "属性访问背后的底层协议",
+            "level": 4
+          },
+          {
+            "id": "C1126",
+            "name": "性能分析 cProfile",
+            "en": "cProfile",
+            "desc": "定位程序的性能瓶颈",
+            "level": 4
+          },
+          {
+            "id": "C1127",
+            "name": "内存分析与优化",
+            "en": "memory profiling",
+            "desc": "对象占用与内存泄漏排查",
+            "level": 4
+          },
+          {
+            "id": "C1128",
+            "name": "字节码与执行模型",
+            "en": "bytecode and execution model",
+            "desc": "理解 Python 代码的实际执行过程",
+            "level": 4
+          }
+        ],
+        "no": 4
+      }
+    ],
+    "domain_desc": "迭代器、上下文协议、类型注解与元编程"
+  },
+  {
+    "id": 12,
+    "num_text": "12",
+    "code": "D12",
+    "title": "并发与异步",
+    "en": "Concurrency & Async",
+    "level": 4,
+    "level_name": "高级",
+    "duration": "4 学时",
+    "hours": 4,
+    "intro": "I/O 密集用线程或异步，CPU 密集用多进程。理解 GIL、锁和事件循环，才能选对并发模型。",
+    "goals": [
+      "区分并发与并行、I/O 密集与 CPU 密集",
+      "使用线程池与进程池",
+      "用 async/await 编写异步任务"
+    ],
+    "example": {
+      "title": "线程池并发",
+      "code": "from concurrent.futures import ThreadPoolExecutor\nimport time\n\ndef fetch(name):\n    time.sleep(0.5)\n    return f\"{name} 完成\"\n\nwith ThreadPoolExecutor(max_workers=3) as pool:\n    for result in pool.map(fetch, [\"A\", \"B\", \"C\"]):\n        print(result)",
+      "output": "A 完成\nB 完成\nC 完成"
+    },
+    "takeaways": [
+      "线程适合 I/O 等待，进程适合 CPU 计算",
+      "共享可变状态一定要加锁",
+      "异步代码中不要调用阻塞函数"
+    ],
+    "module_count": 3,
+    "concept_count": 22,
+    "modules": [
+      {
+        "id": "M12-1",
+        "name": "进程与线程",
+        "en": "Processes & Threads",
+        "desc": "并发的两种基本执行单元",
+        "points": [
+          {
+            "id": "C1201",
+            "name": "并发与并行",
+            "en": "concurrency vs parallelism",
+            "desc": "任务交替执行与同时执行的区别",
+            "level": 3
+          },
+          {
+            "id": "C1202",
+            "name": "多线程 threading",
+            "en": "threading",
+            "desc": "用线程并发处理多个任务",
+            "level": 3
+          },
+          {
+            "id": "C1203",
+            "name": "多进程 multiprocessing",
+            "en": "multiprocessing",
+            "desc": "用进程绕开限制提升计算性能",
+            "level": 3
+          },
+          {
+            "id": "C1204",
+            "name": "GIL 全局解释器锁",
+            "en": "GIL",
+            "desc": "限制多线程并行执行计算代码",
+            "level": 4
+          },
+          {
+            "id": "C1205",
+            "name": "线程池与进程池",
+            "en": "thread and process pools",
+            "desc": "复用执行单元并控制并发规模",
+            "level": 3
+          },
+          {
+            "id": "C1206",
+            "name": "任务队列",
+            "en": "task queue",
+            "desc": "在执行单元之间安全传递数据",
+            "level": 3
+          },
+          {
+            "id": "C1207",
+            "name": "IO 密集与计算密集",
+            "en": "IO-bound vs CPU-bound",
+            "desc": "按任务类型选择并发模型",
+            "level": 4
+          },
+          {
+            "id": "C1208",
+            "name": "子进程管理",
+            "en": "subprocess management",
+            "desc": "启动、通信与回收子进程",
+            "level": 4
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M12-2",
+        "name": "同步与锁",
+        "en": "Synchronization",
+        "desc": "保证共享数据的一致与安全",
+        "points": [
+          {
+            "id": "C1209",
+            "name": "竞态条件",
+            "en": "race condition",
+            "desc": "共享数据访问顺序导致的不确定结果",
+            "level": 4
+          },
+          {
+            "id": "C1210",
+            "name": "互斥锁 Lock",
+            "en": "mutex lock",
+            "desc": "保护临界区避免数据竞争",
+            "level": 4
+          },
+          {
+            "id": "C1211",
+            "name": "死锁",
+            "en": "deadlock",
+            "desc": "相互等待导致程序无法继续",
+            "level": 4
+          },
+          {
+            "id": "C1212",
+            "name": "线程安全容器",
+            "en": "thread-safe containers",
+            "desc": "队列等并发安全的共享结构",
+            "level": 4
+          },
+          {
+            "id": "C1213",
+            "name": "共享状态设计",
+            "en": "shared state design",
+            "desc": "尽量减少共享可变状态",
+            "level": 4
+          },
+          {
+            "id": "C1214",
+            "name": "线程同步与事件",
+            "en": "events and conditions",
+            "desc": "用事件与条件变量协调线程",
+            "level": 4
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M12-3",
+        "name": "异步编程",
+        "en": "Async Programming",
+        "desc": "事件循环驱动的高并发IO",
+        "points": [
+          {
+            "id": "C1215",
+            "name": "协程与 async/await",
+            "en": "async and await",
+            "desc": "用协程语法表达异步流程",
+            "level": 4
+          },
+          {
+            "id": "C1216",
+            "name": "事件循环",
+            "en": "event loop",
+            "desc": "调度与驱动协程任务的机制",
+            "level": 4
+          },
+          {
+            "id": "C1217",
+            "name": "asyncio 任务管理",
+            "en": "asyncio tasks",
+            "desc": "创建、等待与取消异步任务",
+            "level": 4
+          },
+          {
+            "id": "C1218",
+            "name": "异步网络请求",
+            "en": "async IO",
+            "desc": "用异步客户端实现高并发访问",
+            "level": 4
+          },
+          {
+            "id": "C1219",
+            "name": "异步上下文与迭代",
+            "en": "async with and async for",
+            "desc": "异步资源管理与异步迭代",
+            "level": 4
+          },
+          {
+            "id": "C1220",
+            "name": "异步与同步混用",
+            "en": "mixing async and blocking",
+            "desc": "在异步程序中安全调用阻塞代码",
+            "level": 4
+          },
+          {
+            "id": "C1221",
+            "name": "异步异常与取消",
+            "en": "async exceptions",
+            "desc": "异步任务的异常传播与取消处理",
+            "level": 4
+          },
+          {
+            "id": "C1222",
+            "name": "并发性能调优",
+            "en": "concurrency tuning",
+            "desc": "并发方案的压测与参数调整",
+            "level": 4
+          }
+        ],
+        "no": 3
+      }
+    ],
+    "domain_desc": "用进程、线程与异步任务提升程序吞吐"
+  },
+  {
+    "id": 13,
+    "num_text": "13",
+    "code": "D13",
+    "title": "网络与Web开发",
+    "en": "Network & Web",
+    "level": 3,
+    "level_name": "进阶",
+    "duration": "4 学时",
+    "hours": 4,
+    "intro": "HTTP 是请求-响应模型：方法、状态码、头部和正文。用 requests 调接口，用 Flask 把函数变成网页。",
+    "goals": [
+      "理解 HTTP 请求与响应结构",
+      "用 requests 调用并处理接口",
+      "用 Flask 路由与模板搭建页面"
+    ],
+    "example": {
+      "title": "最小 Flask 应用",
+      "code": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.get(\"/hello/<name>\")\ndef hello(name):\n    return f\"<h1>Hello, {name}!</h1>\"\n\nif __name__ == \"__main__\":\n    app.run(debug=True)",
+      "output": " * Running on http://127.0.0.1:5000\n访问 /hello/world 返回 Hello, world!"
+    },
+    "takeaways": [
+      "GET 用于获取，POST 用于提交",
+      "状态码表达结果，正文承载数据",
+      "模板把数据渲染成 HTML"
+    ],
+    "module_count": 4,
+    "concept_count": 26,
+    "modules": [
+      {
+        "id": "M13-1",
+        "name": "网络与 HTTP 基础",
+        "en": "Network & HTTP",
+        "desc": "请求响应模型与网络概念",
+        "points": [
+          {
+            "id": "C1301",
+            "name": "网络基础概念",
+            "en": "networking basics",
+            "desc": "IP、端口与协议分层",
+            "level": 3
+          },
+          {
+            "id": "C1302",
+            "name": "HTTP 请求与响应",
+            "en": "HTTP request and response",
+            "desc": "方法、状态码与报文结构",
+            "level": 3
+          },
+          {
+            "id": "C1303",
+            "name": "URL 与查询参数",
+            "en": "URL and query string",
+            "desc": "资源定位与参数传递",
+            "level": 3
+          },
+          {
+            "id": "C1304",
+            "name": "请求头与响应头",
+            "en": "HTTP headers",
+            "desc": "内容类型、编码与认证信息",
+            "level": 3
+          },
+          {
+            "id": "C1305",
+            "name": "HTTPS 与证书",
+            "en": "HTTPS and TLS",
+            "desc": "加密传输与证书校验",
+            "level": 4
+          },
+          {
+            "id": "C1306",
+            "name": "会话与 Cookie",
+            "en": "session and cookie",
+            "desc": "HTTP 状态保持机制",
+            "level": 3
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M13-2",
+        "name": "网络请求与接口调用",
+        "en": "HTTP Clients",
+        "desc": "调用第三方接口与处理响应",
+        "points": [
+          {
+            "id": "C1307",
+            "name": "requests 库",
+            "en": "requests",
+            "desc": "发送 HTTP 请求并处理响应",
+            "level": 3
+          },
+          {
+            "id": "C1308",
+            "name": "响应解析与状态判断",
+            "en": "response parsing",
+            "desc": "解析 JSON 与处理错误状态码",
+            "level": 3
+          },
+          {
+            "id": "C1309",
+            "name": "超时与重试",
+            "en": "timeout and retry",
+            "desc": "网络异常的健壮处理",
+            "level": 3
+          },
+          {
+            "id": "C1310",
+            "name": "会话复用 Session",
+            "en": "requests Session",
+            "desc": "保持连接与登录状态",
+            "level": 3
+          },
+          {
+            "id": "C1311",
+            "name": "文件上传与下载",
+            "en": "file upload and download",
+            "desc": "传输二进制内容与进度处理",
+            "level": 3
+          },
+          {
+            "id": "C1312",
+            "name": "接口鉴权",
+            "en": "API authentication",
+            "desc": "API Key、Token 与签名机制",
+            "level": 4
+          },
+          {
+            "id": "C1313",
+            "name": "分页与批量请求",
+            "en": "pagination",
+            "desc": "遍历多页接口并汇总数据",
+            "level": 4
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M13-3",
+        "name": "Web 框架与接口开发",
+        "en": "Web Frameworks",
+        "desc": "用框架构建Web服务",
+        "points": [
+          {
+            "id": "C1314",
+            "name": "Web 框架概念",
+            "en": "web framework concepts",
+            "desc": "路由、视图与请求处理流程",
+            "level": 4
+          },
+          {
+            "id": "C1315",
+            "name": "Flask 快速开发",
+            "en": "Flask",
+            "desc": "轻量级 Web 应用框架",
+            "level": 4
+          },
+          {
+            "id": "C1316",
+            "name": "Django 全栈框架",
+            "en": "Django",
+            "desc": "自带 ORM 与后台管理的框架",
+            "level": 4
+          },
+          {
+            "id": "C1317",
+            "name": "路由与视图函数",
+            "en": "routing and views",
+            "desc": "把 URL 映射到处理逻辑",
+            "level": 4
+          },
+          {
+            "id": "C1318",
+            "name": "请求参数与表单",
+            "en": "request data",
+            "desc": "处理查询参数与表单提交",
+            "level": 4
+          },
+          {
+            "id": "C1319",
+            "name": "模板渲染",
+            "en": "template rendering",
+            "desc": "动态生成 HTML 页面",
+            "level": 4
+          },
+          {
+            "id": "C1320",
+            "name": "RESTful API 设计",
+            "en": "REST API design",
+            "desc": "资源化接口的设计规范",
+            "level": 4
+          },
+          {
+            "id": "C1321",
+            "name": "Web 中的数据库集成",
+            "en": "database integration",
+            "desc": "Web 应用内的数据访问与事务",
+            "level": 4
+          }
+        ],
+        "no": 3
+      },
+      {
+        "id": "M13-4",
+        "name": "数据抓取与部署",
+        "en": "Scraping & Deployment",
+        "desc": "抓取数据并把服务发布上线",
+        "points": [
+          {
+            "id": "C1322",
+            "name": "爬虫基本原理",
+            "en": "web scraping",
+            "desc": "抓取网页并提取所需信息",
+            "level": 3
+          },
+          {
+            "id": "C1323",
+            "name": "HTML 解析",
+            "en": "HTML parsing",
+            "desc": "用解析库提取结构化内容",
+            "level": 3
+          },
+          {
+            "id": "C1324",
+            "name": "请求频率与合规",
+            "en": "rate limiting and compliance",
+            "desc": "节流、代理与合规抓取",
+            "level": 4
+          },
+          {
+            "id": "C1325",
+            "name": "接口文档与调试",
+            "en": "API docs and testing",
+            "desc": "用文档与调试工具验证接口",
+            "level": 3
+          },
+          {
+            "id": "C1326",
+            "name": "Web 应用部署",
+            "en": "web deployment",
+            "desc": "把 Web 应用发布到服务器",
+            "level": 4
+          }
+        ],
+        "no": 4
+      }
+    ],
+    "domain_desc": "HTTP 通信、接口调用与 Web 服务开发"
+  },
+  {
+    "id": 14,
+    "num_text": "14",
+    "code": "D14",
+    "title": "数据分析与科学计算",
+    "en": "Data Analysis",
+    "level": 3,
+    "level_name": "进阶",
+    "duration": "4 学时",
+    "hours": 4,
+    "intro": "NumPy 负责数值数组，Pandas 负责表格。真实分析 80% 的时间花在清洗：缺失值、重复值、类型和异常值。",
+    "goals": [
+      "掌握 ndarray 与 DataFrame 的基本操作",
+      "完成缺失值处理与分组统计",
+      "用图表表达分析结论"
+    ],
+    "example": {
+      "title": "成绩表清洗与统计",
+      "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"name\": [\"小明\", \"小红\", \"小刚\"],\n    \"score\": [88, 95, None],\n})\ndf[\"score\"] = df[\"score\"].fillna(df[\"score\"].mean())\n\nprint(df.sort_values(\"score\", ascending=False))\nprint(\"平均分:\", round(df[\"score\"].mean(), 1))",
+      "output": "  name  score\n1   小红   95.0\n2   小刚   91.5\n0   小明   88.0\n平均分: 91.5"
+    },
+    "takeaways": [
+      "向量化运算比 Python 循环快得多",
+      "先清洗再分析，结论才可靠",
+      "groupby 是分组统计的核心工具"
+    ],
+    "module_count": 4,
+    "concept_count": 26,
+    "modules": [
+      {
+        "id": "M14-1",
+        "name": "NumPy 数值计算",
+        "en": "NumPy",
+        "desc": "高维数组与向量化运算",
+        "points": [
+          {
+            "id": "C1401",
+            "name": "NumPy 数组 ndarray",
+            "en": "ndarray",
+            "desc": "高效的多维数值容器",
+            "level": 3
+          },
+          {
+            "id": "C1402",
+            "name": "数组形状与索引",
+            "en": "array shape and indexing",
+            "desc": "维度、切片与布尔索引",
+            "level": 3
+          },
+          {
+            "id": "C1403",
+            "name": "向量化运算",
+            "en": "vectorized operations",
+            "desc": "用整体运算替代显式循环",
+            "level": 3
+          },
+          {
+            "id": "C1404",
+            "name": "广播机制",
+            "en": "broadcasting",
+            "desc": "不同形状数组的自动对齐规则",
+            "level": 4
+          },
+          {
+            "id": "C1405",
+            "name": "数组聚合与轴向计算",
+            "en": "aggregations and axis",
+            "desc": "求和、均值与按轴统计",
+            "level": 3
+          },
+          {
+            "id": "C1406",
+            "name": "随机数与矩阵运算",
+            "en": "random and linear algebra",
+            "desc": "随机抽样与基础线性代数",
+            "level": 4
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M14-2",
+        "name": "Pandas 数据分析",
+        "en": "Pandas",
+        "desc": "表格数据的读取与变换",
+        "points": [
+          {
+            "id": "C1407",
+            "name": "Series 与 DataFrame",
+            "en": "Series and DataFrame",
+            "desc": "Pandas 的两种核心数据结构",
+            "level": 3
+          },
+          {
+            "id": "C1408",
+            "name": "数据读取与写出",
+            "en": "read and write data",
+            "desc": "从 CSV、Excel 读取并导出数据",
+            "level": 3
+          },
+          {
+            "id": "C1409",
+            "name": "行列选择与筛选",
+            "en": "selection and filtering",
+            "desc": "loc、iloc 与条件筛选",
+            "level": 3
+          },
+          {
+            "id": "C1410",
+            "name": "分组聚合 groupby",
+            "en": "groupby",
+            "desc": "按维度分组并统计汇总",
+            "level": 3
+          },
+          {
+            "id": "C1411",
+            "name": "缺失值处理",
+            "en": "missing values",
+            "desc": "判断、填充与删除缺失数据",
+            "level": 3
+          },
+          {
+            "id": "C1412",
+            "name": "表连接与合并",
+            "en": "merge and concat",
+            "desc": "多表按需连接与拼接",
+            "level": 4
+          },
+          {
+            "id": "C1413",
+            "name": "时间序列处理",
+            "en": "time series",
+            "desc": "日期索引与重采样",
+            "level": 4
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M14-3",
+        "name": "数据清洗与特征处理",
+        "en": "Data Cleaning",
+        "desc": "把原始数据整理为可用数据集",
+        "points": [
+          {
+            "id": "C1414",
+            "name": "数据清洗流程",
+            "en": "data cleaning workflow",
+            "desc": "从原始数据到可用数据集",
+            "level": 4
+          },
+          {
+            "id": "C1415",
+            "name": "异常值与重复值",
+            "en": "outliers and duplicates",
+            "desc": "识别异常数据并去重",
+            "level": 4
+          },
+          {
+            "id": "C1416",
+            "name": "数据类型转换与内存",
+            "en": "dtype conversion",
+            "desc": "统一类型并优化内存占用",
+            "level": 4
+          },
+          {
+            "id": "C1417",
+            "name": "特征构造",
+            "en": "feature engineering",
+            "desc": "从原始字段派生新特征",
+            "level": 4
+          },
+          {
+            "id": "C1418",
+            "name": "数据标准化",
+            "en": "normalization",
+            "desc": "统一数值尺度便于比较与建模",
+            "level": 4
+          },
+          {
+            "id": "C1419",
+            "name": "透视表与交叉分析",
+            "en": "pivot table",
+            "desc": "多维汇总与交叉分析",
+            "level": 4
+          },
+          {
+            "id": "C1420",
+            "name": "数据合并常见问题",
+            "en": "merge pitfalls",
+            "desc": "键重复与索引错位带来的偏差",
+            "level": 4
+          }
+        ],
+        "no": 3
+      },
+      {
+        "id": "M14-4",
+        "name": "可视化与统计分析",
+        "en": "Visualization & Statistics",
+        "desc": "图表呈现与描述性统计",
+        "points": [
+          {
+            "id": "C1421",
+            "name": "Matplotlib 绘图",
+            "en": "Matplotlib",
+            "desc": "折线、柱状与散点图",
+            "level": 3
+          },
+          {
+            "id": "C1422",
+            "name": "图表美化与标注",
+            "en": "chart styling",
+            "desc": "标题、图例与坐标轴设置",
+            "level": 4
+          },
+          {
+            "id": "C1423",
+            "name": "Seaborn 统计图",
+            "en": "Seaborn",
+            "desc": "分布图与关系图",
+            "level": 4
+          },
+          {
+            "id": "C1424",
+            "name": "描述性统计",
+            "en": "descriptive statistics",
+            "desc": "集中趋势与离散程度指标",
+            "level": 3
+          },
+          {
+            "id": "C1425",
+            "name": "相关性分析",
+            "en": "correlation",
+            "desc": "度量变量之间的关联强度",
+            "level": 3
+          },
+          {
+            "id": "C1426",
+            "name": "机器学习入门",
+            "en": "machine learning basics",
+            "desc": "用 scikit-learn 训练基础模型",
+            "level": 4
+          }
+        ],
+        "no": 4
+      }
+    ],
+    "domain_desc": "用 Python 处理、分析与可视化数据"
+  },
+  {
+    "id": 15,
+    "num_text": "15",
+    "code": "D15",
+    "title": "数据库与 ORM",
+    "en": "Databases & ORM",
+    "level": 3,
+    "level_name": "进阶",
+    "duration": "3 学时",
+    "hours": 3,
+    "intro": "SQL 负责查询，Python 负责流程。参数化查询防注入，事务保证一致性，ORM 让对象与表建立映射。",
+    "goals": [
+      "写出 SELECT/INSERT/UPDATE/DELETE",
+      "用 sqlite3 完成连接、查询与提交",
+      "理解 ORM 的模型与会话"
+    ],
+    "example": {
+      "title": "内存数据库查询",
+      "code": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncur = conn.cursor()\ncur.execute(\"CREATE TABLE student(id INTEGER PRIMARY KEY, name TEXT, score REAL)\")\ncur.executemany(\n    \"INSERT INTO student(name, score) VALUES (?, ?)\",\n    [(\"小明\", 88), (\"小红\", 95)],\n)\ncur.execute(\"SELECT name, score FROM student WHERE score >= ?\", (90,))\nprint(cur.fetchall())\nconn.close()",
+      "output": "[('小红', 95.0)]"
+    },
+    "takeaways": [
+      "永远使用占位符而不是字符串拼接 SQL",
+      "写操作后记得 commit",
+      "索引能加速查询，但会增加写入成本"
+    ],
+    "module_count": 3,
+    "concept_count": 18,
+    "modules": [
+      {
+        "id": "M15-1",
+        "name": "SQL 与关系型数据库",
+        "en": "SQL & RDBMS",
+        "desc": "表结构与查询语句",
+        "points": [
+          {
+            "id": "C1501",
+            "name": "关系型数据库概念",
+            "en": "relational database",
+            "desc": "表、行、列与主键",
+            "level": 3
+          },
+          {
+            "id": "C1502",
+            "name": "SQL 查询基础",
+            "en": "SELECT",
+            "desc": "查询语句与条件过滤",
+            "level": 3
+          },
+          {
+            "id": "C1503",
+            "name": "增删改语句",
+            "en": "INSERT UPDATE DELETE",
+            "desc": "数据的写入与修改",
+            "level": 3
+          },
+          {
+            "id": "C1504",
+            "name": "表连接查询",
+            "en": "JOIN",
+            "desc": "多表关联的数据查询",
+            "level": 4
+          },
+          {
+            "id": "C1505",
+            "name": "聚合与分组",
+            "en": "GROUP BY",
+            "desc": "分组统计与聚合函数",
+            "level": 4
+          },
+          {
+            "id": "C1506",
+            "name": "索引与查询优化",
+            "en": "index and optimization",
+            "desc": "提升查询效率的手段",
+            "level": 4
+          },
+          {
+            "id": "C1507",
+            "name": "事务与一致性",
+            "en": "transactions",
+            "desc": "原子提交与回滚",
+            "level": 4
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M15-2",
+        "name": "Python 数据库操作",
+        "en": "Database Access",
+        "desc": "连接数据库并执行查询",
+        "points": [
+          {
+            "id": "C1508",
+            "name": "SQLite 与内置数据库",
+            "en": "sqlite3",
+            "desc": "标准库自带的单文件数据库",
+            "level": 3
+          },
+          {
+            "id": "C1509",
+            "name": "连接与游标",
+            "en": "connection and cursor",
+            "desc": "建立连接并执行语句",
+            "level": 3
+          },
+          {
+            "id": "C1510",
+            "name": "参数化查询",
+            "en": "parameterized queries",
+            "desc": "用占位符防止 SQL 注入",
+            "level": 4
+          },
+          {
+            "id": "C1511",
+            "name": "查询结果处理",
+            "en": "result mapping",
+            "desc": "把结果映射为对象或字典",
+            "level": 3
+          },
+          {
+            "id": "C1512",
+            "name": "连接池与批量操作",
+            "en": "pooling and bulk operations",
+            "desc": "提升数据库访问效率",
+            "level": 4
+          },
+          {
+            "id": "C1513",
+            "name": "数据库迁移",
+            "en": "migration",
+            "desc": "表结构变更的版本管理",
+            "level": 4
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M15-3",
+        "name": "ORM 与数据建模",
+        "en": "ORM & Modeling",
+        "desc": "用对象方式操作数据库",
+        "points": [
+          {
+            "id": "C1514",
+            "name": "ORM 的概念",
+            "en": "ORM concepts",
+            "desc": "用对象操作数据库表",
+            "level": 4
+          },
+          {
+            "id": "C1515",
+            "name": "SQLAlchemy 使用",
+            "en": "SQLAlchemy",
+            "desc": "主流 ORM 的模型定义与查询",
+            "level": 4
+          },
+          {
+            "id": "C1516",
+            "name": "模型关系映射",
+            "en": "relationships",
+            "desc": "一对一、一对多与多对多",
+            "level": 4
+          },
+          {
+            "id": "C1517",
+            "name": "会话与事务管理",
+            "en": "session management",
+            "desc": "ORM 中会话的生命周期",
+            "level": 4
+          },
+          {
+            "id": "C1518",
+            "name": "数据建模实践",
+            "en": "data modeling",
+            "desc": "表结构设计与范式取舍",
+            "level": 4
+          }
+        ],
+        "no": 3
+      }
+    ],
+    "domain_desc": "用 SQL 与 ORM 完成数据存储与查询"
+  },
+  {
+    "id": 16,
+    "num_text": "16",
+    "code": "D16",
+    "title": "测试与工程实践",
+    "en": "Testing & Engineering",
+    "level": 4,
+    "level_name": "高级",
+    "duration": "3 学时",
+    "hours": 3,
+    "intro": "测试不是额外工作，而是让改动可持续的前提。单元测试验证行为，集成测试验证协作，CI 把两者自动化。",
+    "goals": [
+      "用 unittest/pytest 编写单元测试",
+      "覆盖边界与异常情况",
+      "理解 CI 与部署的基本流程"
+    ],
+    "example": {
+      "title": "为求平均函数写测试",
+      "code": "import unittest\n\ndef average(nums):\n    if not nums:\n        raise ValueError(\"列表不能为空\")\n    return sum(nums) / len(nums)\n\nclass TestAverage(unittest.TestCase):\n    def test_normal(self):\n        self.assertEqual(average([1, 2, 3]), 2)\n\n    def test_empty(self):\n        with self.assertRaises(ValueError):\n            average([])\n\nif __name__ == \"__main__\":\n    unittest.main()",
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\nOK"
+    },
+    "takeaways": [
+      "测试用例要覆盖正常、边界和异常三类情况",
+      "测试替身用于隔离外部依赖",
+      "CI 让测试在每次提交后自动运行"
+    ],
+    "module_count": 4,
+    "concept_count": 22,
+    "modules": [
+      {
+        "id": "M16-1",
+        "name": "单元测试",
+        "en": "Unit Testing",
+        "desc": "用自动化测试验证代码行为",
+        "points": [
+          {
+            "id": "C1601",
+            "name": "测试的意义",
+            "en": "why testing",
+            "desc": "用自动化手段持续验证行为",
+            "level": 3
+          },
+          {
+            "id": "C1602",
+            "name": "unittest 框架",
+            "en": "unittest",
+            "desc": "标准库自带的测试框架",
+            "level": 3
+          },
+          {
+            "id": "C1603",
+            "name": "pytest 框架",
+            "en": "pytest",
+            "desc": "更简洁的测试编写方式",
+            "level": 3
+          },
+          {
+            "id": "C1604",
+            "name": "断言与测试用例",
+            "en": "assertions and cases",
+            "desc": "用断言表达预期结果",
+            "level": 3
+          },
+          {
+            "id": "C1605",
+            "name": "测试夹具 fixture",
+            "en": "fixtures",
+            "desc": "测试前后的准备与清理",
+            "level": 3
+          },
+          {
+            "id": "C1606",
+            "name": "测试覆盖率",
+            "en": "coverage",
+            "desc": "衡量测试覆盖的代码范围",
+            "level": 4
+          }
+        ],
+        "no": 1
+      },
+      {
+        "id": "M16-2",
+        "name": "测试设计与调试",
+        "en": "Test Design & Debugging",
+        "desc": "覆盖边界情况并定位缺陷",
+        "points": [
+          {
+            "id": "C1607",
+            "name": "边界与异常测试",
+            "en": "edge case testing",
+            "desc": "覆盖异常输入与边界条件",
+            "level": 3
+          },
+          {
+            "id": "C1608",
+            "name": "参数化测试",
+            "en": "parametrized tests",
+            "desc": "用多组数据驱动同一个测试",
+            "level": 4
+          },
+          {
+            "id": "C1609",
+            "name": "测试替身 mock",
+            "en": "mock",
+            "desc": "隔离外部依赖的模拟对象",
+            "level": 4
+          },
+          {
+            "id": "C1610",
+            "name": "集成测试",
+            "en": "integration testing",
+            "desc": "验证多个模块协同工作",
+            "level": 4
+          },
+          {
+            "id": "C1611",
+            "name": "调试方法论",
+            "en": "debugging methodology",
+            "desc": "系统化定位问题的步骤",
+            "level": 4
+          },
+          {
+            "id": "C1612",
+            "name": "日志与最小复现",
+            "en": "logging and minimal reproduction",
+            "desc": "用日志与最小案例定位缺陷",
+            "level": 3
+          }
+        ],
+        "no": 2
+      },
+      {
+        "id": "M16-3",
+        "name": "性能与代码质量",
+        "en": "Performance & Quality",
+        "desc": "效率评估与结构改进",
+        "points": [
+          {
+            "id": "C1613",
+            "name": "时间与空间复杂度",
+            "en": "complexity",
+            "desc": "评估算法效率的基本工具",
+            "level": 4
+          },
+          {
+            "id": "C1614",
+            "name": "性能瓶颈定位",
+            "en": "profiling bottlenecks",
+            "desc": "用分析工具找出热点代码",
+            "level": 4
+          },
+          {
+            "id": "C1615",
+            "name": "缓存与优化策略",
+            "en": "caching",
+            "desc": "用缓存换取响应速度",
+            "level": 4
+          },
+          {
+            "id": "C1616",
+            "name": "代码重构",
+            "en": "refactoring",
+            "desc": "在不改变行为的前提下改进结构",
+            "level": 4
+          },
+          {
+            "id": "C1617",
+            "name": "代码评审",
+            "en": "code review",
+            "desc": "通过评审发现设计与实现问题",
+            "level": 4
+          }
+        ],
+        "no": 3
+      },
+      {
+        "id": "M16-4",
+        "name": "部署与协作流程",
+        "en": "Delivery & Collaboration",
+        "desc": "从提交代码到上线运行",
+        "points": [
+          {
+            "id": "C1618",
+            "name": "配置与环境分离",
+            "en": "configuration management",
+            "desc": "区分代码与部署配置",
+            "level": 4
+          },
+          {
+            "id": "C1619",
+            "name": "持续集成 CI",
+            "en": "continuous integration",
+            "desc": "自动运行测试与质量检查",
+            "level": 4
+          },
+          {
+            "id": "C1620",
+            "name": "打包与发布流程",
+            "en": "release pipeline",
+            "desc": "从代码到可交付产物的流程",
+            "level": 4
+          },
+          {
+            "id": "C1621",
+            "name": "部署与运行监控",
+            "en": "deployment and monitoring",
+            "desc": "上线后的健康检查与日志观察",
+            "level": 4
+          },
+          {
+            "id": "C1622",
+            "name": "技术文档与知识沉淀",
+            "en": "documentation",
+            "desc": "让项目可交接、可维护",
+            "level": 4
+          }
+        ],
+        "no": 4
+      }
+    ],
+    "domain_desc": "保证代码质量、性能与可交付性"
+  }
+]

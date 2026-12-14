@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}课堂案例 · {{ site.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="{{ url_for('index') }}">首页</a>
+      <span>/</span>
+      <span>课堂案例</span>
+    </nav>
+    <p class="kicker">CLASSROOM CASES</p>
+    <h1>课堂案例</h1>
+    <p class="lead">参考课程 PPT 整理的课堂实例：温度转换、turtle 绘图、文本进度条、蒙特卡洛、函数复用与文件数据。每个案例都对应到具体章节，可直接复制运行。</p>
+    <div class="meta-row">
+      <span>{{ case_count }} 个案例</span>
+      <span>覆盖第 2–11 次课</span>
+      <span>配套代码与运行结果</span>
+    </div>
+  </div>
+</section>
+
+<div class="container cases-page">
+  <div class="case-grid">
+    {% for c in cases %}
+    <article class="case-card" id="{{ c.id }}">
+      <div class="case-head">
+        <span class="lesson-chip">{{ c.lesson }}</span>
+        <a class="text-link" href="{{ url_for('chapter', cid=c.chapter) }}">第 {{ c.chapter_num }} 章 · {{ c.chapter_title }} →</a>
+      </div>
+      <h2>{{ c.title }}</h2>
+      <p class="case-desc">{{ c.desc }}</p>
+      <div class="code-card">
+        <div class="code-head">
+          <span>python</span>
+          <button class="copy-btn" type="button" data-copy>复制代码</button>
+        </div>
+        <pre><code>{{ c.code_text }}</code></pre>
+      </div>
+      {% if c.output_text %}
+      <div class="output-card">
+        <span class="output-label">运行结果</span>
+        <pre>{{ c.output_text }}</pre>
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="case-capstone">
+    <div>
+      <p class="eyebrow">CAPSTONE</p>
+      <h2>课程大作业</h2>
+      <p>参考最后一次课的课程大作业要求：检索 Python 生态、组合章节内容，并交付一个可运行的课程网站。</p>
+    </div>
+    <div class="case-capstone-actions">
+      <a class="btn btn-primary" href="{{ url_for('comprehensive') }}">去综合练习</a>
+      <a class="btn btn-ghost" href="{{ url_for('graph') }}">打开知识图谱</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

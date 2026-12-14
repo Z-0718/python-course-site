@@ -1,0 +1,532 @@
+{
+  "chapters": {
+    "1": [
+      {
+        "id": "c1q1",
+        "type": "single",
+        "stem": "安装第三方库时，最常用的命令是？",
+        "options": { "A": "pip install 包名", "B": "python install 包名", "C": "git install 包名", "D": "venv install 包名" },
+        "answer": "A",
+        "explain": "pip 是 Python 的包管理工具，pip install requests 即可安装 requests。"
+      },
+      {
+        "id": "c1q2",
+        "type": "single",
+        "stem": "虚拟环境（virtual environment）的主要作用是？",
+        "options": { "A": "让程序运行得更快", "B": "为每个项目隔离依赖", "C": "自动备份源代码", "D": "把 Python 编译成可执行文件" },
+        "answer": "B",
+        "explain": "不同项目可能依赖同一个库的不同版本，虚拟环境让它们互不干扰。"
+      },
+      {
+        "id": "c1q3",
+        "type": "single",
+        "stem": "下列哪种方式可以查看当前 Python 解释器的版本？",
+        "options": { "A": "python --version", "B": "pip list", "C": "dir", "D": "python -m venv" },
+        "answer": "A",
+        "explain": "python --version 会输出解释器版本；pip list 列出的是已安装的包。"
+      },
+      {
+        "id": "c1q4",
+        "type": "fill",
+        "stem": "Python 标准库中，用于创建虚拟环境的模块是 ______。",
+        "answer": ["venv"],
+        "explain": "python -m venv .venv 会创建一个名为 .venv 的虚拟环境。"
+      }
+    ],
+    "2": [
+      {
+        "id": "c2q1",
+        "type": "single",
+        "stem": "下列哪个是合法的 Python 变量名？",
+        "options": { "A": "2score", "B": "score-1", "C": "_score", "D": "class" },
+        "answer": "C",
+        "explain": "变量名不能以数字开头、不能包含减号，也不能使用关键字 class。"
+      },
+      {
+        "id": "c2q2",
+        "type": "single",
+        "stem": "表达式 7 // 2 的结果是？",
+        "options": { "A": "3.5", "B": "3", "C": "4", "D": "1" },
+        "answer": "B",
+        "explain": "// 是整除运算符，7 // 2 向下取整得到 3；7 % 2 才是余数 1。"
+      },
+      {
+        "id": "c2q3",
+        "type": "single",
+        "stem": "执行 a, b = 1, 2 后，再执行 a, b = b, a，此时 a 的值是？",
+        "options": { "A": "1", "B": "2", "C": "3", "D": "报错" },
+        "answer": "B",
+        "explain": "等号右侧先构造元组 (2, 1)，再解包赋值，因此 a 变成 2。"
+      },
+      {
+        "id": "c2q4",
+        "type": "fill",
+        "stem": "Python 使用 ______ 表示代码块，而不是花括号。",
+        "answer": ["缩进"],
+        "explain": "同一代码块内的语句必须保持一致的缩进，通常使用 4 个空格。"
+      }
+    ],
+    "3": [
+      {
+        "id": "c3q1",
+        "type": "single",
+        "stem": "下列哪一种类型是不可变类型？",
+        "options": { "A": "list", "B": "dict", "C": "tuple", "D": "set" },
+        "answer": "C",
+        "explain": "元组创建后不能修改其中的元素，因此可以做为字典的键。"
+      },
+      {
+        "id": "c3q2",
+        "type": "single",
+        "stem": "\"Python\"[::-1] 的结果是？",
+        "options": { "A": "\"Python\"", "B": "\"nohtyP\"", "C": "\"P\"", "D": "报错" },
+        "answer": "B",
+        "explain": "切片 step 为 -1 表示从后向前取，因此得到反转后的字符串。"
+      },
+      {
+        "id": "c3q3",
+        "type": "single",
+        "stem": "读取字典中可能不存在的键，又不想触发 KeyError，应使用？",
+        "options": { "A": "d[key]", "B": "d.get(key, 默认值)", "C": "d.pop()", "D": "d.keys()" },
+        "answer": "B",
+        "explain": "get 在键不存在时返回指定的默认值（不填则为 None）。"
+      },
+      {
+        "id": "c3q4",
+        "type": "fill",
+        "stem": "对列表 lst 去重（不要求顺序），可以写成 list(______(lst))。",
+        "answer": ["set"],
+        "explain": "集合中的元素不重复，转换成 set 再转回 list 即可去重。"
+      }
+    ],
+    "4": [
+      {
+        "id": "c4q1",
+        "type": "single",
+        "stem": "range(1, 5) 会生成哪些整数？",
+        "options": { "A": "1, 2, 3, 4, 5", "B": "1, 2, 3, 4", "C": "0, 1, 2, 3, 4", "D": "2, 3, 4, 5" },
+        "answer": "B",
+        "explain": "range 是左闭右开区间：包含起点 1，不包含终点 5。"
+      },
+      {
+        "id": "c4q2",
+        "type": "single",
+        "stem": "循环中的 break 语句作用是？",
+        "options": { "A": "跳过本轮循环", "B": "结束整个循环", "C": "重新开始循环", "D": "退出整个程序" },
+        "answer": "B",
+        "explain": "break 立即结束当前循环；跳过本轮的是 continue。"
+      },
+      {
+        "id": "c4q3",
+        "type": "single",
+        "stem": "[x * x for x in range(3)] 的结果是？",
+        "options": { "A": "[0, 1, 4]", "B": "[1, 4, 9]", "C": "[0, 1, 2]", "D": "[0, 1, 4, 9]" },
+        "answer": "A",
+        "explain": "range(3) 产生 0、1、2，平方后得到 0、1、4。"
+      },
+      {
+        "id": "c4q4",
+        "type": "fill",
+        "stem": "当循环没有被 break 中断时，可以执行循环的 ______ 子句。",
+        "answer": ["else"],
+        "explain": "for ... else / while ... else 中的 else 只在循环正常结束时执行。"
+      }
+    ],
+    "5": [
+      {
+        "id": "c5q1",
+        "type": "single",
+        "stem": "函数定义 def f(a, b=2): 中的 b 属于？",
+        "options": { "A": "位置参数", "B": "默认参数", "C": "可变参数", "D": "仅限关键字参数" },
+        "answer": "B",
+        "explain": "b 带有默认值 2，调用时可以省略该参数。"
+      },
+      {
+        "id": "c5q2",
+        "type": "single",
+        "stem": "函数参数 *args 接收到的是什么？",
+        "options": { "A": "关键字参数组成的字典", "B": "任意数量位置参数组成的元组", "C": "默认参数列表", "D": "全局变量" },
+        "answer": "B",
+        "explain": "*args 把多余的位置参数打包成元组；**kwargs 打包成字典。"
+      },
+      {
+        "id": "c5q3",
+        "type": "single",
+        "stem": "装饰器的核心作用是？",
+        "options": { "A": "让函数执行得更快", "B": "不修改原函数代码而增强其功能", "C": "删除不需要的函数", "D": "把函数转换成类" },
+        "answer": "B",
+        "explain": "装饰器本质是一个接收函数并返回新函数的高阶函数。"
+      },
+      {
+        "id": "c5q4",
+        "type": "fill",
+        "stem": "Python 变量查找顺序 LEGB 中，E 表示 ______ 作用域。",
+        "answer": ["Enclosing", "enclosing", "嵌套"],
+        "explain": "LEGB 依次为 Local、Enclosing、Global、Built-in。"
+      }
+    ],
+    "6": [
+      {
+        "id": "c6q1",
+        "type": "single",
+        "stem": "只从 math 模块导入 sqrt 函数，正确写法是？",
+        "options": { "A": "import sqrt from math", "B": "from math import sqrt", "C": "include math.sqrt", "D": "using math.sqrt" },
+        "answer": "B",
+        "explain": "from 模块 import 名字 可以只导入需要的成员。"
+      },
+      {
+        "id": "c6q2",
+        "type": "single",
+        "stem": "传统意义上的 Python 包，其目录下通常必须包含哪个文件？",
+        "options": { "A": "main.py", "B": "__init__.py", "C": "index.py", "D": "setup.txt" },
+        "answer": "B",
+        "explain": "__init__.py 标记该目录是一个包；命名空间包可以省略，但课程项目仍建议保留。"
+      },
+      {
+        "id": "c6q3",
+        "type": "single",
+        "stem": "代码块 if __name__ == \"__main__\": 的作用是？",
+        "options": { "A": "定义程序的主函数", "B": "仅在脚本被直接运行时执行该代码块", "C": "在模块被导入时执行", "D": "立即结束程序" },
+        "answer": "B",
+        "explain": "模块被导入时 __name__ 是模块名，直接运行时才是 __main__。"
+      },
+      {
+        "id": "c6q4",
+        "type": "fill",
+        "stem": "安装 requests 库的命令是 pip ______ requests。",
+        "answer": ["install"],
+        "explain": "pip install requests 会把库安装到当前 Python 环境。"
+      }
+    ],
+    "7": [
+      {
+        "id": "c7q1",
+        "type": "single",
+        "stem": "实例方法中的 self 指向什么？",
+        "options": { "A": "类本身", "B": "当前实例对象", "C": "父类", "D": "当前模块" },
+        "answer": "B",
+        "explain": "Python 调用实例方法时会自动把实例作为第一个参数传给 self。"
+      },
+      {
+        "id": "c7q2",
+        "type": "single",
+        "stem": "__init__ 方法的作用是？",
+        "options": { "A": "销毁对象", "B": "在创建对象时初始化属性", "C": "打印对象信息", "D": "导入模块" },
+        "answer": "B",
+        "explain": "__init__ 是初始化方法，对象创建后立即被调用。"
+      },
+      {
+        "id": "c7q3",
+        "type": "single",
+        "stem": "希望对象可以使用 len(obj)，需要实现哪个方法？",
+        "options": { "A": "__str__", "B": "__len__", "C": "__init__", "D": "__call__" },
+        "answer": "B",
+        "explain": "len(obj) 会调用对象的 __len__ 方法，并返回一个非负整数。"
+      },
+      {
+        "id": "c7q4",
+        "type": "fill",
+        "stem": "在子类中调用父类方法常用的内置函数是 ______()。",
+        "answer": ["super"],
+        "explain": "super().__init__() 可以在子类中复用父类的初始化逻辑。"
+      }
+    ],
+    "8": [
+      {
+        "id": "c8q1",
+        "type": "single",
+        "stem": "捕获异常并取得异常对象的正确写法是？",
+        "options": { "A": "except Exception as e:", "B": "catch Exception e:", "C": "except Exception e:", "D": "try as e:" },
+        "answer": "A",
+        "explain": "except 异常类型 as 变量 会把异常对象绑定到变量 e。"
+      },
+      {
+        "id": "c8q2",
+        "type": "single",
+        "stem": "finally 代码块在什么时候执行？",
+        "options": { "A": "只有发生异常时", "B": "只有没有异常时", "C": "无论是否发生异常都会执行", "D": "从不执行" },
+        "answer": "C",
+        "explain": "finally 常用于释放资源，即使发生异常或提前 return 也会执行。"
+      },
+      {
+        "id": "c8q3",
+        "type": "single",
+        "stem": "自定义异常类通常继承自哪个类？",
+        "options": { "A": "object", "B": "Exception", "C": "list", "D": "str" },
+        "answer": "B",
+        "explain": "业务异常通常继承 Exception，便于被 except Exception 捕获。"
+      },
+      {
+        "id": "c8q4",
+        "type": "fill",
+        "stem": "主动抛出一个异常使用关键字 ______。",
+        "answer": ["raise"],
+        "explain": "raise ValueError(\"说明\") 可以主动触发异常并附带信息。"
+      }
+    ],
+    "9": [
+      {
+        "id": "c9q1",
+        "type": "single",
+        "stem": "使用 with open(...) as f 的主要好处是？",
+        "options": { "A": "读写速度更快", "B": "退出代码块时自动关闭文件", "C": "自动加密文件", "D": "自动备份文件" },
+        "answer": "B",
+        "explain": "with 是上下文管理器语法，即使发生异常也能保证文件被关闭。"
+      },
+      {
+        "id": "c9q2",
+        "type": "single",
+        "stem": "把 JSON 文件内容读取为 Python 对象，应使用？",
+        "options": { "A": "json.dump", "B": "json.load", "C": "json.dumps", "D": "json.loads" },
+        "answer": "B",
+        "explain": "json.load 读取文件对象；json.loads 解析字符串。"
+      },
+      {
+        "id": "c9q3",
+        "type": "single",
+        "stem": "打开文本文件时，为避免中文乱码应显式指定？",
+        "options": { "A": "encoding", "B": "mode", "C": "newline", "D": "buffering" },
+        "answer": "A",
+        "explain": "推荐统一使用 encoding=\"utf-8\"，读写两端保持一致。"
+      },
+      {
+        "id": "c9q4",
+        "type": "fill",
+        "stem": "以追加模式打开文件，mode 参数应写为 \"______\"。",
+        "answer": ["a"],
+        "explain": "a 表示 append，在文件末尾追加内容，文件不存在时会创建。"
+      }
+    ],
+    "10": [
+      {
+        "id": "c10q1",
+        "type": "single",
+        "stem": "要统计列表中各元素出现的次数，最方便的工具是？",
+        "options": { "A": "collections.Counter", "B": "math.sqrt", "C": "os.path", "D": "random" },
+        "answer": "A",
+        "explain": "Counter 是专门用于计数的字典子类，most_common 可以直接取高频项。"
+      },
+      {
+        "id": "c10q2",
+        "type": "single",
+        "stem": "获取当前日期和时间，应使用？",
+        "options": { "A": "datetime.now()", "B": "time.sleep()", "C": "random.random()", "D": "os.getcwd()" },
+        "answer": "A",
+        "explain": "datetime.now() 返回当前本地日期时间对象。"
+      },
+      {
+        "id": "c10q3",
+        "type": "single",
+        "stem": "在文本中查找所有匹配的内容，应使用？",
+        "options": { "A": "re.findall", "B": "re.sub", "C": "re.split", "D": "re.escape" },
+        "answer": "A",
+        "explain": "re.findall 返回所有匹配项的列表；re.sub 是替换。"
+      },
+      {
+        "id": "c10q4",
+        "type": "fill",
+        "stem": "解析命令行参数的标准库模块是 ______。",
+        "answer": ["argparse"],
+        "explain": "argparse 可以定义参数、生成帮助信息并完成类型转换。"
+      }
+    ],
+    "11": [
+      {
+        "id": "c11q1",
+        "type": "single",
+        "stem": "生成器函数中，用于逐次产出值的关键字是？",
+        "options": { "A": "return", "B": "yield", "C": "async", "D": "pass" },
+        "answer": "B",
+        "explain": "yield 会暂停函数并保留执行状态，下一次迭代继续执行。"
+      },
+      {
+        "id": "c11q2",
+        "type": "single",
+        "stem": "自己实现一个上下文管理器，需要实现哪组方法？",
+        "options": { "A": "__init__ 和 __del__", "B": "__enter__ 和 __exit__", "C": "__get__ 和 __set__", "D": "__iter__ 和 __next__" },
+        "answer": "B",
+        "explain": "with 语句进入时调用 __enter__，退出时调用 __exit__。"
+      },
+      {
+        "id": "c11q3",
+        "type": "single",
+        "stem": "类型注解 def f(x: int) -> str 中，-> str 表示？",
+        "options": { "A": "参数 x 的类型", "B": "函数返回值类型", "C": "变量名", "D": "默认值" },
+        "answer": "B",
+        "explain": "-> 标注返回值类型；它不会在运行时强制检查。"
+      },
+      {
+        "id": "c11q4",
+        "type": "fill",
+        "stem": "迭代器对象必须实现 ______() 方法，每次返回下一个元素。",
+        "answer": ["__next__", "next"],
+        "explain": "迭代器同时实现 __iter__ 与 __next__，耗尽后抛出 StopIteration。"
+      }
+    ],
+    "12": [
+      {
+        "id": "c12q1",
+        "type": "single",
+        "stem": "GIL 对多线程的主要影响是？",
+        "options": { "A": "线程无法创建", "B": "CPU 密集型任务难以通过多线程并行加速", "C": "线程之间不能共享内存", "D": "网络请求一定失败" },
+        "answer": "B",
+        "explain": "同一时刻只有一个线程执行 Python 字节码，因此计算密集任务更适合多进程。"
+      },
+      {
+        "id": "c12q2",
+        "type": "single",
+        "stem": "大量网络请求这类 I/O 密集型任务，更适合采用？",
+        "options": { "A": "多线程或异步 I/O", "B": "一定是多进程最快", "C": "单线程阻塞调用", "D": "关闭所有并发" },
+        "answer": "A",
+        "explain": "I/O 等待期间 GIL 会被释放，线程或协程可以重叠等待时间。"
+      },
+      {
+        "id": "c12q3",
+        "type": "single",
+        "stem": "在异步函数中等待另一个协程，应使用？",
+        "options": { "A": "yield", "B": "await", "C": "sleep", "D": "join" },
+        "answer": "B",
+        "explain": "await 会把控制权交还事件循环，等待协程完成后再继续。"
+      },
+      {
+        "id": "c12q4",
+        "type": "fill",
+        "stem": "concurrent.futures 中，创建线程池常用的类是 ______。",
+        "answer": ["ThreadPoolExecutor", "threadpoolexecutor"],
+        "explain": "ThreadPoolExecutor 管理一组工作线程，配合 map 或 submit 使用。"
+      }
+    ],
+    "13": [
+      {
+        "id": "c13q1",
+        "type": "single",
+        "stem": "HTTP 状态码 200 表示？",
+        "options": { "A": "资源未找到", "B": "请求成功", "C": "服务器内部错误", "D": "永久重定向" },
+        "answer": "B",
+        "explain": "2xx 表示成功；404 表示未找到，500 表示服务器错误。"
+      },
+      {
+        "id": "c13q2",
+        "type": "single",
+        "stem": "向服务器提交表单数据，通常使用哪个方法？",
+        "options": { "A": "GET", "B": "POST", "C": "HEAD", "D": "OPTIONS" },
+        "answer": "B",
+        "explain": "POST 把数据放在请求体中提交；GET 的参数暴露在 URL 上。"
+      },
+      {
+        "id": "c13q3",
+        "type": "single",
+        "stem": "Flask 中为视图函数绑定 URL 的写法是？",
+        "options": { "A": "@app.route(\"/\")", "B": "@route.app(\"/\")", "C": "def route(\"/\")", "D": "@app.get_route(\"/\")" },
+        "answer": "A",
+        "explain": "@app.route 或 @app.get 装饰器把 URL 规则绑定到函数。"
+      },
+      {
+        "id": "c13q4",
+        "type": "fill",
+        "stem": "requests 库中发送 GET 请求的函数是 requests.______。",
+        "answer": ["get"],
+        "explain": "requests.get(url, params=...) 会返回一个 Response 对象。"
+      }
+    ],
+    "14": [
+      {
+        "id": "c14q1",
+        "type": "single",
+        "stem": "Pandas 中用于表示二维表格的数据结构是？",
+        "options": { "A": "Series", "B": "DataFrame", "C": "ndarray", "D": "dict" },
+        "answer": "B",
+        "explain": "DataFrame 是带行列标签的二维表格；Series 是一维数据。"
+      },
+      {
+        "id": "c14q2",
+        "type": "single",
+        "stem": "删除缺失值所在行，应使用哪个方法？",
+        "options": { "A": "dropna()", "B": "drop()", "C": "delna()", "D": "clean()" },
+        "answer": "A",
+        "explain": "dropna() 删除含缺失值的行或列；fillna() 则是填充。"
+      },
+      {
+        "id": "c14q3",
+        "type": "single",
+        "stem": "按某一列分组并统计，应使用？",
+        "options": { "A": "groupby", "B": "merge", "C": "pivot", "D": "sort" },
+        "answer": "A",
+        "explain": "df.groupby(\"列名\").mean() 可以按组计算统计量。"
+      },
+      {
+        "id": "c14q4",
+        "type": "fill",
+        "stem": "读取 CSV 文件的 Pandas 函数是 pandas.______。",
+        "answer": ["read_csv", "read_csv()"],
+        "explain": "pd.read_csv(\"data.csv\", encoding=\"utf-8\") 返回一个 DataFrame。"
+      }
+    ],
+    "15": [
+      {
+        "id": "c15q1",
+        "type": "single",
+        "stem": "从数据表中查询记录，使用 SQL 的哪个语句？",
+        "options": { "A": "SELECT", "B": "INSERT", "C": "UPDATE", "D": "DELETE" },
+        "answer": "A",
+        "explain": "SELECT 用于查询；INSERT、UPDATE、DELETE 分别用于增、改、删。"
+      },
+      {
+        "id": "c15q2",
+        "type": "single",
+        "stem": "防止 SQL 注入最有效的做法是？",
+        "options": { "A": "用字符串拼接 SQL", "B": "使用参数化查询", "C": "关闭数据库连接", "D": "把 SQL 转成大写" },
+        "answer": "B",
+        "explain": "占位符会把用户输入当作数据而不是 SQL 语句的一部分。"
+      },
+      {
+        "id": "c15q3",
+        "type": "single",
+        "stem": "sqlite3 中执行查询后，获取全部结果应调用？",
+        "options": { "A": "fetchall()", "B": "read()", "C": "getall()", "D": "load()" },
+        "answer": "A",
+        "explain": "fetchall() 返回剩余全部行；fetchone() 只取一行。"
+      },
+      {
+        "id": "c15q4",
+        "type": "fill",
+        "stem": "sqlite3 模块中连接数据库的函数是 sqlite3.______()。",
+        "answer": ["connect"],
+        "explain": "sqlite3.connect(\"course.db\") 会打开或创建数据库文件。"
+      }
+    ],
+    "16": [
+      {
+        "id": "c16q1",
+        "type": "single",
+        "stem": "单元测试主要验证什么？",
+        "options": { "A": "代码风格是否统一", "B": "函数或类的行为是否符合预期", "C": "网络速度是否达标", "D": "界面配色是否好看" },
+        "answer": "B",
+        "explain": "单元测试针对最小的可测试单元，验证输入与输出、异常等行为。"
+      },
+      {
+        "id": "c16q2",
+        "type": "single",
+        "stem": "使用 pytest 运行测试，通常执行的命令是？",
+        "options": { "A": "python test", "B": "pytest", "C": "pip test", "D": "unittest" },
+        "answer": "B",
+        "explain": "在项目根目录执行 pytest 会自动发现 test_*.py 或用例函数。"
+      },
+      {
+        "id": "c16q3",
+        "type": "single",
+        "stem": "Python 中用于断言的语句关键字是？",
+        "options": { "A": "assert", "B": "check", "C": "expect", "D": "verify" },
+        "answer": "A",
+        "explain": "assert 条件, 信息 在条件为假时抛出 AssertionError。"
+      },
+      {
+        "id": "c16q4",
+        "type": "fill",
+        "stem": "Python 标准库内置的单元测试框架是 ______。",
+        "answer": ["unittest"],
+        "explain": "unittest 提供 TestCase、断言方法和测试运行器。"
+      }
+    ]
+  }
+}

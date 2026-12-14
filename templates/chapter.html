@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}第 {{ ch.id }} 章 {{ ch.title }} · {{ site.title }}{% endblock %}
+
+{% block content %}
+<section class="chapter-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="{{ url_for('index') }}">首页</a>
+      <span>/</span>
+      <a href="{{ url_for('index') }}#chapters">课程章节</a>
+      <span>/</span>
+      <span>第 {{ ch.id }} 章</span>
+    </nav>
+
+    <div class="chapter-hero-grid">
+      <div>
+        <p class="kicker">CHAPTER {{ ch.num_text }} · {{ ch.en }}</p>
+        <h1>{{ ch.title }}</h1>
+        <p class="lead">{{ ch.intro }}</p>
+        <div class="meta-row">
+          <span class="level level-{{ ch.level }}">{{ ch.level_name }}</span>
+          <span>{{ ch.duration }}</span>
+          <span>{{ ch.module_count }} 个模块</span>
+          <span>{{ ch.concept_count }} 个知识点</span>
+          {% if best_score > 0 %}
+          <span class="score-chip">练习最好成绩 {{ best_score }}%</span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="chapter-hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('exercises', cid=ch.id) }}">做课后练习</a>
+        <a class="btn btn-ghost" href="{{ url_for('graph') }}?domain={{ ch.code }}">查看本章图谱</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container chapter-layout">
+  <aside class="toc" aria-label="本章目录">
+    <p class="toc-title">本章导航</p>
+    <a href="#goals">学习目标</a>
+    {% for m in ch.modules %}
+    <a href="#{{ m.id }}">{{ m.no }}. {{ m.name }}</a>
+    {% endfor %}
+    <a href="#example">代码示例</a>
+    <a href="#takeaways">本章小结</a>
+    <div class="toc-actions">
+      <a class="btn btn-sm btn-primary" href="{{ url_for('exercises', cid=ch.id) }}">课后练习</a>
+      <a class="btn btn-sm" href="{{ url_for('graph') }}?domain={{ ch.code }}">本章图谱</a>
+    </div>
+  </aside>
+
+  <article class="chapter-body">
+    <section class="block" id="goals">
+      <h2>学习目标</h2>
+      <ul class="goal-list">
+        {% for goal in ch.goals %}
+        <li>{{ goal }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% for m in ch.modules %}
+    <section class="block module-block" id="{{ m.id }}">
+      <div class="block-head">
+        <span class="block-index">{{ m.no }}</span>
+        <div>
+          <h2>{{ m.name }}</h2>
+          <p class="block-en">{{ m.en }}</p>
+        </div>
+      </div>
+      <p class="block-desc">{{ m.desc }}</p>
+      <ul class="concept-list">
+        {% for p in m.points %}
+        <li>
+          <span class="concept-name">{{ p.name }}</span>
+          <span class="concept-desc">{{ p.desc }}</span>
+          <span class="concept-level">L{{ p.level }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+
+    <section class="block" id="example">
+      <h2>代码示例：{{ ch.example.title }}</h2>
+      <div class="code-card">
+        <div class="code-head">
+          <span>python</span>
+          <button class="copy-btn" type="button" data-copy>复制代码</button>
+        </div>
+        <pre><code>{{ ch.example.code }}</code></pre>
+      </div>
+      {% if ch.example.output %}
+      <div class="output-card">
+        <span class="output-label">运行结果</span>
+        <pre>{{ ch.example.output }}</pre>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="block" id="takeaways">
+      <h2>本章小结</h2>
+      <ul class="takeaway-list">
+        {% for item in ch.takeaways %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <nav class="chapter-pager" aria-label="章节切换">
+      {% if prev_ch %}
+      <a class="pager-link" href="{{ url_for('chapter', cid=prev_ch.id) }}">
+        <span>上一章</span>
+        <strong>{{ prev_ch.num_text }} {{ prev_ch.title }}</strong>
+      </a>
+      {% endif %}
+      {% if next_ch %}
+      <a class="pager-link pager-next" href="{{ url_for('chapter', cid=next_ch.id) }}">
+        <span>下一章</span>
+        <strong>{{ next_ch.num_text }} {{ next_ch.title }}</strong>
+      </a>
+      {% endif %}
+    </nav>
+  </article>
+</div>
+{% endblock %}

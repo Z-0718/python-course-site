@@ -1,0 +1,169 @@
+{
+  "duration": 20,
+  "points_per_question": 5,
+  "questions": [
+    {
+      "id": "k1",
+      "chapter": 3,
+      "stem": "下面代码执行后，x 的值是什么？",
+      "code": "x = [1, 2, 3]\ny = x\ny.append(4)\nprint(x)",
+      "options": { "A": "[1, 2, 3]", "B": "[1, 2, 3, 4]", "C": "[4]", "D": "抛出异常" },
+      "answer": "B",
+      "explain": "y = x 只是让两个名字指向同一个列表，通过 y 修改会影响 x。"
+    },
+    {
+      "id": "k2",
+      "chapter": 5,
+      "stem": "两次调用后，输出是什么？",
+      "code": "def add(item, box=[]):\n    box.append(item)\n    return box\n\nadd(1)\nprint(add(2))",
+      "options": { "A": "[2]", "B": "[1, 2]", "C": "[1]", "D": "抛出异常" },
+      "answer": "B",
+      "explain": "默认参数在函数定义时只求值一次，列表会在多次调用之间复用。"
+    },
+    {
+      "id": "k3",
+      "chapter": 3,
+      "stem": "\"a,b,c\".split(\",\") 的结果是？",
+      "options": { "A": "[\"a\", \"b\", \"c\"]", "B": "(\"a\", \"b\", \"c\")", "C": "\"abc\"", "D": "[\"a,b,c\"]" },
+      "answer": "A",
+      "explain": "split 按分隔符拆分字符串，返回字符串列表。"
+    },
+    {
+      "id": "k4",
+      "chapter": 4,
+      "stem": "{x: x * x for x in range(3)} 的结果是？",
+      "options": { "A": "{0: 0, 1: 1, 2: 4}", "B": "[0, 1, 4]", "C": "{1: 1, 2: 4, 3: 9}", "D": "{0, 1, 4}" },
+      "answer": "A",
+      "explain": "字典推导式的语法是 {键: 值 for 变量 in 可迭代对象}。"
+    },
+    {
+      "id": "k5",
+      "chapter": 5,
+      "stem": "下面代码的输出是？",
+      "code": "def counter():\n    c = 0\n    def inc():\n        nonlocal c\n        c += 1\n        return c\n    return inc\n\na = counter()\na()\nprint(a())",
+      "options": { "A": "0", "B": "1", "C": "2", "D": "报错" },
+      "answer": "C",
+      "explain": "闭包记住了外层变量 c，nonlocal 允许内部函数修改它。"
+    },
+    {
+      "id": "k6",
+      "chapter": 8,
+      "stem": "关于 try/except/else/finally，下列说法正确的是？",
+      "options": { "A": "else 在发生异常时执行", "B": "finally 无论是否异常都会执行", "C": "except 必须捕获所有异常", "D": "finally 只在成功时执行" },
+      "answer": "B",
+      "explain": "else 在 try 正常结束时执行，finally 则一定会执行。"
+    },
+    {
+      "id": "k7",
+      "chapter": 9,
+      "stem": "使用 with open(...) as f 读取文件，退出 with 代码块后文件会怎样？",
+      "options": { "A": "仍然保持打开", "B": "被自动关闭", "C": "被自动删除", "D": "内容被清空" },
+      "answer": "B",
+      "explain": "上下文管理器在退出时调用 __exit__，自动关闭文件释放句柄。"
+    },
+    {
+      "id": "k8",
+      "chapter": 7,
+      "stem": "子类中 super().__init__() 的作用是？",
+      "options": { "A": "创建新的子类", "B": "调用父类的初始化方法", "C": "删除父类属性", "D": "强制退出程序" },
+      "answer": "B",
+      "explain": "super() 返回父类代理，用于复用父类的初始化逻辑。"
+    },
+    {
+      "id": "k9",
+      "chapter": 7,
+      "stem": "使用 @property 装饰器后，方法可以怎样访问？",
+      "options": { "A": "像普通属性一样 obj.value", "B": "只能通过类名访问", "C": "必须传入 self", "D": "不能访问" },
+      "answer": "A",
+      "explain": "property 把方法包装成属性访问，可以在不改变调用方式的前提下加入校验逻辑。"
+    },
+    {
+      "id": "k10",
+      "chapter": 11,
+      "stem": "sum(x * x for x in range(4)) 的结果是？",
+      "options": { "A": "14", "B": "30", "C": "9", "D": "16" },
+      "answer": "A",
+      "explain": "生成器依次产出 0、1、4、9，求和得到 14。"
+    },
+    {
+      "id": "k11",
+      "chapter": 12,
+      "stem": "下列任务中，使用多线程收益最明显的是？",
+      "options": { "A": "大量数学矩阵乘法", "B": "等待网络接口返回数据", "C": "递归计算斐波那契数列", "D": "压缩超大文件" },
+      "answer": "B",
+      "explain": "网络等待属于 I/O 密集型任务，线程可以在等待期间切换执行。"
+    },
+    {
+      "id": "k12",
+      "chapter": 12,
+      "stem": "调用一个 async def 定义的函数，直接得到的是？",
+      "options": { "A": "函数返回值", "B": "协程对象", "C": "线程对象", "D": "Future 列表" },
+      "answer": "B",
+      "explain": "必须用 await 或 asyncio.run 驱动协程才会真正执行。"
+    },
+    {
+      "id": "k13",
+      "chapter": 13,
+      "stem": "Jinja2 模板中输出变量 name 的正确语法是？",
+      "options": { "A": "{{ name }}", "B": "{% name %}", "C": "${name}", "D": "<name>" },
+      "answer": "A",
+      "explain": "{{ }} 用于输出表达式，{% %} 用于控制语句。"
+    },
+    {
+      "id": "k14",
+      "chapter": 13,
+      "stem": "HTTP 状态码 404 表示？",
+      "options": { "A": "请求成功", "B": "资源不存在", "C": "服务器内部错误", "D": "需要登录" },
+      "answer": "B",
+      "explain": "404 Not Found 表示服务器找不到请求的资源。"
+    },
+    {
+      "id": "k15",
+      "chapter": 14,
+      "stem": "df[\"score\"].mean() 的含义是？",
+      "options": { "A": "统计 score 列的平均值", "B": "删除 score 列", "C": "按 score 分组", "D": "把 score 转成字符串" },
+      "answer": "A",
+      "explain": "Series.mean() 计算该列数值的平均值，自动忽略缺失值。"
+    },
+    {
+      "id": "k16",
+      "chapter": 14,
+      "stem": "df.groupby(\"class\").mean() 的作用是？",
+      "options": { "A": "按 class 列分组并计算均值", "B": "按行号排序", "C": "删除 class 列", "D": "合并两个表" },
+      "answer": "A",
+      "explain": "groupby 先分组，再对每组应用聚合函数。"
+    },
+    {
+      "id": "k17",
+      "chapter": 15,
+      "stem": "数据库操作中使用参数化查询，主要目的是？",
+      "options": { "A": "让 SQL 更短", "B": "防止 SQL 注入", "C": "提高磁盘容量", "D": "自动创建索引" },
+      "answer": "B",
+      "explain": "占位符把输入当作数据传递，避免恶意字符串改变 SQL 语义。"
+    },
+    {
+      "id": "k18",
+      "chapter": 16,
+      "stem": "Python 中 assert 语句的典型用途是？",
+      "options": { "A": "捕获网络异常", "B": "检查某个条件是否成立", "C": "定义类属性", "D": "导入模块" },
+      "answer": "B",
+      "explain": "assert 条件 在条件为假时抛出 AssertionError，常用于测试与调试。"
+    },
+    {
+      "id": "k19",
+      "chapter": 6,
+      "stem": "模块中 if __name__ == \"__main__\": 的作用是？",
+      "options": { "A": "让模块在被导入时执行", "B": "只在直接运行该文件时执行", "C": "定义主函数", "D": "禁止导入该模块" },
+      "answer": "B",
+      "explain": "直接运行时 __name__ 为 __main__，被导入时为模块名。"
+    },
+    {
+      "id": "k20",
+      "chapter": 1,
+      "stem": "项目使用虚拟环境并维护 requirements.txt，最重要的意义是？",
+      "options": { "A": "让代码自动运行", "B": "让依赖环境可复现", "C": "减少代码行数", "D": "提高网速" },
+      "answer": "B",
+      "explain": "别人可以根据依赖清单安装相同版本的库，避免环境差异导致的问题。"
+    }
+  ]
+}
